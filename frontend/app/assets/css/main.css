@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-bg: #f4efe7;
+  --color-surface: rgba(255, 250, 244, 0.82);
+  --color-surface-strong: #fffaf4;
+  --color-ink: #2d241d;
+  --color-muted: #6f6258;
+  --color-line: rgba(61, 44, 30, 0.12);
+  --color-accent: #b59b57;
+  --color-accent-deep: #8f7431;
+  --color-dark: #1b1511;
+  --shadow-soft: 0 16px 40px rgba(35, 24, 17, 0.06);
+  --shadow-card: 0 14px 28px rgba(44, 32, 22, 0.08);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --content-width: min(1280px, calc(100vw - 3rem));
+  --content-width-wide: min(1280px, calc(100vw - 3rem));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: 'Manrope', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(181, 155, 87, 0.22), transparent 26%),
+    radial-gradient(circle at top right, rgba(215, 207, 193, 0.65), transparent 22%),
+    linear-gradient(180deg, #f9f4ee 0%, #f4efe7 38%, #efe7dc 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.site-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-main {
+  flex: 1;
+}
+
+.container {
+  width: var(--content-width);
+  margin: 0 auto;
+}
+
+.container--wide {
+  width: var(--content-width-wide);
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent-deep);
+  font-weight: 800;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 2.4rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.page-hero {
+  padding: 4rem 0 2rem;
+}
+
+.page-hero__panel {
+  background:
+    linear-gradient(135deg, rgba(255, 250, 244, 0.98), rgba(248, 238, 226, 0.84)),
+    url('/uvod-2.png') center center / auto 100% no-repeat;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(1.8rem, 4vw, 3rem);
+}
+
+.page-hero h1,
+.display-title,
+.section-title {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.02em;
+  line-height: 0.98;
+}
+
+.display-title {
+  font-size: clamp(3.2rem, 9vw, 6.3rem);
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.35rem);
+}
+
+.lead {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: var(--color-muted);
+}
+
+.pill-button,
+.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.15rem;
+  border-radius: 999px;
+  padding: 0 1.45rem;
+  font-weight: 800;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.pill-button {
+  background: var(--color-accent);
+  color: white;
+  box-shadow: 0 14px 24px rgba(181, 155, 87, 0.24);
+}
+
+.ghost-button {
+  border: 1px solid rgba(45, 36, 29, 0.16);
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--color-ink);
+}
+
+.pill-button:hover,
+.ghost-button:hover {
+  transform: translateY(-1px);
+}
+
+.surface-card {
+  background: rgba(255, 250, 244, 0.9);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(8px);
+}
+
+.prose {
+  color: var(--color-muted);
+  line-height: 1.9;
+}
+
+.prose p {
+  margin: 0 0 1rem;
+}
+
+.prose ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.prose li + li {
+  margin-top: 0.55rem;
+}
+
+.content-html {
+  color: var(--color-muted);
+  line-height: 1.85;
+}
+
+.content-html h2,
+.content-html h3,
+.content-html h4 {
+  color: var(--color-ink);
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 1.1;
+}
+
+.content-html a {
+  color: var(--color-accent-deep);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.38rem 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(181, 155, 87, 0.15);
+  color: var(--color-accent-deep);
+}
+
+.meta-text {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 3.25rem 0;
+  }
+}

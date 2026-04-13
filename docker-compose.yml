@@ -1,0 +1,60 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+      - shopdock-vendor:/var/www/html/backend/vendor
+      - shopdock-storage:/var/www/html/backend/storage
+      - shopdock-bootstrap-cache:/var/www/html/backend/bootstrap/cache
+
+  db:
+    image: mysql:8.4
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: shopdock
+      MYSQL_USER: shopdock
+      MYSQL_PASSWORD: shopdock
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - shopdock-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: shopdock
+      PMA_PASSWORD: shopdock
+      UPLOAD_LIMIT: 128M
+    ports:
+      - "8081:80"
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+volumes:
+  shopdock-db:
+  shopdock-vendor:
+  shopdock-storage:
+  shopdock-bootstrap-cache:

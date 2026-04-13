@@ -1,0 +1,68 @@
+  Kontext:
+  - porovnej lokální verze s původním webem https://lkkosmetika.cz
+  - nevrať starý design 1:1
+  - vrať důležité informace v čistší a modernější struktuře
+  - zachovej jemný, elegantní, ženský premium feeling
+  - nesnižuj vizuální kvalitu homepage hero a footeru
+
+  Priority:
+  1. Depilace
+  - doplň chybějící klíčový obsah z původní stránky
+  - vrať přehled metod a praktické informace
+  - přidej přehledné ceníky pro cukrovou pastu, roll-on vosk a Cirépil
+  - doplň průběh brazilské depilace a užitečné info pro klientku
+  - strukturu udělej přehlednou, ne jako starý textový dump
+
+  2. Mezoterapie
+  - doplň konkrétní cenu/ceny, délku procedury, doporučené opakování,
+  průběh ošetření a kontraindikace
+  - zachovej čistý layout, ale přidej praktické informace, které
+  klient potřebuje před objednáním
+
+  3. Brow & Lash Bar
+  - doplň ceny, délku procedur, výdrž efektu a kontraindikace lash
+  liftingu
+  - zkontroluj, zda má každá nabízená procedura dost informací pro
+  rozhodnutí
+
+  4. Kosmetika
+  - ponech současný vizuální card-based layout, ale doplň ke každému
+  ošetření víc praktických informací
+  - ideálně „pro koho je vhodné“ a stručně „co ošetření zahrnuje“
+  - nepřehltit textem, ale nebýt moc vágní
+
+  5. E-shop listing
+  - oprav layout na /eshop/products
+  - současný grid je rozházený, karty jsou moc úzké a CTA tlačítka
+  odskakují
+  - sjednoť card heights, ukotvi CTA ke spodku, zlepši rytmus gridu
+  - přehodnoť šířku filtračního sidebaru vs. obsahové části
+  - oprav texty bez diakritiky ve filtrech a případné datové
+  nekonzistence
+  - výsledkem má být čistší a vizuálně vyrovnanější katalog
+
+  6. Detail produktu
+  - sjednoť horní část detailu do silnější kompozice galerie + nákupní
+  info
+  - omez roztříštěnost do mnoha oddělených boxů
+  - zlepši hierarchii mezi názvem, cenou, variantami, popisem a
+  specifikacemi
+
+  7. QA
+  - vypni Nuxt DevTools / component inspector z review buildu
+  - zkontroluj spacing, zarovnání a konzistenci napříč stránkami
+  - udělej before/after screenshoty hlavně pro:
+    - /depilace
+    - /mezoterapie
+    - /brow-lash-bar
+    - /eshop/products
+    - detail produktu
+
+  Výstup chci:
+  - implementované úpravy v kódu
+  - stručný seznam změn
+  - upozornění na místa, kde sis musel něco rozumně domyslet oproti
+  původnímu webu
+
+  Když budeš chtít, zkrátím ti ten prompt ještě do ostřejší verze „jen
+  zkopírovat do Codexu“.
