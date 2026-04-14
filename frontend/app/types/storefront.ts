@@ -141,6 +141,101 @@ export interface ProductListResponse {
   }
 }
 
+export interface CartLinePayload {
+  id: number
+  quantity: number
+  product: {
+    id: number | null
+    name: string | null
+    slug: string | null
+    thumbnail_url: string | null
+  }
+  variant: {
+    id: number | null
+    sku: string | null
+    option: string | null
+    options: string[]
+    stock_status: string | null
+  }
+  unit_price: PricePayload | null
+  line_total: PricePayload | null
+}
+
+export interface StorefrontCart {
+  id: number | null
+  is_empty: boolean
+  line_count: number
+  item_count: number
+  currency: string | null
+  selected: {
+    shipping_method: string | null
+    payment_method: string | null
+  }
+  lines: CartLinePayload[]
+  totals: {
+    sub_total: PricePayload | null
+    shipping_total: PricePayload | null
+    payment_total: PricePayload | null
+    grand_total: PricePayload | null
+  }
+}
+
+export interface CheckoutOrderPayload {
+  id: number
+  reference: string
+  status: string
+  status_label: string
+  placed_at: string | null
+  notes: string | null
+  payment_instructions: string | null
+  shipping_method: string | null
+  payment_method: string | null
+  totals: {
+    sub_total: PricePayload | null
+    shipping_total: PricePayload | null
+    payment_total: PricePayload | null
+    grand_total: PricePayload | null
+  }
+  billing_address: {
+    first_name: string | null
+    last_name: string | null
+    company_name: string | null
+    line_one: string | null
+    line_two: string | null
+    city: string | null
+    postcode: string | null
+    country: string | null
+    contact_email: string | null
+    contact_phone: string | null
+  } | null
+  shipping_address: {
+    first_name: string | null
+    last_name: string | null
+    company_name: string | null
+    line_one: string | null
+    line_two: string | null
+    city: string | null
+    postcode: string | null
+    country: string | null
+    contact_email: string | null
+    contact_phone: string | null
+  } | null
+  lines: Array<{
+    id: number
+    type: string
+    description: string
+    option: string | null
+    quantity: number
+    identifier: string
+    total: PricePayload | null
+  }>
+}
+
+export interface AuthSessionPayload {
+  csrf_token: string
+  authenticated: boolean
+}
+
 export interface DocumentPayload {
   handle: string
   title: string

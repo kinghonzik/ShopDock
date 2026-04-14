@@ -25,9 +25,14 @@ class OrderPayload
             'status_label' => $order->status_label,
             'placed_at' => optional($order->placed_at)->toIso8601String(),
             'notes' => $order->notes,
-            'payment_instructions' => data_get($order->meta, 'shopdock.payment.instructions'),
-            'shipping_method' => data_get($order->meta, 'shopdock.shipping_method'),
-            'payment_method' => data_get($order->meta, 'shopdock.payment_method'),
+            'payment_instructions' => data_get($order->meta, 'shopdock.payment_instructions')
+                ?? data_get($order->meta, 'shopdock.payment.instructions'),
+            'shipping_method' => data_get($order->meta, 'shopdock.shipping_method_name')
+                ?? data_get($order->meta, 'shopdock.shipping.name')
+                ?? data_get($order->meta, 'shopdock.shipping_method'),
+            'payment_method' => data_get($order->meta, 'shopdock.payment_method_name')
+                ?? data_get($order->meta, 'shopdock.payment.name')
+                ?? data_get($order->meta, 'shopdock.payment_method'),
             'totals' => [
                 'sub_total' => MoneyPayload::fromPrice($order->sub_total),
                 'shipping_total' => MoneyPayload::fromPrice($order->shipping_total),

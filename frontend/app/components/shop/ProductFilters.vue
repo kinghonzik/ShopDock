@@ -26,6 +26,10 @@ function nextValues(current: string[], handle: string) {
     : [...current, handle]
 }
 
+function isDisabled(count: number, checked: boolean) {
+  return count === 0 && !checked
+}
+
 async function updateQuery(key: string, values: string[]) {
   const nextQuery = {
     ...route.query,
@@ -155,50 +159,101 @@ watch(
 
     <details v-if="facets.availability.length" class="filters__group" open>
       <summary>Dostupnost</summary>
-      <label v-for="item in facets.availability" :key="item.handle" class="filters__option">
-        <input :checked="selected.availability.includes(item.handle)" type="checkbox" @change="toggleAvailability(item.handle)">
-        <span>{{ item.name }}</span>
-        <small>{{ item.count }}</small>
+      <label
+        v-for="item in facets.availability"
+        :key="item.handle"
+        :class="{ 'is-disabled': isDisabled(item.count, selected.availability.includes(item.handle)), 'is-selected': selected.availability.includes(item.handle) }"
+        class="filters__option"
+      >
+        <input
+          :checked="selected.availability.includes(item.handle)"
+          :disabled="isDisabled(item.count, selected.availability.includes(item.handle))"
+          type="checkbox"
+          @change="toggleAvailability(item.handle)"
+        >
+        <span aria-hidden="true" class="filters__checkbox" />
+        <span class="filters__option-label">{{ item.name }}</span>
+        <small class="filters__count">{{ item.count }}</small>
       </label>
     </details>
 
     <details v-if="facets.brands.length" class="filters__group" open>
       <summary>Značky</summary>
-      <label v-for="brand in facets.brands" :key="brand.slug" class="filters__option">
-        <input :checked="selected.brands.includes(brand.slug)" type="checkbox" @change="toggleBrand(brand.slug)">
-        <span>{{ displayBrandName(brand.slug, brand.name) }}</span>
-        <small>{{ brand.count }}</small>
+      <label
+        v-for="brand in facets.brands"
+        :key="brand.slug"
+        :class="{ 'is-disabled': isDisabled(brand.count, selected.brands.includes(brand.slug)), 'is-selected': selected.brands.includes(brand.slug) }"
+        class="filters__option"
+      >
+        <input
+          :checked="selected.brands.includes(brand.slug)"
+          :disabled="isDisabled(brand.count, selected.brands.includes(brand.slug))"
+          type="checkbox"
+          @change="toggleBrand(brand.slug)"
+        >
+        <span aria-hidden="true" class="filters__checkbox" />
+        <span class="filters__option-label">{{ displayBrandName(brand.slug, brand.name) }}</span>
+        <small class="filters__count">{{ brand.count }}</small>
       </label>
     </details>
 
     <details v-if="facets.collections.length" class="filters__group" open>
       <summary>Produktové řady</summary>
-      <label v-for="collection in facets.collections" :key="collection.slug" class="filters__option">
-        <input :checked="selected.collections.includes(collection.slug)" type="checkbox" @change="toggleCollection(collection.slug)">
-        <span>{{ collection.name }}</span>
-        <small>{{ collection.count }}</small>
+      <label
+        v-for="collection in facets.collections"
+        :key="collection.slug"
+        :class="{ 'is-disabled': isDisabled(collection.count, selected.collections.includes(collection.slug)), 'is-selected': selected.collections.includes(collection.slug) }"
+        class="filters__option"
+      >
+        <input
+          :checked="selected.collections.includes(collection.slug)"
+          :disabled="isDisabled(collection.count, selected.collections.includes(collection.slug))"
+          type="checkbox"
+          @change="toggleCollection(collection.slug)"
+        >
+        <span aria-hidden="true" class="filters__checkbox" />
+        <span class="filters__option-label">{{ collection.name }}</span>
+        <small class="filters__count">{{ collection.count }}</small>
       </label>
     </details>
 
     <details v-if="facets.badges.length" class="filters__group">
       <summary>Štítky</summary>
-      <label v-for="badge in facets.badges" :key="badge.handle" class="filters__option">
-        <input :checked="selected.badges.includes(badge.handle)" type="checkbox" @change="toggleBadge(badge.handle)">
-        <span>{{ badge.name }}</span>
-        <small>{{ badge.count }}</small>
+      <label
+        v-for="badge in facets.badges"
+        :key="badge.handle"
+        :class="{ 'is-disabled': isDisabled(badge.count, selected.badges.includes(badge.handle)), 'is-selected': selected.badges.includes(badge.handle) }"
+        class="filters__option"
+      >
+        <input
+          :checked="selected.badges.includes(badge.handle)"
+          :disabled="isDisabled(badge.count, selected.badges.includes(badge.handle))"
+          type="checkbox"
+          @change="toggleBadge(badge.handle)"
+        >
+        <span aria-hidden="true" class="filters__checkbox" />
+        <span class="filters__option-label">{{ badge.name }}</span>
+        <small class="filters__count">{{ badge.count }}</small>
       </label>
     </details>
 
     <details v-for="group in facets.filters" :key="group.handle" class="filters__group" open>
       <summary>{{ displayGroupName(group.handle, group.name) }}</summary>
-      <label v-for="value in group.values" :key="value.handle" class="filters__option">
+      <label
+        v-for="value in group.values"
+        :key="value.handle"
+        :class="{ 'is-disabled': isDisabled(value.count, (selected.filters[group.handle] ?? []).includes(value.handle)), 'is-selected': (selected.filters[group.handle] ?? []).includes(value.handle) }"
+        class="filters__option"
+      >
         <input
           :checked="(selected.filters[group.handle] ?? []).includes(value.handle)"
+          :disabled="isDisabled(value.count, (selected.filters[group.handle] ?? []).includes(value.handle))"
           type="checkbox"
           @change="toggleFilter(group.handle, value.handle)"
         >
-        <span>{{ displayValueName(value.handle, value.name) }}</span>
-        <small>{{ value.count }}</small>
+        <span aria-hidden="true" class="filters__checkbox" />
+        <span class="filters__option-label">{{ displayValueName(value.handle, value.name) }}</span>
+        <small class="filters__count">{{ value.count }}</small>
       </label>
     </details>
   </aside>
@@ -252,21 +307,97 @@ watch(
 }
 
 .filters__group[open] summary::after {
-  content: '−';
+  content: '-';
 }
 
 .filters__option {
+  position: relative;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto auto 1fr auto;
   gap: 0.7rem;
   align-items: center;
-  padding: 0.55rem 0;
+  padding: 0.65rem 0.15rem;
   color: var(--color-muted);
+  cursor: pointer;
+  transition: opacity 0.18s ease, color 0.18s ease;
 }
 
-.filters__option small {
+.filters__option:hover:not(.is-disabled) {
+  color: var(--color-ink);
+}
+
+.filters__option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filters__checkbox {
+  position: relative;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 0.34rem;
+  border: 1px solid rgba(45, 36, 29, 0.18);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 16px rgba(45, 36, 29, 0.04);
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.filters__checkbox::after {
+  content: '';
+  position: absolute;
+  top: 0.12rem;
+  left: 0.35rem;
+  width: 0.24rem;
+  height: 0.54rem;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.72);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.filters__option-label {
+  min-width: 0;
+}
+
+.filters__option.is-selected {
+  color: var(--color-ink);
+}
+
+.filters__option.is-selected .filters__checkbox {
+  border-color: rgba(181, 155, 87, 0.95);
+  background: rgba(181, 155, 87, 0.95);
+  box-shadow: 0 0 0 4px rgba(181, 155, 87, 0.12);
+}
+
+.filters__option.is-selected .filters__checkbox::after {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+.filters__option.is-disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.filters__count {
+  min-width: 2.1rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(181, 155, 87, 0.12);
   color: var(--color-accent-deep);
   font-weight: 800;
+  text-align: center;
+}
+
+.filters__option.is-selected .filters__count {
+  background: rgba(181, 155, 87, 0.18);
+}
+
+.filters__option.is-disabled .filters__count {
+  background: rgba(45, 36, 29, 0.07);
+  color: rgba(45, 36, 29, 0.55);
 }
 
 .filters__price-grid {

@@ -3,6 +3,11 @@ import { navigationLinks } from '~/data/presentation'
 
 const route = useRoute()
 const isMenuOpen = ref(false)
+const { cart, ensureLoaded } = useStorefrontCart()
+
+onMounted(() => {
+  void ensureLoaded()
+})
 
 watch(() => route.fullPath, () => {
   isMenuOpen.value = false
@@ -39,6 +44,11 @@ function isActive(target: string) {
           {{ item.label }}
         </NuxtLink>
       </nav>
+
+      <NuxtLink :class="{ 'is-active': isActive('/kosik') }" class="site-cart" to="/kosik">
+        <span>Košík</span>
+        <strong>{{ cart.item_count }}</strong>
+      </NuxtLink>
     </div>
   </header>
 </template>
@@ -96,6 +106,41 @@ function isActive(target: string) {
   min-width: 0;
 }
 
+.site-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.7rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 36, 29, 0.12);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-cart strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  min-height: 1.9rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(181, 155, 87, 0.14);
+  color: var(--color-accent-deep);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+}
+
+.site-cart.is-active {
+  border-color: rgba(181, 155, 87, 0.6);
+}
+
 .site-nav__link {
   border-bottom: 2px solid transparent;
   color: var(--color-muted);
@@ -150,16 +195,26 @@ function isActive(target: string) {
     flex-wrap: wrap;
     gap: 0.75rem 1.1rem;
     padding-bottom: 0.2rem;
+    order: 3;
   }
 
   .site-nav.is-open {
     display: flex;
+  }
+
+  .site-cart {
+    margin-left: auto;
   }
 }
 
 @media (max-width: 560px) {
   .site-brand__name {
     font-size: 1.55rem;
+  }
+
+  .site-cart {
+    width: 100%;
+    justify-content: center;
   }
 }
 </style>

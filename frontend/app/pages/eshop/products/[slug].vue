@@ -6,6 +6,7 @@ import { stripHtml } from '~/utils/text'
 const route = useRoute()
 const api = useStorefrontApi()
 const { data: settings } = await useStorefrontSettings()
+const cartStore = useStorefrontCart()
 
 const { data: product, error } = await useAsyncData(
   () => `product-${route.params.slug}`,
@@ -14,6 +15,10 @@ const { data: product, error } = await useAsyncData(
 
 const activeImage = ref<string | null>(null)
 const selectedVariantId = ref<number | null>(null)
+const quantity = ref(1)
+const addToCartPending = ref(false)
+const addToCartMessage = ref<string | null>(null)
+const addToCartError = ref<string | null>(null)
 
 const variants = computed(() => {
   if (product.value?.variants?.length) {
@@ -65,6 +70,13 @@ const currentPrice = computed(() => {
   return selectedVariant.value?.price?.formatted || product.value?.primary_variant?.price?.formatted || 'Cena na dotaz'
 })
 
+const canAddToCart = computed(() => {
+  return settings.value.catalogue.mode === 'shop'
+    && Boolean(selectedVariant.value?.id)
+    && Boolean(selectedVariant.value?.price)
+    && selectedVariant.value?.stock_status !== 'out_of_stock'
+})
+
 const detailFacts = computed(() => {
   if (!product.value) {
     return []
@@ -108,6 +120,39 @@ function getVariantLabel(variant: NonNullable<ProductDetail['variants']>[number]
   return `Varianta ${index + 1}`
 }
 
+function extractErrorMessage(error: any) {
+  const validationMessage = error?.data?.errors
+
+  if (validationMessage && typeof validationMessage === 'object') {
+    const firstEntry = Object.values(validationMessage)[0]
+
+    if (Array.isArray(firstEntry) && firstEntry[0]) {
+      return String(firstEntry[0])
+    }
+  }
+
+  return error?.data?.message || error?.message || 'Produkt se nepodařilo přidat do košíku.'
+}
+
+async function addToCart() {
+  if (!selectedVariant.value?.id || !canAddToCart.value) {
+    return
+  }
+
+  addToCartPending.value = true
+  addToCartMessage.value = null
+  addToCartError.value = null
+
+  try {
+    await cartStore.add(selectedVariant.value.id, Math.max(1, quantity.value || 1))
+    addToCartMessage.value = 'Produkt byl přidán do košíku.'
+  } catch (error: any) {
+    addToCartError.value = extractErrorMessage(error)
+  } finally {
+    addToCartPending.value = false
+  }
+}
+
 watchEffect(() => {
   const primary = product.value?.gallery?.find(image => image.is_primary) || product.value?.gallery?.[0]
   activeImage.value = primary?.large_url || primary?.url || product.value?.thumbnail_url || null
@@ -119,6 +164,11 @@ watchEffect(() => {
   if (selectedVariantId.value === null || !variants.value.some(variant => variant.id === selectedVariantId.value)) {
     selectedVariantId.value = fallbackId
   }
+})
+
+watch(selectedVariantId, () => {
+  addToCartMessage.value = null
+  addToCartError.value = null
 })
 
 useSeoMeta({
@@ -186,6 +236,29 @@ useSeoMeta({
                   </p>
                 </div>
               </div>
+
+              <div v-if="settings.catalogue.mode === 'shop'" class="detail-purchase__cart">
+                <label class="detail-purchase__quantity">
+                  <span>Množství</span>
+                  <input v-model.number="quantity" min="1" type="number">
+                </label>
+
+                <button
+                  :disabled="!canAddToCart || addToCartPending"
+                  class="pill-button detail-purchase__cart-button"
+                  type="button"
+                  @click="addToCart"
+                >
+                  {{ addToCartPending ? 'Přidávám…' : 'Přidat do košíku' }}
+                </button>
+              </div>
+
+              <p v-if="addToCartMessage" class="detail-purchase__feedback detail-purchase__feedback--success">
+                {{ addToCartMessage }}
+              </p>
+              <p v-else-if="addToCartError" class="detail-purchase__feedback detail-purchase__feedback--error">
+                {{ addToCartError }}
+              </p>
 
               <div v-if="variants.length > 1" class="detail-purchase__variants">
                 <strong>Vyberte variantu</strong>
@@ -362,6 +435,56 @@ useSeoMeta({
   padding: 0.15rem 0 0;
 }
 
+.detail-purchase__cart {
+  display: flex;
+  align-items: end;
+  gap: 0.9rem;
+  padding-top: 0.6rem;
+}
+
+.detail-purchase__quantity {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 6rem;
+}
+
+.detail-purchase__quantity span {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.detail-purchase__quantity input {
+  min-height: 3rem;
+  border: 1px solid rgba(45, 36, 29, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0 0.85rem;
+}
+
+.detail-purchase__cart-button {
+  min-width: 14rem;
+}
+
+.detail-purchase__feedback {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  line-height: 1.65;
+}
+
+.detail-purchase__feedback--success {
+  background: rgba(181, 155, 87, 0.14);
+  color: var(--color-accent-deep);
+}
+
+.detail-purchase__feedback--error {
+  background: rgba(163, 84, 64, 0.12);
+  color: #8b4b3b;
+}
+
 .detail-purchase__price {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(3rem, 5vw, 4.35rem);
@@ -511,6 +634,15 @@ useSeoMeta({
   .detail-purchase__variant-list button {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .detail-purchase__cart {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail-purchase__cart-button {
+    width: 100%;
   }
 }
 </style>

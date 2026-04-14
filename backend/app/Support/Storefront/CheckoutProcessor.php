@@ -16,7 +16,6 @@ use Lunar\Facades\Payments;
 use Lunar\Facades\ShippingManifest;
 use Lunar\Models\Country;
 use Lunar\Models\Order;
-use Lunar\Models\OrderLine;
 
 class CheckoutProcessor
 {
@@ -83,21 +82,25 @@ class CheckoutProcessor
         $cart->setBillingAddress($billingAddress);
         $cart->setShippingAddress($shippingAddress);
 
+        $shopdockMeta = array_merge(
+            $this->normalizedShopdockMeta(data_get($cart->meta, 'shopdock', [])),
+            [
+                'shipping_method' => $shippingMethod->handle,
+                'shipping_method_name' => $shippingMethod->label(),
+                'shipping_price' => (float) $shippingMethod->price,
+                'payment_method' => $paymentMethod->handle,
+                'payment_method_name' => $paymentMethod->label(),
+                'payment_price' => (float) $paymentMethod->price,
+                'payment_instructions' => $paymentMethod->instructionsText(),
+                'checkout_email' => (string) $payload['email'],
+                'checkout_phone' => $payload['phone'] ?? null,
+                'shipping_same_as_billing' => (bool) $payload['shipping_same_as_billing'],
+            ],
+        );
+
         $cart->update([
             'meta' => array_merge((array) $cart->meta, [
-                'shopdock' => [
-                    'shipping_method' => $shippingMethod->handle,
-                    'payment_method' => $paymentMethod->handle,
-                    'payment' => [
-                        'instructions' => $paymentMethod->instructionsText(),
-                        'price' => (float) $paymentMethod->price,
-                    ],
-                    'checkout' => [
-                        'email' => $payload['email'],
-                        'phone' => $payload['phone'] ?? null,
-                        'shipping_same_as_billing' => (bool) $payload['shipping_same_as_billing'],
-                    ],
-                ],
+                'shopdock' => $shopdockMeta,
             ]),
         ]);
 
@@ -126,7 +129,7 @@ class CheckoutProcessor
             ->withData([
                 'authorized' => $status,
                 'meta' => array_merge((array) $order->meta, [
-                    'shopdock' => array_merge((array) data_get($order->meta, 'shopdock', []), [
+                    'shopdock' => array_merge($this->normalizedShopdockMeta(data_get($order->meta, 'shopdock', [])), [
                         'status_source' => 'storefront-checkout',
                     ]),
                 ]),
@@ -199,54 +202,28 @@ class CheckoutProcessor
     protected function applyCheckoutDetailsToOrder(Order $order, PaymentMethod $paymentMethod, ShippingMethod $shippingMethod, mixed $note): void
     {
         $paymentTotal = (int) round(((float) $paymentMethod->price) * 100);
+        $shopdockMeta = array_merge(
+            $this->normalizedShopdockMeta(data_get($order->meta, 'shopdock', [])),
+            [
+                'shipping_method' => $shippingMethod->handle,
+                'shipping_method_name' => $shippingMethod->label(),
+                'shipping_price' => (float) $shippingMethod->price,
+                'payment_method' => $paymentMethod->handle,
+                'payment_method_name' => $paymentMethod->label(),
+                'payment_price' => (float) $paymentMethod->price,
+                'payment_instructions' => $paymentMethod->instructionsText(),
+                'payment_total' => $paymentTotal,
+            ],
+        );
 
         $order->update([
             'notes' => filled($note) ? trim((string) $note) : null,
             'meta' => array_merge((array) $order->meta, [
-                'shopdock' => array_merge((array) data_get($order->meta, 'shopdock', []), [
-                    'shipping_method' => $shippingMethod->handle,
-                    'payment_method' => $paymentMethod->handle,
-                    'shipping' => [
-                        'name' => $shippingMethod->label(),
-                        'price' => (float) $shippingMethod->price,
-                    ],
-                    'payment' => [
-                        'instructions' => $paymentMethod->instructionsText(),
-                        'name' => $paymentMethod->label(),
-                        'price' => (float) $paymentMethod->price,
-                    ],
-                    'payment_total' => $paymentTotal,
-                ]),
+                'shopdock' => $shopdockMeta,
             ]),
         ]);
 
-        $order->lines()
-            ->where('type', 'payment')
-            ->delete();
-
         if ($paymentTotal > 0) {
-            OrderLine::query()->create([
-                'order_id' => $order->id,
-                'purchasable_type' => PaymentMethod::class,
-                'purchasable_id' => $paymentMethod->id,
-                'type' => 'payment',
-                'description' => $paymentMethod->label(),
-                'option' => null,
-                'identifier' => "shopdock_payment:{$paymentMethod->handle}",
-                'unit_price' => $paymentTotal,
-                'unit_quantity' => 1,
-                'quantity' => 1,
-                'sub_total' => $paymentTotal,
-                'discount_total' => 0,
-                'tax_breakdown' => [],
-                'tax_total' => 0,
-                'total' => $paymentTotal,
-                'notes' => $paymentMethod->instructionsText(),
-                'meta' => [
-                    'handle' => $paymentMethod->handle,
-                ],
-            ]);
-
             $order->update([
                 'total' => $order->total->value + $paymentTotal,
             ]);
@@ -268,5 +245,62 @@ class CheckoutProcessor
         }
 
         Mail::to($email)->send(new OrderAwaitingPaymentMail($order, $content));
+    }
+
+    /**
+     * @param  array<string, mixed>  $meta
+     * @return array<string, scalar|null>
+     */
+    protected function normalizedShopdockMeta(array $meta): array
+    {
+        $normalized = [];
+
+        foreach ($meta as $key => $value) {
+            if (is_scalar($value) || $value === null) {
+                $normalized[$key] = $value;
+            }
+        }
+
+        $shipping = data_get($meta, 'shipping');
+        if (is_array($shipping)) {
+            $normalized['shipping_method_name'] ??= $this->nullableString($shipping['name'] ?? null);
+            $normalized['shipping_price'] ??= $this->nullableFloat($shipping['price'] ?? null);
+        }
+
+        $payment = data_get($meta, 'payment');
+        if (is_array($payment)) {
+            $normalized['payment_method_name'] ??= $this->nullableString($payment['name'] ?? null);
+            $normalized['payment_price'] ??= $this->nullableFloat($payment['price'] ?? null);
+            $normalized['payment_instructions'] ??= $this->nullableString($payment['instructions'] ?? null);
+        }
+
+        $checkout = data_get($meta, 'checkout');
+        if (is_array($checkout)) {
+            $normalized['checkout_email'] ??= $this->nullableString($checkout['email'] ?? null);
+            $normalized['checkout_phone'] ??= $this->nullableString($checkout['phone'] ?? null);
+            $normalized['shipping_same_as_billing'] ??= array_key_exists('shipping_same_as_billing', $checkout)
+                ? (bool) $checkout['shipping_same_as_billing']
+                : null;
+        }
+
+        return $normalized;
+    }
+
+    protected function nullableString(mixed $value): ?string
+    {
+        if (! is_scalar($value) || $value === '') {
+            return null;
+        }
+
+        return (string) $value;
+    }
+
+    protected function nullableFloat(mixed $value): ?float
+    {
+        if (! is_numeric($value)) {
+            return null;
+        }
+
+        return (float) $value;
     }
 }

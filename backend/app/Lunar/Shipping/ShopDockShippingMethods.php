@@ -4,7 +4,7 @@ namespace App\Lunar\Shipping;
 
 use App\Models\ShippingMethod;
 use Closure;
-use Lunar\Base\ShippingManifest;
+use Lunar\Base\ShippingManifestInterface;
 use Lunar\DataTypes\Price;
 use Lunar\DataTypes\ShippingOption;
 use Lunar\Models\Cart;
@@ -18,7 +18,7 @@ class ShopDockShippingMethods
         $taxClass = TaxClass::getDefault() ?: TaxClass::query()->first();
 
         if ($currency && $taxClass) {
-            $manifest = app(ShippingManifest::class);
+            $manifest = app(ShippingManifestInterface::class);
 
             ShippingMethod::query()
                 ->active()
