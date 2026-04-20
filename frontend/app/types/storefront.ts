@@ -130,6 +130,7 @@ export interface ProductListResponse {
     filters: Record<string, string[]>
     price_max: number | null
     price_min: number | null
+    sort: 'recommended' | 'newest' | 'price_asc' | 'price_desc'
   }
   facets: {
     availability: AvailabilityFacet[]
@@ -169,7 +170,9 @@ export interface StorefrontCart {
   currency: string | null
   selected: {
     shipping_method: string | null
+    shipping_method_name: string | null
     payment_method: string | null
+    payment_method_name: string | null
   }
   lines: CartLinePayload[]
   totals: {
@@ -189,7 +192,11 @@ export interface CheckoutOrderPayload {
   notes: string | null
   payment_instructions: string | null
   shipping_method: string | null
+  shipping_method_handle: string | null
+  shipping_method_name: string | null
   payment_method: string | null
+  payment_method_handle: string | null
+  payment_method_name: string | null
   totals: {
     sub_total: PricePayload | null
     shipping_total: PricePayload | null

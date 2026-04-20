@@ -1,0 +1,60 @@
+[     434ms] [WARNING] %cssr:warn%c [Vue Router warn]: No match found for location with path "/eshop/products" 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      
+  at warn$1 (/node_modules/vue-router/dist/devtools-DUDsFuj9.js)
+  at Object.resolve (/node_modules/vue-router/dist/vue-router.js)
+  at ComputedRefImpl.fn (/node_modules/vue-router/dist/vue-router.js)
+ @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/consola/dist/browser.mjs?v=a8725c50:47
+[     434ms] [WARNING] %cssr:warn%c [Vue Router warn]: No match found for location with path "/eshop/products" 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      
+  at warn$1 (/node_modules/vue-router/dist/devtools-DUDsFuj9.js)
+  at Object.resolve (/node_modules/vue-router/dist/vue-router.js)
+  at ComputedRefImpl.fn (/node_modules/vue-router/dist/vue-router.js)
+ @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/consola/dist/browser.mjs?v=a8725c50:47
+[     436ms] [INFO] <Suspense> is an experimental feature and its API will likely change. @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=a8725c50:7232
+[     442ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[     442ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[     448ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[     449ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[     486ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   12826ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   18758ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   18760ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   18761ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   18761ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   19621ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   19623ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   19623ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   19624ms] [WARNING] [Vue Router warn]: No match found for location with path "/eshop/products" @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/vue-router/dist/devtools-DUDsFuj9.js?v=a8725c50:10
+[   98488ms] [LOG] %cssr:success%c Vite server hmr 5 files 
+      background: #2ecc71;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      in 0.002ms 
+  at vite_node_entry_default (/node_modules/@nuxt/vite-builder/dist/vite-node-entry.mjs)
+  at process.processTicksAndRejections (node:internal/process/task_queues)
+  at async Object.renderToString (/node_modules/vue-bundle-renderer/dist/runtime.mjs)
+ @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/consola/dist/browser.mjs?v=a8725c50:47
+[   98488ms] [WARNING] %cssr:warn%c [Vue Router warn]: No match found for location with path "/eshop/products" 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      
+  at warn$1 (/node_modules/vue-router/dist/devtools-DUDsFuj9.js)
+  at Object.resolve (/node_modules/vue-router/dist/vue-router.js)
+  at ComputedRefImpl.fn (/node_modules/vue-router/dist/vue-router.js)
+ @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/consola/dist/browser.mjs?v=a8725c50:47
+[   98491ms] [INFO] <Suspense> is an experimental feature and its API will likely change. @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=a8725c50:7232

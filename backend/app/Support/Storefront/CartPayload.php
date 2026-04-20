@@ -3,6 +3,7 @@
 namespace App\Support\Storefront;
 
 use App\Models\PaymentMethod;
+use App\Models\ShippingMethod;
 use Lunar\Models\Cart;
 use Lunar\Models\Currency;
 use Lunar\Models\ProductVariant;
@@ -21,8 +22,11 @@ class CartPayload
         ]);
 
         $currency = $cart?->currency ?: Currency::getDefault();
+        $selectedShippingHandle = data_get($cart?->meta, 'shopdock.shipping_method');
+        $selectedPaymentHandle = data_get($cart?->meta, 'shopdock.payment_method');
+        $selectedShippingMethod = self::selectedShippingMethod($selectedShippingHandle);
         $paymentMethod = self::selectedPaymentMethod($cart);
-        $paymentTotal = self::paymentFeeCents($paymentMethod);
+        $paymentTotal = self::paymentFeeAmount($paymentMethod, $currency);
         $cartTotal = $cart?->total?->value ?? 0;
 
         return [
@@ -32,8 +36,13 @@ class CartPayload
             'item_count' => $cart?->lines->sum('quantity') ?? 0,
             'currency' => $currency?->code,
             'selected' => [
-                'shipping_method' => data_get($cart?->meta, 'shopdock.shipping_method'),
-                'payment_method' => data_get($cart?->meta, 'shopdock.payment_method'),
+                'shipping_method' => $selectedShippingHandle,
+                'shipping_method_name' => $selectedShippingMethod?->label()
+                    ?? self::metaString($cart, 'shopdock.shipping_method_name'),
+                'payment_method' => $selectedPaymentHandle,
+                'payment_method_name' => $paymentMethod?->label()
+                    ?? self::selectedPaymentLabel($selectedPaymentHandle)
+                    ?? self::metaString($cart, 'shopdock.payment_method_name'),
             ],
             'lines' => $cart?->lines
                 ->map(fn ($line): array => self::line($line))
@@ -46,6 +55,15 @@ class CartPayload
                 'grand_total' => MoneyPayload::fromMinor($cartTotal + $paymentTotal, $currency),
             ],
         ];
+    }
+
+    protected static function selectedShippingMethod(?string $handle): ?ShippingMethod
+    {
+        if (! $handle) {
+            return null;
+        }
+
+        return ShippingMethod::query()->firstWhere('handle', $handle);
     }
 
     protected static function selectedPaymentMethod(?Cart $cart): ?PaymentMethod
@@ -61,13 +79,31 @@ class CartPayload
             ->firstWhere('handle', $handle);
     }
 
-    protected static function paymentFeeCents(?PaymentMethod $paymentMethod): int
+    protected static function selectedPaymentLabel(?string $handle): ?string
+    {
+        if (! $handle) {
+            return null;
+        }
+
+        return PaymentMethod::query()
+            ->firstWhere('handle', $handle)
+            ?->label();
+    }
+
+    protected static function paymentFeeAmount(?PaymentMethod $paymentMethod, ?Currency $currency): int
     {
         if (! $paymentMethod) {
             return 0;
         }
 
-        return (int) round(((float) $paymentMethod->price) * 100);
+        return StorefrontAmount::fromDecimal($paymentMethod->price, $currency);
+    }
+
+    protected static function metaString(?Cart $cart, string $path): ?string
+    {
+        $value = data_get($cart?->meta, $path);
+
+        return is_scalar($value) && $value !== '' ? (string) $value : null;
     }
 
     /**

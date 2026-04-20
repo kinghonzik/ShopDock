@@ -1,0 +1,113 @@
+- generic [ref=e3]:
+  - status [ref=e4]: Kontakt | LK Kosmetika
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "LK Kosmetika LK Kosmetika" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img "LK Kosmetika" [ref=e8]
+        - generic [ref=e9]: LK Kosmetika
+      - navigation [ref=e10]:
+        - link "Úvod" [ref=e11] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e12] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e13] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e14] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e15] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e16] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e17] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e18] [cursor=pointer]:
+          - /url: /eshop/products
+      - link "Košík 0" [ref=e19] [cursor=pointer]:
+        - /url: /kosik
+        - generic [ref=e20]: Košík
+        - strong [ref=e21]: "0"
+  - main [ref=e22]:
+    - article [ref=e23]:
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - generic [ref=e28]: Kontakt
+          - heading "Ozvěte se nebo se stavte v salonu" [level=1] [ref=e29]
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - heading "Lucie Kováříková" [level=2] [ref=e32]
+            - generic [ref=e33]:
+              - generic [ref=e34]: E-mail
+              - link "info@lkkosmetika.cz" [ref=e35] [cursor=pointer]:
+                - /url: mailto:info@lkkosmetika.cz
+              - generic [ref=e36]: Mobil
+              - link "+420 731 481 191" [ref=e37] [cursor=pointer]:
+                - /url: tel:+420731481191
+              - generic [ref=e38]: Adresa
+              - generic [ref=e39]: Česká Bělá 122, Česká Bělá, PSČ 582 61
+              - generic [ref=e40]: IČ
+              - generic [ref=e41]: 888 28 808
+          - complementary [ref=e42]:
+            - generic [ref=e43]: Návštěva
+            - generic [ref=e44]:
+              - paragraph [ref=e45]: Pokud si nejste jistá, které ošetření zvolit, napište nebo zavolejte. Společně vybereme variantu podle typu pleti, citlivosti i očekávání.
+              - paragraph [ref=e46]: Na první návštěvě je vždy důležitější správná volba postupu než co největší množství úkonů navíc.
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - generic [ref=e49]: Mapa
+            - link "Otevřít v mapách" [ref=e50] [cursor=pointer]:
+              - /url: https://www.google.com/maps/search/?api=1&query=49.6434001,15.6911913
+          - iframe [ref=e52]:
+            - generic [ref=f1e3]:
+              - region "Mapa" [ref=f1e4]
+              - iframe [ref=f1e9]:
+                
+  - contentinfo [ref=e53]:
+    - generic [ref=e54]:
+      - generic [ref=e55]:
+        - generic [ref=e56]:
+          - generic [ref=e57]: Kontakt
+          - heading "Lucie Kováříková" [level=2] [ref=e58]
+          - generic [ref=e59]:
+            - link "info@lkkosmetika.cz" [ref=e60] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+            - link "+420 731 481 191" [ref=e61] [cursor=pointer]:
+              - /url: tel:+420731481191
+            - generic [ref=e62]: Česká Bělá 122, PSČ 582 61
+            - generic [ref=e63]: "IČ: 888 28 808"
+          - generic [ref=e64]:
+            - link "Zpracování osobních údajů" [ref=e65] [cursor=pointer]:
+              - /url: /gdpr
+            - link "Obchodní podmínky" [ref=e66] [cursor=pointer]:
+              - /url: /obchodni-podminky
+        - link "LK Kosmetika" [ref=e68] [cursor=pointer]:
+          - /url: /
+          - img "LK Kosmetika" [ref=e69]
+        - navigation [ref=e70]:
+          - generic [ref=e71]: Navigace
+          - generic [ref=e72]:
+            - link "Úvod" [ref=e73] [cursor=pointer]:
+              - /url: /
+            - link "O mně" [ref=e74] [cursor=pointer]:
+              - /url: /o-mne
+            - link "Kosmetika" [ref=e75] [cursor=pointer]:
+              - /url: /kosmetika
+            - link "Mezoterapie" [ref=e76] [cursor=pointer]:
+              - /url: /mezoterapie
+            - link "Lash & Brow Bar" [ref=e77] [cursor=pointer]:
+              - /url: /brow-lash-bar
+            - link "Depilace" [ref=e78] [cursor=pointer]:
+              - /url: /depilace
+            - link "Kontakt" [ref=e79] [cursor=pointer]:
+              - /url: /kontakt
+            - link "E-shop" [ref=e80] [cursor=pointer]:
+              - /url: /eshop/products
+      - generic [ref=e81]:
+        - generic [ref=e82]:
+          - link "Facebook" [ref=e83] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img "Facebook" [ref=e84]
+          - link "Instagram" [ref=e85] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img "Instagram" [ref=e86]
+        - paragraph [ref=e87]: LK Kosmetika © 2026

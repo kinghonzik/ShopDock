@@ -1,0 +1,3 @@
+[    1181ms] [INFO] <Suspense> is an experimental feature and its API will likely change. @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=a8725c50:7232
+[   77815ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/_nuxt/pages/eshop/products/index.vue?t=1776337127139&macro=true:0
+[   77816ms] [ERROR] [vite] Failed to reload /pages/eshop/products/index.vue?macro=true. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://localhost:3000/_nuxt/@vite/client:808

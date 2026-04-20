@@ -7,6 +7,7 @@ const route = useRoute()
 const api = useStorefrontApi()
 const { data: settings } = await useStorefrontSettings()
 const cartStore = useStorefrontCart()
+const wishlist = useStorefrontWishlist()
 
 const { data: product, error } = await useAsyncData(
   () => `product-${route.params.slug}`,
@@ -19,6 +20,10 @@ const quantity = ref(1)
 const addToCartPending = ref(false)
 const addToCartMessage = ref<string | null>(null)
 const addToCartError = ref<string | null>(null)
+
+onMounted(() => {
+  wishlist.ensureLoaded()
+})
 
 const variants = computed(() => {
   if (product.value?.variants?.length) {
@@ -235,6 +240,13 @@ useSeoMeta({
                     Vybraná varianta: {{ selectedVariantLabel }}
                   </p>
                 </div>
+
+                <ShopWishlistButton
+                  :name="product.name"
+                  :slug="product.slug"
+                  class="detail-purchase__wishlist"
+                  variant="detail"
+                />
               </div>
 
               <div v-if="settings.catalogue.mode === 'shop'" class="detail-purchase__cart">
@@ -381,6 +393,7 @@ useSeoMeta({
   padding: 0;
   border-radius: 16px;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .detail-gallery__thumb.is-active {
@@ -432,7 +445,15 @@ useSeoMeta({
 }
 
 .detail-purchase__price-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 0.15rem 0 0;
+}
+
+.detail-purchase__wishlist {
+  flex-shrink: 0;
 }
 
 .detail-purchase__cart {
@@ -630,6 +651,7 @@ useSeoMeta({
     padding: 1rem;
   }
 
+  .detail-purchase__price-row,
   .detail-purchase__fact,
   .detail-purchase__variant-list button {
     flex-direction: column;
@@ -641,7 +663,8 @@ useSeoMeta({
     align-items: stretch;
   }
 
-  .detail-purchase__cart-button {
+  .detail-purchase__cart-button,
+  .detail-purchase__wishlist {
     width: 100%;
   }
 }

@@ -3,6 +3,7 @@
 namespace App\Lunar\Shipping;
 
 use App\Models\ShippingMethod;
+use App\Support\Storefront\StorefrontAmount;
 use Closure;
 use Lunar\Base\ShippingManifestInterface;
 use Lunar\DataTypes\Price;
@@ -30,7 +31,7 @@ class ShopDockShippingMethods
                         name: $method->label(),
                         description: $method->descriptionText(),
                         identifier: self::identifier($method->handle),
-                        price: new Price((int) round(((float) $method->price) * 100), $currency, 1),
+                        price: new Price(StorefrontAmount::fromDecimal($method->price, $currency), $currency, 1),
                         taxClass: $taxClass,
                         option: $method->label(),
                         meta: [

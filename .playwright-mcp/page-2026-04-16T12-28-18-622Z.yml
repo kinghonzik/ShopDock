@@ -1,0 +1,181 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "LK Kosmetika LK Kosmetika" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img "LK Kosmetika" [ref=e7]
+        - generic [ref=e8]: LK Kosmetika
+      - navigation [ref=e9]:
+        - link "Úvod" [ref=e10] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e11] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e12] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e13] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e14] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e15] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e16] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e17] [cursor=pointer]:
+          - /url: /eshop/products
+      - link "Košík 0" [ref=e18] [cursor=pointer]:
+        - /url: /kosik
+        - generic [ref=e19]: Košík
+        - strong [ref=e20]: "0"
+  - main [ref=e21]:
+    - article [ref=e22]:
+      - generic [ref=e25]:
+        - generic [ref=e26]: Salonové služby
+        - heading "Kosmetické služby" [level=1] [ref=e27]
+        - paragraph [ref=e29]: Pracuji s italskou farmaceutickou kosmetikou PhysioNatura, která využívá pro výrobu své kosmetiky extrakty z červených hroznů odrůd Negroamaro a Primitivo a extrakty z odrůdy oliv Croatia. Ve složení používá bezpečné konzervanty a neobsahuje parabeny a silikony.
+      - list [ref=e32]:
+        - listitem [ref=e33]:
+          - generic [ref=e34]:
+            - img "Hydratační kosmetické ošetření Grape – Hyaluron" [ref=e36]
+            - generic [ref=e37]:
+              - heading "Řada z tokajských vinných hroznů pro hydrataci Grape – Hyaluron" [level=2] [ref=e38]
+              - generic [ref=e39]: 690 Kč / 105 min
+            - generic [ref=e40]:
+              - paragraph [ref=e41]: Stárnutí kůže je komplexní, genetický a biochemický proces ve kterém hrajou klíčovou roli volné radikály. Řada Solanie Grape – Hyaluron obsahuje speciální TO Complex s vysokým obsahem polyfenolů, je schopen neutralitzovat škodlivé volné radikály v kožních buňkách, aby zpomalil proces stárnutí.
+              - paragraph [ref=e42]: TO Complex obsahuje speciální složky na olejové bázi a jejich účinek dotváří kyselina hyaluronová, takže hloubkově hydratuje tkáně odpovědné za vzhled zdravé pokožky.
+            - generic [ref=e43]:
+              - group [ref=e44]:
+                - generic "Pro koho je toto ošetření vhodné? −" [ref=e45] [cursor=pointer]
+                - list [ref=e46]:
+                  - listitem [ref=e47]: Tato řada je vhodná pro všechny typy pleti.
+                  - listitem [ref=e48]: Pokud nevíte, které ošetření si pro začátek vybrat, je Grape – Hyaluron dobrá první volba.
+                  - listitem [ref=e49]: Snese ji citlivá, mastná i suchá až alipická pleť a je ideální i pro normální typ pleti, kde není potřeba nic řešit hlouběji.
+              - group [ref=e50]:
+                - generic "Ošetření zahrnuje +" [ref=e51] [cursor=pointer]
+        - listitem [ref=e52]:
+          - generic [ref=e53]:
+            - img "Kosmetické ošetření Black Soap" [ref=e55]
+            - generic [ref=e56]:
+              - heading "Řada z černého mýdla pro problematickou pleť Black Soap" [level=2] [ref=e57]
+              - generic [ref=e58]: 790 Kč / 105 min
+            - generic [ref=e59]:
+              - paragraph [ref=e60]: Seboroická pokožka je jedním z hlavních problémů v kosmetických salonech, který se neobjevuje pouze u mladé generace, ale i u dospělých. Povrch pokožky je pokryt extra mazem a blokuje zdravé procesy, jako je dýchání pokožky a pronikání účinných látek.
+              - paragraph [ref=e61]: Černé mýdlo je historickou magickou zbraní kosmetických salonů při léčbě seboroických typů pleti. Je to také jedna z nejlepších voleb k léčbě akné, zánětů a nečistot pro doma.
+              - paragraph [ref=e62]: Černé mýdlo Solanie redukuje svědění kůže, mírní záněty a má silné antibakteriální účinky. Pomáhá obnovit normální tvorbu kožního mazu a zmatňuje povrch pokožky.
+            - generic [ref=e63]:
+              - group [ref=e64]:
+                - generic "Pro koho je toto ošetření vhodné? −" [ref=e65] [cursor=pointer]
+                - list [ref=e66]:
+                  - listitem [ref=e67]: pro stav pleti Seborrhoea sicca se šupinami, zarudnutím, napětím po kontaktu s vodou a lesknoucím se povrchem pleti
+                  - listitem [ref=e68]: pro stav pleti Seborrhoea oleosa s mastným leskem, velkými póry a sklonem tvořit komedony
+              - group [ref=e69]:
+                - generic "Ošetření zahrnuje +" [ref=e70] [cursor=pointer]
+        - listitem [ref=e71]:
+          - generic [ref=e72]:
+            - img "Kosmetické ošetření s AHA kyselinami" [ref=e74]
+            - generic [ref=e75]:
+              - heading "Řada pro obnovu a harmonizaci pleti s AHA kyselinami" [level=2] [ref=e76]
+              - generic [ref=e77]: 890 Kč / 105 min
+            - generic [ref=e78]:
+              - paragraph [ref=e79]: Jde o speciální luxusní ošetření, při kterém ovocné kyseliny ztenčují vaši ztluštělou zrohovatělou vrstvu, takže pokožka může dýchat a nečistoty se snadno vylučují. Vaše velké póry jsou zjemněny a povrch pokožky je rovnoměrnější.
+              - paragraph [ref=e80]: Aktivují se fyziologické procesy, které mohou redukovat jemné povrchové linie a omlazovat váš vzhled. Unikátní přípravky s inhibičním účinkem na pigmentaci redukují nepříjemné tmavé skvrny a nerovnoměrnou barvu.
+              - paragraph [ref=e81]: Je to jedna z nejoblíbenějších procedur pro obnovu pleti pro svou účinnost a doporučuje se pro podzimní nebo zimní období pro její UV citlivý účinek.
+            - generic [ref=e82]:
+              - group [ref=e83]:
+                - generic "Pro koho je toto ošetření vhodné? −" [ref=e84] [cursor=pointer]
+                - list [ref=e85]:
+                  - listitem [ref=e86]: ke zlepšení stavu pigmentované, problematické nebo stárnoucí pleti
+                  - listitem [ref=e87]: k dosažení nebo udržení mladistvého vzhledu pleti
+                  - listitem [ref=e88]: věková skupina 20+
+              - group [ref=e89]:
+                - generic "Ošetření zahrnuje +" [ref=e90] [cursor=pointer]
+        - listitem [ref=e91]:
+          - generic [ref=e92]:
+            - generic [ref=e93]:
+              - img "Peptidové kosmetické ošetření" [ref=e94]
+              - img "Kryo lžíce pro chladovou masáž" [ref=e95]
+            - generic [ref=e96]:
+              - heading "Řada 3 Peptides superkomplex pro mezoterapeutický efekt bez jehel a masáž Kryo lžícemi" [level=2] [ref=e97]
+              - generic [ref=e98]: 950 Kč / 105 min
+            - generic [ref=e99]:
+              - paragraph [ref=e100]: Řada Solanie 3 Peptides nabízí efektivní řešení pro dámy, které se bojí jehel používaných při lékařských estetických ošetřeních. Omlazující efekt podobný botoxu bude snadno dostupný i u vás doma s produkty mezoterapie Solanie.
+              - paragraph [ref=e101]: Při ošetření ledovou lžičkou Kryo můžeme tlakem na energetické body na obličeji a kombinací chladové terapie lymfatické stimulační masáže dosáhnout osvěžujícího, uvolňujícího, velkolepého výsledku.
+            - generic [ref=e102]:
+              - group [ref=e103]:
+                - generic "Na co je tato řada zaměřená −" [ref=e104] [cursor=pointer]
+                - list [ref=e105]:
+                  - listitem [ref=e106]: zpevnění pleti, vyhlazení vrásek a obnovení hustoty pleti
+                  - listitem [ref=e107]: snížení hloubky vrásek v důsledku stažení obličejových svalů
+                  - listitem [ref=e108]: okamžitou a velkolepou hydrataci různých vrstev pokožky
+                  - listitem [ref=e109]: optimalizaci produkce kožního mazu a snížení zánětlivých procesů na povrchu kůže
+                  - listitem [ref=e110]: minimalizaci zarudnutí pokožky a nepříjemného podráždění na citlivé pokožce
+              - group [ref=e111]:
+                - generic "Ošetření zahrnuje +" [ref=e112] [cursor=pointer]
+        - listitem [ref=e113]:
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - img "Arganové liftingové ošetření Gua Sha" [ref=e116]
+              - img "Kámen Gua Sha z růžového křemene" [ref=e117]
+            - generic [ref=e118]:
+              - heading "Řada z arganových rostlinných kmenových buněk pro konturování a lifting pomocí Gua Sha" [level=2] [ref=e119]
+              - generic [ref=e120]: 990 Kč / 105 min
+            - generic [ref=e121]:
+              - paragraph [ref=e122]: Mezi moderními kosmetickými metodami bylo jedním z nejslibnějších objevů realizace účinku rostlinných kmenových buněk na pokožku. Dodávají buňkám odpovědným za produkci pokožky vitalitu a sílu, a tak omlazují pokožku.
+              - paragraph [ref=e123]: Produktová řada Solanie Argan využívá rostlinné kmenové buňky získané z arganového dřeva k boji proti známkám stárnutí pleti. Na rozdíl od jiných produktů péče o pleť pronikají její bylinné složky do dermis a omlazují kožní buňky v místě chrono-stárnutí.
+              - paragraph [ref=e124]: Holistická masáž růžovým křemenem kamenem Gua Sha snižuje napětí v obličejových svalech, zlepšuje cirkulaci lymfy a metabolismus. To vytváří pružnější a pevnější pokožku.
+            - generic [ref=e125]:
+              - group [ref=e126]:
+                - generic "Komu ji doporučujeme? −" [ref=e127] [cursor=pointer]
+                - list [ref=e128]:
+                  - listitem [ref=e129]: pro vrásčitou, slabě fungující suchou pleť, aby byla mladistvá a měla ostřejší kontury
+                  - listitem [ref=e130]: věková skupina 35+
+              - group [ref=e131]:
+                - generic "Ošetření zahrnuje +" [ref=e132] [cursor=pointer]
+  - contentinfo [ref=e133]:
+    - generic [ref=e134]:
+      - generic [ref=e135]:
+        - generic [ref=e136]:
+          - generic [ref=e137]: Kontakt
+          - heading "Lucie Kováříková" [level=2] [ref=e138]
+          - generic [ref=e139]:
+            - link "info@lkkosmetika.cz" [ref=e140] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+            - link "+420 731 481 191" [ref=e141] [cursor=pointer]:
+              - /url: tel:+420731481191
+            - generic [ref=e142]: Česká Bělá 122, PSČ 582 61
+            - generic [ref=e143]: "IČ: 888 28 808"
+          - generic [ref=e144]:
+            - link "Zpracování osobních údajů" [ref=e145] [cursor=pointer]:
+              - /url: /gdpr
+            - link "Obchodní podmínky" [ref=e146] [cursor=pointer]:
+              - /url: /obchodni-podminky
+        - link "LK Kosmetika" [ref=e148] [cursor=pointer]:
+          - /url: /
+          - img "LK Kosmetika" [ref=e149]
+        - navigation [ref=e150]:
+          - generic [ref=e151]: Navigace
+          - generic [ref=e152]:
+            - link "Úvod" [ref=e153] [cursor=pointer]:
+              - /url: /
+            - link "O mně" [ref=e154] [cursor=pointer]:
+              - /url: /o-mne
+            - link "Kosmetika" [ref=e155] [cursor=pointer]:
+              - /url: /kosmetika
+            - link "Mezoterapie" [ref=e156] [cursor=pointer]:
+              - /url: /mezoterapie
+            - link "Lash & Brow Bar" [ref=e157] [cursor=pointer]:
+              - /url: /brow-lash-bar
+            - link "Depilace" [ref=e158] [cursor=pointer]:
+              - /url: /depilace
+            - link "Kontakt" [ref=e159] [cursor=pointer]:
+              - /url: /kontakt
+            - link "E-shop" [ref=e160] [cursor=pointer]:
+              - /url: /eshop/products
+      - generic [ref=e161]:
+        - generic [ref=e162]:
+          - link "Facebook" [ref=e163] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img "Facebook" [ref=e164]
+          - link "Instagram" [ref=e165] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img "Instagram" [ref=e166]
+        - paragraph [ref=e167]: LK Kosmetika © 2026

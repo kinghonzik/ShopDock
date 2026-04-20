@@ -29,8 +29,7 @@ class ProductController extends Controller
         $query = $this->applyFilters($this->catalogueQuery(), $request);
         $matchedProductIds = $this->matchedProductIds(clone $query);
 
-        $products = $query
-            ->orderByDesc('id')
+        $products = $this->applySorting($query, $request)
             ->paginate($this->perPage($request))
             ->withQueryString();
 
@@ -47,6 +46,7 @@ class ProductController extends Controller
                 'filters' => $this->selectedFilterHandles($request),
                 'price_max' => $this->selectedMaxPrice($request),
                 'price_min' => $this->selectedMinPrice($request),
+                'sort' => $this->selectedSort($request),
             ],
             'facets' => $this->buildFacets($matchedProductIds, $catalogueProductIds),
         ]);
@@ -612,5 +612,52 @@ class ProductController extends Controller
         $perPage = (int) $request->integer('per_page', 12);
 
         return min(max($perPage, 1), 48);
+    }
+
+    protected function selectedSort(Request $request): string
+    {
+        $sort = strtolower(trim((string) $request->query('sort', 'recommended')));
+
+        return in_array($sort, ['recommended', 'newest', 'price_asc', 'price_desc'], true)
+            ? $sort
+            : 'recommended';
+    }
+
+    protected function applySorting(Builder $query, Request $request): Builder
+    {
+        $productTable = $query->getModel()->getTable();
+        $sort = $this->selectedSort($request);
+
+        return match ($sort) {
+            'newest', 'recommended' => $query
+                ->orderByDesc("{$productTable}.id"),
+            'price_asc' => $query
+                ->orderBy($this->productPriceSubquery(), 'asc')
+                ->orderByDesc("{$productTable}.id"),
+            'price_desc' => $query
+                ->orderBy($this->productPriceSubquery(), 'desc')
+                ->orderByDesc("{$productTable}.id"),
+            default => $query
+                ->orderByDesc("{$productTable}.id"),
+        };
+    }
+
+    protected function productPriceSubquery()
+    {
+        $currency = Currency::getDefault();
+        $variantTable = (new ProductVariant)->getTable();
+        $priceTable = config('lunar.database.table_prefix', 'lunar_').'prices';
+        $productTable = (new Product)->getTable();
+
+        return DB::table($variantTable)
+            ->join($priceTable, function ($join) use ($priceTable, $variantTable): void {
+                $join->on("{$priceTable}.priceable_id", '=', "{$variantTable}.id")
+                    ->where("{$priceTable}.priceable_type", '=', (new ProductVariant)->getMorphClass())
+                    ->whereNull("{$priceTable}.customer_group_id")
+                    ->where("{$priceTable}.min_quantity", '=', 1);
+            })
+            ->whereColumn("{$variantTable}.product_id", "{$productTable}.id")
+            ->when($currency, fn ($builder) => $builder->where("{$priceTable}.currency_id", $currency->id))
+            ->selectRaw("MIN({$priceTable}.price)");
     }
 }

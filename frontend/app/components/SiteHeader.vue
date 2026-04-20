@@ -4,9 +4,11 @@ import { navigationLinks } from '~/data/presentation'
 const route = useRoute()
 const isMenuOpen = ref(false)
 const { cart, ensureLoaded } = useStorefrontCart()
+const wishlist = useStorefrontWishlist()
 
 onMounted(() => {
   void ensureLoaded()
+  wishlist.ensureLoaded()
 })
 
 watch(() => route.fullPath, () => {
@@ -45,10 +47,17 @@ function isActive(target: string) {
         </NuxtLink>
       </nav>
 
-      <NuxtLink :class="{ 'is-active': isActive('/kosik') }" class="site-cart" to="/kosik">
-        <span>Košík</span>
-        <strong>{{ cart.item_count }}</strong>
-      </NuxtLink>
+      <div class="site-actions">
+        <NuxtLink :class="{ 'is-active': isActive('/oblibene') }" class="site-pill" to="/oblibene">
+          <span>Oblíbené</span>
+          <strong>{{ wishlist.count }}</strong>
+        </NuxtLink>
+
+        <NuxtLink :class="{ 'is-active': isActive('/kosik') }" class="site-pill" to="/kosik">
+          <span>Košík</span>
+          <strong>{{ cart.item_count }}</strong>
+        </NuxtLink>
+      </div>
     </div>
   </header>
 </template>
@@ -106,7 +115,15 @@ function isActive(target: string) {
   min-width: 0;
 }
 
-.site-cart {
+.site-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-left: auto;
+}
+
+.site-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -121,9 +138,15 @@ function isActive(target: string) {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
-.site-cart strong {
+.site-pill:hover {
+  border-color: rgba(181, 155, 87, 0.38);
+  color: var(--color-ink);
+}
+
+.site-pill strong {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -137,7 +160,7 @@ function isActive(target: string) {
   letter-spacing: 0;
 }
 
-.site-cart.is-active {
+.site-pill.is-active {
   border-color: rgba(181, 155, 87, 0.6);
 }
 
@@ -202,8 +225,8 @@ function isActive(target: string) {
     display: flex;
   }
 
-  .site-cart {
-    margin-left: auto;
+  .site-actions {
+    margin-left: 0;
   }
 }
 
@@ -212,8 +235,13 @@ function isActive(target: string) {
     font-size: 1.55rem;
   }
 
-  .site-cart {
+  .site-actions {
     width: 100%;
+    justify-content: stretch;
+  }
+
+  .site-pill {
+    flex: 1;
     justify-content: center;
   }
 }

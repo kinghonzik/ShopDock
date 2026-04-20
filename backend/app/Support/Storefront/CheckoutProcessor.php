@@ -9,11 +9,14 @@ use App\Models\LegacySetting;
 use App\Models\PaymentMethod;
 use App\Models\ShippingMethod;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
+use Lunar\Exceptions\DisallowMultipleCartOrdersException;
 use Lunar\Facades\CartSession;
 use Lunar\Facades\Payments;
 use Lunar\Facades\ShippingManifest;
+use Lunar\Models\Cart;
 use Lunar\Models\Country;
 use Lunar\Models\Order;
 
@@ -30,119 +33,173 @@ class CheckoutProcessor
             ]);
         }
 
-        $cart = CartSession::current(calculate: true);
+        $cartId = $this->resolveCheckoutCartId();
+        ['order' => $order, 'paymentMethod' => $paymentMethod] = DB::transaction(function () use ($cartId, $payload): array {
+            $cart = $this->lockCheckoutCart($cartId);
 
-        if (! $cart || $cart->lines->isEmpty()) {
-            throw ValidationException::withMessages([
-                'cart' => ['Kosik je prazdny.'],
-            ]);
-        }
-
-        $shippingMethod = ShippingMethod::query()
-            ->active()
-            ->firstWhere('handle', $payload['shipping_method']);
-
-        if (! $shippingMethod) {
-            throw ValidationException::withMessages([
-                'shipping_method' => ['Vyberte platnou dopravu.'],
-            ]);
-        }
-
-        $paymentMethod = PaymentMethod::query()
-            ->active()
-            ->whereHas('shippingMethods', fn ($query) => $query->where('shopdock_shipping_methods.id', $shippingMethod->id))
-            ->firstWhere('handle', $payload['payment_method']);
-
-        if (! $paymentMethod) {
-            throw ValidationException::withMessages([
-                'payment_method' => ['Vyberte platnou platbu pro zvolenou dopravu.'],
-            ]);
-        }
-
-        if ($user = Auth::guard('web')->user()) {
-            if ($customer = $user->latestCustomer()) {
-                $cart->setCustomer($customer);
+            if (! $cart) {
+                throw ValidationException::withMessages([
+                    'cart' => ['Kosik je prazdny.'],
+                ]);
             }
-        }
 
-        $billingAddress = $this->makeAddressPayload(
-            data: (array) $payload['billing_address'],
-            email: (string) $payload['email'],
-            phone: $payload['phone'] ?? null,
-        );
+            if ($cart->hasCompletedOrders()) {
+                throw ValidationException::withMessages([
+                    'checkout' => ['Tento kosik uz byl odeslany.'],
+                ]);
+            }
 
-        $shippingAddress = $payload['shipping_same_as_billing']
-            ? $billingAddress
-            : $this->makeAddressPayload(
-                data: (array) $payload['shipping_address'],
+            if ($cart->lines->isEmpty()) {
+                throw ValidationException::withMessages([
+                    'cart' => ['Kosik je prazdny.'],
+                ]);
+            }
+
+            $shippingMethod = ShippingMethod::query()
+                ->active()
+                ->firstWhere('handle', $payload['shipping_method']);
+
+            if (! $shippingMethod) {
+                throw ValidationException::withMessages([
+                    'shipping_method' => ['Vyberte platnou dopravu.'],
+                ]);
+            }
+
+            $paymentMethod = PaymentMethod::query()
+                ->active()
+                ->whereHas('shippingMethods', fn ($query) => $query->where('shopdock_shipping_methods.id', $shippingMethod->id))
+                ->firstWhere('handle', $payload['payment_method']);
+
+            if (! $paymentMethod) {
+                throw ValidationException::withMessages([
+                    'payment_method' => ['Vyberte platnou platbu pro zvolenou dopravu.'],
+                ]);
+            }
+
+            if ($user = Auth::guard('web')->user()) {
+                if ($customer = $user->latestCustomer()) {
+                    $cart->setCustomer($customer);
+                }
+            }
+
+            $billingAddress = $this->makeAddressPayload(
+                data: (array) $payload['billing_address'],
                 email: (string) $payload['email'],
                 phone: $payload['phone'] ?? null,
             );
 
-        $cart->setBillingAddress($billingAddress);
-        $cart->setShippingAddress($shippingAddress);
+            $shippingAddress = $payload['shipping_same_as_billing']
+                ? $billingAddress
+                : $this->makeAddressPayload(
+                    data: (array) $payload['shipping_address'],
+                    email: (string) $payload['email'],
+                    phone: $payload['phone'] ?? null,
+                );
 
-        $shopdockMeta = array_merge(
-            $this->normalizedShopdockMeta(data_get($cart->meta, 'shopdock', [])),
-            [
-                'shipping_method' => $shippingMethod->handle,
-                'shipping_method_name' => $shippingMethod->label(),
-                'shipping_price' => (float) $shippingMethod->price,
-                'payment_method' => $paymentMethod->handle,
-                'payment_method_name' => $paymentMethod->label(),
-                'payment_price' => (float) $paymentMethod->price,
-                'payment_instructions' => $paymentMethod->instructionsText(),
-                'checkout_email' => (string) $payload['email'],
-                'checkout_phone' => $payload['phone'] ?? null,
-                'shipping_same_as_billing' => (bool) $payload['shipping_same_as_billing'],
-            ],
-        );
+            $cart->setBillingAddress($billingAddress);
+            $cart->setShippingAddress($shippingAddress);
 
-        $cart->update([
-            'meta' => array_merge((array) $cart->meta, [
-                'shopdock' => $shopdockMeta,
-            ]),
-        ]);
+            $shopdockMeta = array_merge(
+                $this->normalizedShopdockMeta(data_get($cart->meta, 'shopdock', [])),
+                [
+                    'shipping_method' => $shippingMethod->handle,
+                    'shipping_method_name' => $shippingMethod->label(),
+                    'shipping_price' => (float) $shippingMethod->price,
+                    'payment_method' => $paymentMethod->handle,
+                    'payment_method_name' => $paymentMethod->label(),
+                    'payment_price' => (float) $paymentMethod->price,
+                    'payment_instructions' => $paymentMethod->instructionsText(),
+                    'checkout_email' => (string) $payload['email'],
+                    'checkout_phone' => $payload['phone'] ?? null,
+                    'shipping_same_as_billing' => (bool) $payload['shipping_same_as_billing'],
+                ],
+            );
 
-        $shippingOption = ShippingManifest::getOption(
-            $cart,
-            ShopDockShippingMethods::identifier($shippingMethod->handle)
-        );
-
-        if (! $shippingOption) {
-            throw ValidationException::withMessages([
-                'shipping_method' => ['Zvolenou dopravu se nepodarilo nacist do kosiku.'],
-            ]);
-        }
-
-        $cart->setShippingOption($shippingOption);
-        $cart->recalculate();
-
-        $order = $cart->createOrder();
-
-        $this->applyCheckoutDetailsToOrder($order, $paymentMethod, $shippingMethod, $payload['note'] ?? null);
-
-        $status = $this->statusForPaymentMethod($paymentMethod);
-
-        Payments::driver('cash-in-hand')
-            ->order($order)
-            ->withData([
-                'authorized' => $status,
-                'meta' => array_merge((array) $order->meta, [
-                    'shopdock' => array_merge($this->normalizedShopdockMeta(data_get($order->meta, 'shopdock', [])), [
-                        'status_source' => 'storefront-checkout',
-                    ]),
+            $cart->update([
+                'meta' => array_merge((array) $cart->meta, [
+                    'shopdock' => $shopdockMeta,
                 ]),
-            ])
-            ->authorize();
+            ]);
 
-        $order->refresh()->loadMissing(['billingAddress', 'shippingAddress', 'lines', 'currency']);
+            $shippingOption = ShippingManifest::getOption(
+                $cart,
+                ShopDockShippingMethods::identifier($shippingMethod->handle)
+            );
+
+            if (! $shippingOption) {
+                throw ValidationException::withMessages([
+                    'shipping_method' => ['Zvolenou dopravu se nepodarilo nacist do kosiku.'],
+                ]);
+            }
+
+            $cart->setShippingOption($shippingOption);
+            $cart->recalculate();
+
+            try {
+                $order = $cart->createOrder();
+            } catch (DisallowMultipleCartOrdersException) {
+                throw ValidationException::withMessages([
+                    'checkout' => ['Tento kosik uz byl odeslany.'],
+                ]);
+            }
+
+            $this->applyCheckoutDetailsToOrder($order, $paymentMethod, $shippingMethod, $payload['note'] ?? null);
+
+            $status = $this->statusForPaymentMethod($paymentMethod);
+
+            Payments::driver('cash-in-hand')
+                ->order($order)
+                ->withData([
+                    'authorized' => $status,
+                    'meta' => array_merge((array) $order->meta, [
+                        'shopdock' => array_merge($this->normalizedShopdockMeta(data_get($order->meta, 'shopdock', [])), [
+                            'status_source' => 'storefront-checkout',
+                        ]),
+                    ]),
+                ])
+                ->authorize();
+
+            return [
+                'order' => $order->refresh()->loadMissing(['billingAddress', 'shippingAddress', 'lines', 'currency']),
+                'paymentMethod' => $paymentMethod,
+            ];
+        });
 
         $this->sendConfirmationMail($order, $paymentMethod, (string) $payload['email']);
 
         CartSession::forget(false);
 
         return $order;
+    }
+
+    protected function resolveCheckoutCartId(): ?int
+    {
+        $cartId = session()->get(config('lunar.cart_session.session_key'));
+
+        if (! $cartId && ($user = Auth::guard('web')->user())) {
+            $cartId = $user->carts()->active()->first()?->id;
+        }
+
+        return $cartId ? (int) $cartId : null;
+    }
+
+    protected function lockCheckoutCart(?int $cartId): ?Cart
+    {
+        if (! $cartId) {
+            return null;
+        }
+
+        $cart = Cart::query()
+            ->lockForUpdate()
+            ->find($cartId);
+
+        if (! $cart) {
+            return null;
+        }
+
+        $cart->load(config('lunar.cart.eager_load', []));
+
+        return $cart;
     }
 
     /**
@@ -201,7 +258,7 @@ class CheckoutProcessor
 
     protected function applyCheckoutDetailsToOrder(Order $order, PaymentMethod $paymentMethod, ShippingMethod $shippingMethod, mixed $note): void
     {
-        $paymentTotal = (int) round(((float) $paymentMethod->price) * 100);
+        $paymentTotal = StorefrontAmount::fromDecimal($paymentMethod->price, $order->currency);
         $shopdockMeta = array_merge(
             $this->normalizedShopdockMeta(data_get($order->meta, 'shopdock', [])),
             [

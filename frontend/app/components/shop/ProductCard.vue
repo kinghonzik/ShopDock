@@ -34,12 +34,20 @@ const stockLabel = computed(() => {
 
 <template>
   <article class="product-card surface-card">
-    <NuxtLink :to="`/eshop/products/${product.slug}`" class="product-card__media">
-      <img
-        :alt="product.name"
-        :src="product.primary_variant?.thumbnail_url || product.thumbnail_url || '/uvod-2.png'"
-      >
-    </NuxtLink>
+    <div class="product-card__media-wrap">
+      <NuxtLink :to="`/eshop/products/${product.slug}`" class="product-card__media">
+        <img
+          :alt="product.name"
+          :src="product.primary_variant?.thumbnail_url || product.thumbnail_url || '/uvod-2.png'"
+        >
+      </NuxtLink>
+
+      <ShopWishlistButton
+        :name="product.name"
+        :slug="product.slug"
+        class="product-card__wishlist"
+      />
+    </div>
 
     <div class="product-card__body">
       <div class="product-card__badges">
@@ -95,6 +103,10 @@ const stockLabel = computed(() => {
   min-height: 100%;
 }
 
+.product-card__media-wrap {
+  position: relative;
+}
+
 .product-card__media {
   display: block;
   aspect-ratio: 1 / 0.94;
@@ -105,6 +117,13 @@ const stockLabel = computed(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.product-card__wishlist {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 2;
 }
 
 .product-card__body {
@@ -183,6 +202,11 @@ const stockLabel = computed(() => {
 }
 
 @media (max-width: 720px) {
+  .product-card__wishlist {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
   .product-card__footer {
     flex-direction: column;
     align-items: stretch;

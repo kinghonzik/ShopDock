@@ -39,6 +39,8 @@ export interface ServiceSection {
   price?: string
   image: string
   imageAlt: string
+  secondaryImage?: string
+  secondaryImageAlt?: string
   body: string[]
   bullets?: string[]
   facts?: ServiceFact[]
@@ -164,17 +166,18 @@ export const servicePages: Record<string, ServicePageContent> = {
           {
             title: 'Pro koho je toto ošetření vhodné?',
             items: [
-              'Tato řada je vhodná pro všechny typy pleti.',
-              'Pokud nevíte, které ošetření si pro začátek vybrat, je Grape – Hyaluron dobrá první volba.',
-              'Snese ji citlivá, mastná i suchá až alipická pleť a je ideální i pro normální typ pleti, kde není potřeba nic řešit hlouběji.',
+              'Tato řada je vhodná pro všechny typy pleti – snese ji citlivá, mastná i suchá až alipická pleť.',
+              'Pokud nevíte, které ošetření si pro začátek vybrat, je Grape – Hyaluron dobrá první volba. Proto ji uvádím na první místo a doporučuji s ní začít.',
+              'Je to ideální ošetření pro normální typ pleti, kde není potřeba nic řešit hlouběji.',
+              'Při této proceduře poznám, jestli je pro Vás dále vhodnější jiné ošetření, které bude řešit lépe Váš typ pleti. V každém případě se k této řadě můžete kdykoliv vracet a prokládat ji jinými procedurami.',
             ],
           },
           {
             title: 'Ošetření zahrnuje',
             items: [
-              'jemné dočištění tvaru obočí a barvení obočí',
-              'barvení řas a depilaci horního rtu cukrovou pastou',
-              'čištění pleti pomocí Grape – Hyaluron foamy cleanser',
+              'jemné dočištění tvaru obočí a barvení obočí, barvení řas',
+              'depilaci horního rtu cukrovou pastou',
+              'čištění pleti pro odstranění nečistot a make-upu pomocí Grape – Hyaluron foamy cleanser',
               'krémový peeling s kousky hroznových jadérek',
               'tonizaci Grape – Hyaluron tonikem',
               'masáž obličeje, krku a dekoltu s přidáním séra s výtažky z hroznových jadérek',
@@ -191,29 +194,28 @@ export const servicePages: Record<string, ServicePageContent> = {
         image: '/img/kosmetika/k-2.jpg',
         imageAlt: 'Kosmetické ošetření Black Soap',
         body: [
-          'Seboroická pokožka je jedním z hlavních problémů v kosmetických salonech, který se neobjevuje pouze u mladé generace, ale i u dospělých. Povrch pokožky je pokryt extra mazem a blokuje zdravé procesy, jako je dýchání pokožky a pronikání účinných látek.',
-          'Černé mýdlo je historickou magickou zbraní kosmetických salonů při léčbě seboroických typů pleti. Je to také jedna z nejlepších voleb k léčbě akné, zánětů a nečistot pro doma.',
-          'Černé mýdlo Solanie redukuje svědění kůže, mírní záněty a má silné antibakteriální účinky. Pomáhá obnovit normální tvorbu kožního mazu a zmatňuje povrch pokožky.',
+          'Seboroická pokožka je jedním z hlavních problémů v kosmetických salonech, který se neobjevuje pouze u mladé generace, ale i u dospělých. Povrch pokožky je pokryt extra mazem a blokuje zdravé procesy, jako je dýchání pokožky a pronikání účinných látek. Ošetření tohoto typu pleti je velmi složitý proces, který vyžaduje hluboké znalosti složek kosmetických produktů od profesionálních kosmetiček.',
+          'Černé mýdlo je historickou magickou zbraní kosmetických salonů při léčbě seboroických typů pleti. Je to také jedna z nejlepších voleb k léčbě akné, zánětů a nečistot pro doma. Jeho alkalická hodnota pH dokáže zjemnit pokožku, ichtyol redukuje zarudnutí a příznivě působí při zánětech, akné a podrážděné pokožce.',
+          'Černé mýdlo Solanie redukuje svědění kůže, mírní záněty a má silné antibakteriální účinky. Pomáhá obnovit normální tvorbu kožního mazu a zmatňuje povrch pokožky. Složka levandulového oleje chrání vlhkost pokožky během procesu čištění.',
         ],
         lists: [
           {
             title: 'Pro koho je toto ošetření vhodné?',
             items: [
-              'pro stav pleti Seborrhoea sicca se šupinami, zarudnutím, napětím po kontaktu s vodou a lesknoucím se povrchem pleti',
-              'pro stav pleti Seborrhoea oleosa s mastným leskem, velkými póry a sklonem tvořit komedony',
+              'Seborrhoea sicca – smíšený poměr mazu a vody, šupiny, zarudnutí a napětí po kontaktu s vodou, velké póry hnědé/šedé barvy, lesknoucí se povrch pleti (tzv. smíšená pleť)',
+              'Seborrhoea oleosa – pleť se leskne mastnotou, velké póry, sklon tvořit komedony; péče orientovaná hlavně na čištění pleti',
             ],
           },
           {
             title: 'Ošetření zahrnuje',
             items: [
-              'jemné dočištění tvaru obočí a barvení obočí',
-              'barvení řas',
-              'čištění pleti pomocí Black Soap',
+              'jemné dočištění tvaru obočí a barvení obočí, barvení řas',
+              'čištění pleti pro odstranění nečistot a make-upu pomocí Black Soap',
               'pěnový peeling Mango – Rice AHA facial',
               'tonizaci Black tonikem',
-              'změkčující masku Lipamin deep purifying cream s přídavkem akcelerátor gelu nebo parafinový zábal podle stavu pleti',
+              'změkčující masku Lipamin deep purifying cream s přídavkem akcelerátor gelu nebo parafinový zábal (záleží na stavu pleti)',
               'povrchové čištění UZ špachtlí a ruční dočištění pleti',
-              'sérum proti začervenání pleti, gelovou masku Seboherbal fitomask a závěrečný zklidňující krém',
+              'sérum proti začervenání pleti, gelovou masku Seboherbal fitomask a závěrečný krém Solanie Redness neutralizující zklidňující krém',
             ],
           },
         ],
@@ -224,9 +226,9 @@ export const servicePages: Record<string, ServicePageContent> = {
         image: '/img/kosmetika/k-3.jpg',
         imageAlt: 'Kosmetické ošetření s AHA kyselinami',
         body: [
-          'Jde o speciální luxusní ošetření, při kterém ovocné kyseliny ztenčují vaši ztluštělou zrohovatělou vrstvu, takže pokožka může dýchat a nečistoty se snadno vylučují. Vaše velké póry jsou zjemněny a povrch pokožky je rovnoměrnější.',
-          'Aktivují se fyziologické procesy, které mohou redukovat jemné povrchové linie a omlazovat váš vzhled. Unikátní přípravky s inhibičním účinkem na pigmentaci redukují nepříjemné tmavé skvrny a nerovnoměrnou barvu.',
-          'Je to jedna z nejoblíbenějších procedur pro obnovu pleti pro svou účinnost a doporučuje se pro podzimní nebo zimní období pro její UV citlivý účinek.',
+          'Jde o speciální luxusní ošetření, při kterém ovocné kyseliny ztenčují vaši ztluštělou zrohovatělou vrstvu, takže pokožka může dýchat a nečistoty se snadno vylučují. Vaše velké póry jsou zjemněny a povrch pokožky je rovnoměrnější. Aktivují se fyziologické procesy, které mohou redukovat jemné povrchové linie a omlazovat váš vzhled.',
+          'Unikátní přípravky, které mají inhibiční účinek na pigmentaci pokožky, redukují nepříjemné tmavé skvrny a nerovnoměrnou barvu. Tímto ošetřením se dá řešit jak akné, vrásky, tak pigmentace.',
+          'Je to jedna z nejoblíbenějších procedur pro obnovu pleti pro svou účinnost, jelikož jde nejvíce do hloubky. Doporučujeme ji pro podzimní nebo zimní období pro její UV citlivý účinek.',
         ],
         lists: [
           {
@@ -259,6 +261,8 @@ export const servicePages: Record<string, ServicePageContent> = {
         price: '950 Kč / 105 min',
         image: '/img/kosmetika/k-4.jpg',
         imageAlt: 'Peptidové kosmetické ošetření',
+        secondaryImage: '/img/kosmetika/k-5.jpg',
+        secondaryImageAlt: 'Kryo lžíce pro chladovou masáž',
         body: [
           'Řada Solanie 3 Peptides nabízí efektivní řešení pro dámy, které se bojí jehel používaných při lékařských estetických ošetřeních. Omlazující efekt podobný botoxu bude snadno dostupný i u vás doma s produkty mezoterapie Solanie.',
           'Při ošetření ledovou lžičkou Kryo můžeme tlakem na energetické body na obličeji a kombinací chladové terapie lymfatické stimulační masáže dosáhnout osvěžujícího, uvolňujícího, velkolepého výsledku.',
@@ -294,6 +298,8 @@ export const servicePages: Record<string, ServicePageContent> = {
         price: '990 Kč / 105 min',
         image: '/img/kosmetika/k-6.jpg',
         imageAlt: 'Arganové liftingové ošetření Gua Sha',
+        secondaryImage: '/img/kosmetika/k-8.jpg',
+        secondaryImageAlt: 'Kámen Gua Sha z růžového křemene',
         body: [
           'Mezi moderními kosmetickými metodami bylo jedním z nejslibnějších objevů realizace účinku rostlinných kmenových buněk na pokožku. Dodávají buňkám odpovědným za produkci pokožky vitalitu a sílu, a tak omlazují pokožku.',
           'Produktová řada Solanie Argan využívá rostlinné kmenové buňky získané z arganového dřeva k boji proti známkám stárnutí pleti. Na rozdíl od jiných produktů péče o pleť pronikají její bylinné složky do dermis a omlazují kožní buňky v místě chrono-stárnutí.',

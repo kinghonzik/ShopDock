@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lunar_php": {
+      "type": "http",
+      "url": "https://docs.lunarphp.com/mcp"
+    }
+  }
+}

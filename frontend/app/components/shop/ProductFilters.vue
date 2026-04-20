@@ -19,6 +19,7 @@ const route = useRoute()
 const router = useRouter()
 const minPriceInput = ref('')
 const maxPriceInput = ref('')
+const isSubmitting = ref(false)
 
 function nextValues(current: string[], handle: string) {
   return current.includes(handle)
@@ -28,6 +29,20 @@ function nextValues(current: string[], handle: string) {
 
 function isDisabled(count: number, checked: boolean) {
   return count === 0 && !checked
+}
+
+async function applyQuery(nextQuery: Record<string, string | string[]>) {
+  if (isSubmitting.value) {
+    return
+  }
+
+  isSubmitting.value = true
+
+  try {
+    await router.replace({ query: nextQuery })
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 async function updateQuery(key: string, values: string[]) {
@@ -43,7 +58,7 @@ async function updateQuery(key: string, values: string[]) {
     nextQuery[key] = values.join(',')
   }
 
-  await router.push({ query: nextQuery })
+  await applyQuery(nextQuery)
 }
 
 async function updatePriceQuery() {
@@ -65,7 +80,7 @@ async function updatePriceQuery() {
     nextQuery.price_max = maxPriceInput.value.trim()
   }
 
-  await router.push({ query: nextQuery })
+  await applyQuery(nextQuery)
 }
 
 async function clearPriceQuery() {
@@ -80,7 +95,7 @@ async function clearPriceQuery() {
   delete nextQuery.price_min
   delete nextQuery.price_max
 
-  await router.push({ query: nextQuery })
+  await applyQuery(nextQuery)
 }
 
 function toggleAvailability(handle: string) {
@@ -115,12 +130,15 @@ watch(
 </script>
 
 <template>
-  <aside class="filters surface-card">
+  <aside class="filters surface-card" :aria-busy="isSubmitting ? 'true' : 'false'">
     <div class="filters__header">
       <span class="eyebrow">Výběr</span>
       <h2 class="section-title filters__title">
         Filtry
       </h2>
+      <p v-if="isSubmitting" class="filters__status">
+        Upravuji výpis…
+      </p>
     </div>
 
     <details class="filters__group" open>
@@ -268,6 +286,15 @@ watch(
 
 .filters__header {
   margin-bottom: 1rem;
+}
+
+.filters__status {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .filters__title {

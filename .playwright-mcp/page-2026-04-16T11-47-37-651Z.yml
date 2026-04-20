@@ -1,0 +1,140 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "LK Kosmetika LK Kosmetika" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img "LK Kosmetika" [ref=e7]
+        - generic [ref=e8]: LK Kosmetika
+      - navigation [ref=e9]:
+        - link "Úvod" [ref=e10] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e11] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e12] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e13] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e14] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e15] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e16] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e17] [cursor=pointer]:
+          - /url: /eshop/products
+      - link "Košík 0" [ref=e18] [cursor=pointer]:
+        - /url: /kosik
+        - generic [ref=e19]: Košík
+        - strong [ref=e20]: "0"
+  - main [ref=e21]:
+    - article [ref=e22]:
+      - generic [ref=e25]:
+        - generic [ref=e26]: Salonové služby
+        - heading "Mezoterapie" [level=1] [ref=e27]
+        - generic [ref=e28]:
+          - paragraph [ref=e29]: Ke své práci používám kvalitní dermapero značky Dermica of Switzerland, které má bezkonkurenční sílu v motoru. 900 vpichů za sekundu pomocí 12ti jehel zapracují sérum do kůže. Vpichy vytvoří na kůži mikrotraumata, buňky se začnou obnovovat, aby zahojily poraněnou tkáň a nastává tvorba vlastního kolagenu.
+          - paragraph [ref=e30]: Procedura reguluje nadměrný pigment, zlepšuje stav akné, zmírňuje a vyhlazuje jemné vrásky, zlepšuje elasticitu a sílu kůže, zlepšuje stav jizev - hlavně po akné/neštovicích ale i strie a celkově omlazuje pleť, krk a dekolt.
+          - paragraph [ref=e31]: Po této proceduře se nedoporučuje 24 hod aplikovat make-up a také se na 2-3 dny vyhnout slunění včetně solárií.
+        - generic [ref=e32]:
+          - generic [ref=e33]:
+            - term [ref=e34]: Délka ošetření
+            - definition [ref=e35]: cca 60 minut
+          - generic [ref=e36]:
+            - term [ref=e37]: 1 ošetření
+            - definition [ref=e38]: 2 500 Kč
+          - generic [ref=e39]:
+            - term [ref=e40]: Kúra 3 ošetření
+            - definition [ref=e41]: 6 500 Kč
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - img "Mezoterapie dermaperem Goldpen" [ref=e47]
+          - generic [ref=e48]:
+            - generic [ref=e49]:
+              - generic [ref=e50]: Procedura
+              - heading "Goldpen" [level=2] [ref=e51]
+              - paragraph [ref=e52]: 2 500 Kč / cca 60 min
+            - generic [ref=e53]:
+              - paragraph [ref=e54]: Mezoterapie kvalitním švýcarským dermaperem – goldpen.
+              - paragraph [ref=e55]: Je vyžadováno opakování po 14ti dnech ve třech až čtyřech cyklech pro ideální výsledky. U strií osm až deset opakování.
+            - generic [ref=e56]:
+              - generic [ref=e57]:
+                - heading "Ošetření zahrnuje" [level=3] [ref=e58]
+                - list [ref=e59]:
+                  - listitem [ref=e60]: čištění a tonizaci pleti
+                  - listitem [ref=e61]: první zapracování kyseliny hyaluronové dermaperem
+                  - listitem [ref=e62]: druhé a třetí zapracování vhodného séra MD:ceuticals
+                  - listitem [ref=e63]: závěrečnou hojivou masku a pozákrokový krém SPF 50 MD:ceuticals
+              - generic [ref=e64]:
+                - heading "Opakování" [level=3] [ref=e65]
+                - list [ref=e66]:
+                  - listitem [ref=e67]: po 14 dnech ve třech až čtyřech cyklech pro ideální výsledky
+                  - listitem [ref=e68]: u strií osm až deset opakování
+        - generic [ref=e69]:
+          - img "Péče po mezoterapii" [ref=e72]
+          - generic [ref=e73]:
+            - generic [ref=e74]:
+              - generic [ref=e75]: Procedura
+              - heading "MD:ceuticals" [level=2] [ref=e76]
+            - generic [ref=e77]:
+              - paragraph [ref=e78]: Pro ošetření dermaperem používám britskou značku MD ceutikals, která byla vyvinuta farmakology, dermatology a lékaři estetické a anti-agingové medicíny vědeckého oddělení společnosti Scientist Skinlab.
+              - paragraph [ref=e79]: Vlastní výrobní linky a výzkumná laboratoř společnosti se nacházejí ve městě Stockport, hrabství Cheshire ve Velké Británii, při výrobě se přísně dodržují světoznámé standardy britské kvality.
+              - paragraph [ref=e80]: Řada MD Complex se skládá z produktů pro péči o starší kůži obličeje a těla obsahujících ty nejaktivnější a nejnezbytnější látky, které mají antioxidační, ochranné, hydratační, obnovující, posilující a anti-agingové účinky.
+            - generic [ref=e82]:
+              - heading "Kontraindikace k ošetření" [level=3] [ref=e83]
+              - list [ref=e84]:
+                - listitem [ref=e85]: jakákoliv infekce v obličeji
+                - listitem [ref=e86]: otevřené a nezhojené rány v obličeji
+                - listitem [ref=e87]: chirurgický nebo dermatologický zákrok v obličeji v krátkém období
+                - listitem [ref=e88]: špatná srážlivost krve, těhotenství, autoimunitní onemocnění a cukrovka
+                - listitem [ref=e89]: akné v aktivní fázi, herpes simplex a herpes zoster
+                - listitem [ref=e90]: užívání retinolu 72 hodin před procedurou
+                - listitem [ref=e91]: opar, nachlazení a kašel
+  - contentinfo [ref=e92]:
+    - generic [ref=e93]:
+      - generic [ref=e94]:
+        - generic [ref=e95]:
+          - generic [ref=e96]: Kontakt
+          - heading "Lucie Kováříková" [level=2] [ref=e97]
+          - generic [ref=e98]:
+            - link "info@lkkosmetika.cz" [ref=e99] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+            - link "+420 731 481 191" [ref=e100] [cursor=pointer]:
+              - /url: tel:+420731481191
+            - generic [ref=e101]: Česká Bělá 122, PSČ 582 61
+            - generic [ref=e102]: "IČ: 888 28 808"
+          - generic [ref=e103]:
+            - link "Zpracování osobních údajů" [ref=e104] [cursor=pointer]:
+              - /url: /gdpr
+            - link "Obchodní podmínky" [ref=e105] [cursor=pointer]:
+              - /url: /obchodni-podminky
+        - link "LK Kosmetika" [ref=e107] [cursor=pointer]:
+          - /url: /
+          - img "LK Kosmetika" [ref=e108]
+        - navigation [ref=e109]:
+          - generic [ref=e110]: Navigace
+          - generic [ref=e111]:
+            - link "Úvod" [ref=e112] [cursor=pointer]:
+              - /url: /
+            - link "O mně" [ref=e113] [cursor=pointer]:
+              - /url: /o-mne
+            - link "Kosmetika" [ref=e114] [cursor=pointer]:
+              - /url: /kosmetika
+            - link "Mezoterapie" [ref=e115] [cursor=pointer]:
+              - /url: /mezoterapie
+            - link "Lash & Brow Bar" [ref=e116] [cursor=pointer]:
+              - /url: /brow-lash-bar
+            - link "Depilace" [ref=e117] [cursor=pointer]:
+              - /url: /depilace
+            - link "Kontakt" [ref=e118] [cursor=pointer]:
+              - /url: /kontakt
+            - link "E-shop" [ref=e119] [cursor=pointer]:
+              - /url: /eshop/products
+      - generic [ref=e120]:
+        - generic [ref=e121]:
+          - link "Facebook" [ref=e122] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img "Facebook" [ref=e123]
+          - link "Instagram" [ref=e124] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img "Instagram" [ref=e125]
+        - paragraph [ref=e126]: LK Kosmetika © 2026

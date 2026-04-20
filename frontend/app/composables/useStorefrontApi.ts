@@ -122,6 +122,7 @@ export function useStorefrontApi() {
     async getProducts(options?: {
       page?: number
       perPage?: number
+      sort?: string
       availability?: string[]
       brands?: string[]
       collections?: string[]
@@ -138,6 +139,10 @@ export function useStorefrontApi() {
 
       if (options?.perPage) {
         search.set('per_page', String(options.perPage))
+      }
+
+      if (options?.sort) {
+        search.set('sort', options.sort)
       }
 
       appendList(search, 'availability', options?.availability)

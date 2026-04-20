@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { CheckoutOrderPayload } from '~/types/storefront'
-import { formatMinorPrice } from '~/utils/money'
 
 const { data: settings } = await useStorefrontSettings()
 const { cart, checkout, ensureLoaded, initialized, pending } = useStorefrontCart()
+const completedOrderStorageKey = 'shopdock.checkout.completed-order'
 
 const submitError = ref<string | null>(null)
 const completedOrder = ref<CheckoutOrderPayload | null>(null)
@@ -62,8 +62,8 @@ const selectedPaymentMethod = computed(() => {
   return availablePaymentMethods.value.find(method => method.handle === form.payment_method) || null
 })
 
-const estimatedShipping = computed(() => methodPrice(selectedShippingMethod.value?.price))
-const estimatedPayment = computed(() => methodPrice(selectedPaymentMethod.value?.price))
+const estimatedShipping = computed(() => checkoutPrice(selectedShippingMethod.value?.price))
+const estimatedPayment = computed(() => checkoutPrice(selectedPaymentMethod.value?.price))
 const estimatedGrandTotal = computed(() => {
   return (cart.value.totals.sub_total?.value || 0) + estimatedShipping.value + estimatedPayment.value
 })
@@ -108,12 +108,19 @@ function extractErrorMessage(error: any) {
   return error?.data?.message || error?.message || 'Objednávku se nepodařilo dokončit.'
 }
 
-function methodPrice(value: number | null | undefined) {
+function checkoutPrice(value: number | null | undefined) {
   if (value === null || value === undefined) {
     return 0
   }
 
-  return Math.round(value * 100)
+  return value
+}
+
+function formatCurrency(value: number | null | undefined, currency = 'CZK') {
+  return new Intl.NumberFormat('cs-CZ', {
+    currency,
+    style: 'currency',
+  }).format(checkoutPrice(value))
 }
 
 function variantLabel(line: typeof cart.value.lines[number]) {
@@ -124,6 +131,43 @@ function variantLabel(line: typeof cart.value.lines[number]) {
   }
 
   return line.variant.option || line.variant.sku || 'Varianta'
+}
+
+function persistCompletedOrder(order: CheckoutOrderPayload | null) {
+  if (!import.meta.client) {
+    return
+  }
+
+  if (!order) {
+    window.sessionStorage.removeItem(completedOrderStorageKey)
+
+    return
+  }
+
+  window.sessionStorage.setItem(completedOrderStorageKey, JSON.stringify(order))
+}
+
+function restoreCompletedOrder() {
+  if (!import.meta.client) {
+    return
+  }
+
+  const storedOrder = window.sessionStorage.getItem(completedOrderStorageKey)
+
+  if (!storedOrder) {
+    return
+  }
+
+  try {
+    completedOrder.value = JSON.parse(storedOrder) as CheckoutOrderPayload
+  } catch {
+    persistCompletedOrder(null)
+  }
+}
+
+function clearCompletedOrder() {
+  completedOrder.value = null
+  persistCompletedOrder(null)
 }
 
 function syncDefaultMethods() {
@@ -164,6 +208,7 @@ async function submitCheckout() {
       billing_address: form.billing_address,
       shipping_address: form.shipping_same_as_billing ? null : form.shipping_address,
     })
+    persistCompletedOrder(completedOrder.value)
 
     if (import.meta.client) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -183,6 +228,13 @@ watch(() => form.shipping_method, () => {
 
 onMounted(async () => {
   await ensureLoaded()
+
+  if (cart.value.is_empty) {
+    restoreCompletedOrder()
+  } else {
+    clearCompletedOrder()
+  }
+
   syncDefaultMethods()
 })
 
@@ -226,6 +278,14 @@ useSeoMeta({
             </p>
 
             <dl class="checkout-success__rows">
+              <div v-if="completedOrder.shipping_method_name || completedOrder.shipping_method">
+                <dt>Zvolená doprava</dt>
+                <dd>{{ completedOrder.shipping_method_name || completedOrder.shipping_method }}</dd>
+              </div>
+              <div v-if="completedOrder.payment_method_name || completedOrder.payment_method">
+                <dt>Zvolená platba</dt>
+                <dd>{{ completedOrder.payment_method_name || completedOrder.payment_method }}</dd>
+              </div>
               <div>
                 <dt>Mezisoučet</dt>
                 <dd>{{ completedOrder.totals.sub_total?.formatted || '0 Kč' }}</dd>
@@ -245,10 +305,10 @@ useSeoMeta({
             </dl>
 
             <div class="checkout-success__actions">
-              <NuxtLink class="pill-button" to="/eshop/products">
+              <NuxtLink class="pill-button" to="/eshop/products" @click="clearCompletedOrder">
                 Zpět do katalogu
               </NuxtLink>
-              <NuxtLink class="ghost-button" to="/kosik">
+              <NuxtLink class="ghost-button" to="/kosik" @click="clearCompletedOrder">
                 Nový košík
               </NuxtLink>
             </div>
@@ -368,7 +428,7 @@ useSeoMeta({
                     <strong>{{ method.name }}</strong>
                     <p v-if="method.description">{{ method.description }}</p>
                   </div>
-                  <span class="checkout-option__price">{{ formatMinorPrice(methodPrice(method.price), cart.currency || 'CZK') }}</span>
+                  <span class="checkout-option__price">{{ formatCurrency(method.price, cart.currency || 'CZK') }}</span>
                 </label>
               </div>
               <p v-else class="checkout-help">
@@ -391,7 +451,7 @@ useSeoMeta({
                     <strong>{{ method.name }}</strong>
                     <p v-if="method.description">{{ method.description }}</p>
                   </div>
-                  <span class="checkout-option__price">{{ formatMinorPrice(methodPrice(method.price), cart.currency || 'CZK') }}</span>
+                  <span class="checkout-option__price">{{ formatCurrency(method.price, cart.currency || 'CZK') }}</span>
                 </label>
               </div>
               <p v-else class="checkout-help">
@@ -452,15 +512,15 @@ useSeoMeta({
             </div>
             <div>
               <dt>Doprava</dt>
-              <dd>{{ formatMinorPrice(estimatedShipping, cart.currency || 'CZK') }}</dd>
+              <dd>{{ formatCurrency(estimatedShipping, cart.currency || 'CZK') }}</dd>
             </div>
             <div>
               <dt>Platba</dt>
-              <dd>{{ formatMinorPrice(estimatedPayment, cart.currency || 'CZK') }}</dd>
+              <dd>{{ formatCurrency(estimatedPayment, cart.currency || 'CZK') }}</dd>
             </div>
             <div class="checkout-summary__total">
               <dt>Celkem</dt>
-              <dd>{{ formatMinorPrice(estimatedGrandTotal, cart.currency || 'CZK') }}</dd>
+              <dd>{{ formatCurrency(estimatedGrandTotal, cart.currency || 'CZK') }}</dd>
             </div>
           </dl>
         </aside>

@@ -10,5 +10,5 @@ useSeoMeta({
 </script>
 
 <template>
-  <ContentServicePageContent :content="content" />
+  <ContentServiceCardsContent :content="content" />
 </template>

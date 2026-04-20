@@ -9,7 +9,9 @@ function createEmptyCart(): StorefrontCart {
     currency: 'CZK',
     selected: {
       shipping_method: null,
+      shipping_method_name: null,
       payment_method: null,
+      payment_method_name: null,
     },
     lines: [],
     totals: {
