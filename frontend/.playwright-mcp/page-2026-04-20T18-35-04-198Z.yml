@@ -1,0 +1,168 @@
+- generic [ref=e3]:
+  - status [ref=e4]: O mně | LK Kosmetika
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "LK Kosmetika Lucie Kováříková" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img [ref=e8]
+        - generic [ref=e9]:
+          - generic [ref=e10]: LK Kosmetika
+          - generic [ref=e11]: Lucie Kováříková
+      - navigation [ref=e12]:
+        - link "Úvod" [ref=e13] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e14] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e15] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e16] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e17] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e18] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e19] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e20] [cursor=pointer]:
+          - /url: /eshop/products
+      - generic [ref=e21]:
+        - link "Oblíbené" [ref=e22] [cursor=pointer]:
+          - /url: /oblibene
+          - img [ref=e23]
+          - generic [ref=e25]: "0"
+        - link "Košík" [ref=e26] [cursor=pointer]:
+          - /url: /kosik
+          - img [ref=e27]
+  - main [ref=e30]:
+    - article [ref=e31]:
+      - generic [ref=e33]:
+        - generic [ref=e34]: O mně
+        - heading "Lucie Kováříková" [level=1] [ref=e35]:
+          - text: Lucie
+          - emphasis [ref=e36]: Kováříková
+        - paragraph [ref=e37]: Kosmetička, která věří, že péče o pleť je především o klidu, detailu a důvěře.
+      - generic [ref=e39]:
+        - figure [ref=e40]:
+          - img "Lucie Kováříková" [ref=e41]
+        - generic [ref=e42]:
+          - generic [ref=e43]: Profesní cesta
+          - heading "Vzdělání pod záštitou ministerstva" [level=2] [ref=e44]
+          - generic [ref=e45]:
+            - paragraph [ref=e46]: Jsem frekventantkou kosmetického institutu v Hradci Králové, kde jsem úspěšně zakončila profesní zkouškou akreditovaný kosmetický kurz pod záštitou ministerstva školství, mládeže a tělovýchovy.
+            - paragraph [ref=e47]: Dále jsem se pak vzdělávala v oboru a rozšiřovala si své služby dalšími nadstavbovými kurzy. Kurzy nekončím, svoji práci miluji a mojí největší vášní je sledovat vývoj tohoto odvětví.
+      - generic [ref=e49]:
+        - generic [ref=e50]:
+          - generic [ref=e51]: Specializace
+          - heading "Nadstavbové kurzy a oblasti péče" [level=2] [ref=e52]:
+            - text: Nadstavbové
+            - emphasis [ref=e53]: kurzy a oblasti péče
+        - list [ref=e54]:
+          - listitem [ref=e55]:
+            - generic [ref=e56]: "01"
+            - generic [ref=e57]: Depilace cukrovou pastou
+          - listitem [ref=e58]:
+            - generic [ref=e59]: "02"
+            - generic [ref=e60]: Mezoterapie
+          - listitem [ref=e61]:
+            - generic [ref=e62]: "03"
+            - generic [ref=e63]: Chemický peeling
+          - listitem [ref=e64]:
+            - generic [ref=e65]: "04"
+            - generic [ref=e66]: Liftingová masáž obličeje
+          - listitem [ref=e67]:
+            - generic [ref=e68]: "05"
+            - generic [ref=e69]: Mikromasáž očního okolí
+          - listitem [ref=e70]:
+            - generic [ref=e71]: "06"
+            - generic [ref=e72]: Péče o aknózní pleť
+          - listitem [ref=e73]:
+            - generic [ref=e74]: "07"
+            - generic [ref=e75]: Lash lifting
+          - listitem [ref=e76]:
+            - generic [ref=e77]: "08"
+            - generic [ref=e78]: Úprava obočí bio Hennou
+          - listitem [ref=e79]:
+            - generic [ref=e80]: "09"
+            - generic [ref=e81]: Laminace obočí
+      - generic [ref=e83]:
+        - generic [ref=e84]: Vize
+        - blockquote [ref=e85]:
+          - paragraph [ref=e86]: „Těším se na kurz depilace ve Španělsku, jelikož tam jsou největší mistři tohoto oboru. Jednou bych si přála otevřít v Čechách depilační centrum, kam budou klienti moci chodit jako k lékaři a na počkání dostat službu v příjemném, lázeňském prostředí."
+          - generic [ref=e87]: — Lucie Kováříková
+      - generic [ref=e89]:
+        - generic [ref=e90]: Rezervace
+        - heading "Rezervujte si svůj termín" [level=2] [ref=e91]:
+          - text: Rezervujte si
+          - emphasis [ref=e92]: svůj termín
+        - paragraph [ref=e93]: Každé ošetření je přizpůsobené vám. Ozvěte se — ráda s vámi probereme, co vaše pleť právě potřebuje.
+        - generic [ref=e94]:
+          - link "Kontaktujte mě" [ref=e95] [cursor=pointer]:
+            - /url: /kontakt
+          - link "+420 731 481 191" [ref=e96] [cursor=pointer]:
+            - /url: tel:+420731481191
+  - contentinfo [ref=e97]:
+    - generic [ref=e98]:
+      - generic [ref=e99]:
+        - img "LK Kosmetika" [ref=e100]
+        - paragraph [ref=e101]:
+          - text: Kosmetický salon
+          - emphasis [ref=e102]: Lucie Kováříková
+      - generic [ref=e103]:
+        - heading "Kontakt" [level=3] [ref=e104]
+        - list [ref=e105]:
+          - listitem [ref=e106]:
+            - link "+420 731 481 191" [ref=e107] [cursor=pointer]:
+              - /url: tel:+420731481191
+          - listitem [ref=e108]:
+            - link "info@lkkosmetika.cz" [ref=e109] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+          - listitem [ref=e110]: Česká Bělá 122
+          - listitem [ref=e111]: PSČ 582 61
+          - listitem [ref=e112]: "IČ: 888 28 808"
+      - generic [ref=e113]:
+        - heading "Služby" [level=3] [ref=e114]
+        - list [ref=e115]:
+          - listitem [ref=e116]:
+            - link "Kosmetika" [ref=e117] [cursor=pointer]:
+              - /url: /kosmetika
+          - listitem [ref=e118]:
+            - link "Mezoterapie" [ref=e119] [cursor=pointer]:
+              - /url: /mezoterapie
+          - listitem [ref=e120]:
+            - link "Lash & Brow Bar" [ref=e121] [cursor=pointer]:
+              - /url: /brow-lash-bar
+          - listitem [ref=e122]:
+            - link "Depilace" [ref=e123] [cursor=pointer]:
+              - /url: /depilace
+          - listitem [ref=e124]:
+            - link "Pedikúra" [ref=e125] [cursor=pointer]:
+              - /url: /pedikura
+      - generic [ref=e126]:
+        - heading "Salon" [level=3] [ref=e127]
+        - list [ref=e128]:
+          - listitem [ref=e129]:
+            - link "Úvod" [ref=e130] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e131]:
+            - link "O mně" [ref=e132] [cursor=pointer]:
+              - /url: /o-mne
+          - listitem [ref=e133]:
+            - link "Kontakt" [ref=e134] [cursor=pointer]:
+              - /url: /kontakt
+          - listitem [ref=e135]:
+            - link "E-shop" [ref=e136] [cursor=pointer]:
+              - /url: /eshop/products
+        - generic [ref=e137]:
+          - link "Facebook" [ref=e138] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e139]
+          - link "Instagram" [ref=e141] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e142]
+    - generic [ref=e146]:
+      - paragraph [ref=e147]: Lucie Kováříková · © 2026
+      - generic [ref=e148]:
+        - link "Zpracování osobních údajů" [ref=e149] [cursor=pointer]:
+          - /url: /gdpr
+        - link "Obchodní podmínky" [ref=e150] [cursor=pointer]:
+          - /url: /obchodni-podminky

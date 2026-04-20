@@ -1,0 +1,266 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "LK Kosmetika LK Kosmetika" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img "LK Kosmetika" [ref=e7]
+        - generic [ref=e8]: LK Kosmetika
+      - navigation [ref=e9]:
+        - link "Úvod" [ref=e10] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e11] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e12] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e13] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e14] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e15] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e16] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e17] [cursor=pointer]:
+          - /url: /eshop/products
+      - generic [ref=e18]:
+        - link "Oblíbené 0" [ref=e19] [cursor=pointer]:
+          - /url: /oblibene
+          - generic [ref=e20]: Oblíbené
+          - strong [ref=e21]: "0"
+        - link "Košík 0" [ref=e22] [cursor=pointer]:
+          - /url: /kosik
+          - generic [ref=e23]: Košík
+          - strong [ref=e24]: "0"
+  - main [ref=e25]:
+    - generic [ref=e26]:
+      - generic [ref=e29]:
+        - img
+        - generic [ref=e30]:
+          - img "LK Kosmetika" [ref=e31]
+          - heading "Lucie Kováříková" [level=1] [ref=e32]
+          - paragraph [ref=e33]: Kosmetika · Lash & Brow Bar · Depilace
+          - generic [ref=e34]:
+            - link "Kontakt" [ref=e35] [cursor=pointer]:
+              - /url: /kontakt
+            - link "E-shop" [ref=e36] [cursor=pointer]:
+              - /url: /eshop/products
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]: Služby
+          - heading "Výběr služeb" [level=2] [ref=e41]
+        - generic [ref=e42]:
+          - article [ref=e43]:
+            - heading "Kosmetické služby" [level=3] [ref=e44]
+            - paragraph [ref=e45]: Pracuji s italskou farmaceutickou kosmetikou PhysioNatura, která využívá pro výrobu své kosmetiky extrakty z červených hroznů odrůd Negroamaro a Primitivo a extrakty z odrůdy oliv Croatia. Ve složení používá bezpečné konzervanty a neobsahuje parabeny a silikony.
+            - link "Více informací" [ref=e46] [cursor=pointer]:
+              - /url: /kosmetika
+          - article [ref=e47]:
+            - heading "Pedikúra" [level=3] [ref=e48]
+            - paragraph [ref=e49]: Klasická mokrá pedikúra se stala absolutní špičkou v péči o chodidla a je stále oblíbenou metodou již desítky let. Začíná koupelí nohou v teplé lázni se změkčujícími přísadami. Během této doby dojde k uvolnění nečistot z nehtových lůžek a změkčení otlaků nohou. Součástí celé procedury je i peeling a relaxační masáž chodidel a lýtek.
+            - link "Více informací" [ref=e50] [cursor=pointer]:
+              - /url: /pedikura
+          - article [ref=e51]:
+            - heading "Mezoterapie" [level=3] [ref=e52]
+            - paragraph [ref=e53]: Jedná se o nejvyhledávanější neinvazivní metodu, pro dosažení mladšího vzhledu. Metoda účinně stimuluje tvorbu vlastního kolagenu a elastinu. Mikrojehličky zajistí několikanásobně vyšší vstřebání aktivních látek a výraznější efekt v porovnání s aplikací látek v podobě krémů.
+            - link "Více informací" [ref=e54] [cursor=pointer]:
+              - /url: /mezoterapie
+          - article [ref=e55]:
+            - heading "Brow & Lash Bar" [level=3] [ref=e56]
+            - paragraph [ref=e57]: Správná úprava obočí se stala velice významným trendem, přijďte do mého salónu vybrat správný tvar pomocí architektury obočí. Lash lifting je speciální úprava přirozených řas, které se natočí, opticky prodlouží, obarví a vyživí.
+            - link "Více informací" [ref=e58] [cursor=pointer]:
+              - /url: /brow-lash-bar
+          - article [ref=e59]:
+            - heading "Depilace" [level=3] [ref=e60]
+            - paragraph [ref=e61]: Nabízím všechny druhy depilací, dámské i pánské, depiluji jak samostržnými vosky, roll on vosky, tak cukrovou pastou, která je mnohem šetrnější. Na některé partie mám oblíbený vosk, na některé cukrovou pastu, ale vždy se domluvím s klientem, kterou metodu upřednostňuje.
+            - link "Více informací" [ref=e62] [cursor=pointer]:
+              - /url: /depilace
+      - generic [ref=e64]:
+        - generic [ref=e65]:
+          - generic [ref=e66]: Salon
+          - heading "Ráda Vás přivítám ve svém salonu v České Bělé" [level=2] [ref=e67]
+        - generic [ref=e68]:
+          - paragraph [ref=e69]: Kontraindikace k ošetření jsou jakákoliv infekce v obličeji, otevřené a nezhojené rány v obličeji, chirurgický nebo dermatologický zákrok v obličeji (v krátkém období), opar, nachlazení a kašel.
+          - paragraph [ref=e70]: Lucie Kováříková je frekventantkou kosmetického institutu z Hradce Králové, kde zakončila profesní zkouškou akreditovaný kurz kosmetička pod záštitou ministerstva školství, mládeže a tělovýchovy.
+      - generic [ref=e73]:
+        - figure [ref=e74]:
+          - button "Barvení obočí bio hennou" [ref=e75] [cursor=pointer]:
+            - img "Barvení obočí bio hennou" [ref=e76]
+        - figure [ref=e77]:
+          - button "Lash lifting" [ref=e78] [cursor=pointer]:
+            - img "Lash lifting" [ref=e79]
+        - figure [ref=e80]:
+          - button "Mezoterapie" [ref=e81] [cursor=pointer]:
+            - img "Mezoterapie" [ref=e82]
+        - figure [ref=e83]:
+          - button "Depilace cukrovou pastou" [ref=e84] [cursor=pointer]:
+            - img "Depilace cukrovou pastou" [ref=e85]
+        - figure [ref=e86]:
+          - button "Brazilská depilace" [ref=e87] [cursor=pointer]:
+            - img "Brazilská depilace" [ref=e88]
+        - figure [ref=e89]:
+          - button "Kosmetické ošetření" [ref=e90] [cursor=pointer]:
+            - img "Kosmetické ošetření" [ref=e91]
+        - figure [ref=e92]:
+          - button "Úprava obočí" [ref=e93] [cursor=pointer]:
+            - img "Úprava obočí" [ref=e94]
+        - figure [ref=e95]:
+          - button "Detail z prostředí salonu" [ref=e96] [cursor=pointer]:
+            - img "Detail z prostředí salonu" [ref=e97]
+        - figure [ref=e98]:
+          - button "Kosmetické ošetření pleti" [ref=e99] [cursor=pointer]:
+            - img "Kosmetické ošetření pleti" [ref=e100]
+        - figure [ref=e101]:
+          - button "Úprava obočí a depilace voskem" [ref=e102] [cursor=pointer]:
+            - img "Úprava obočí a depilace voskem" [ref=e103]
+        - figure [ref=e104]:
+          - button "Depilace cukrovou pastou v salonu" [ref=e105] [cursor=pointer]:
+            - img "Depilace cukrovou pastou v salonu" [ref=e106]
+        - figure [ref=e107]:
+          - button "Péče při depilaci cukrovou pastou" [ref=e108] [cursor=pointer]:
+            - img "Péče při depilaci cukrovou pastou" [ref=e109]
+        - figure [ref=e110]:
+          - button "Detail depilační procedury" [ref=e111] [cursor=pointer]:
+            - img "Detail depilační procedury" [ref=e112]
+        - figure [ref=e113]:
+          - button "Detail péče o pokožku po depilaci" [ref=e114] [cursor=pointer]:
+            - img "Detail péče o pokožku po depilaci" [ref=e115]
+        - figure [ref=e116]:
+          - button "Kosmetické zázemí salonu" [ref=e117] [cursor=pointer]:
+            - img "Kosmetické zázemí salonu" [ref=e118]
+        - figure [ref=e119]:
+          - button "Salonové ošetření" [ref=e120] [cursor=pointer]:
+            - img "Salonové ošetření" [ref=e121]
+        - figure [ref=e122]:
+          - button "Průběh kosmetické procedury" [ref=e123] [cursor=pointer]:
+            - img "Průběh kosmetické procedury" [ref=e124]
+      - generic [ref=e126]:
+        - generic [ref=e127]:
+          - generic [ref=e128]:
+            - generic [ref=e129]: E-shop
+            - heading "Výběr z aktuální nabídky" [level=2] [ref=e130]
+          - link "Přejít do katalogu" [ref=e131] [cursor=pointer]:
+            - /url: /eshop/products
+        - generic [ref=e132]:
+          - article [ref=e133]:
+            - generic [ref=e134]:
+              - link "Barva na obočí, 20ml" [ref=e135] [cursor=pointer]:
+                - /url: /eshop/products/barva-na-oboci-20ml
+                - img "Barva na obočí, 20ml" [ref=e136]
+              - button "Přidat produkt Barva na obočí, 20ml do oblíbených" [ref=e137] [cursor=pointer]:
+                - img [ref=e138]
+            - generic [ref=e140]:
+              - paragraph [ref=e142]: Beautiful Brows
+              - heading "Barva na obočí, 20ml" [level=3] [ref=e143]:
+                - link "Barva na obočí, 20ml" [ref=e144] [cursor=pointer]:
+                  - /url: /eshop/products/barva-na-oboci-20ml
+              - paragraph [ref=e145]: Na výběr různé druhy odstínů.
+              - generic [ref=e146]:
+                - generic [ref=e147]: 4 varianty
+                - generic [ref=e148]: Skladem
+              - generic [ref=e149]:
+                - strong [ref=e150]: 349 Kč
+                - link "Detail produktu" [ref=e151] [cursor=pointer]:
+                  - /url: /eshop/products/barva-na-oboci-20ml
+          - article [ref=e152]:
+            - generic [ref=e153]:
+              - link "Krém na ruce s pomerančovým extraktem" [ref=e154] [cursor=pointer]:
+                - /url: /eshop/products/krem-na-ruce-s-pomerancovym-extraktem
+                - img "Krém na ruce s pomerančovým extraktem" [ref=e155]
+              - button "Přidat produkt Krém na ruce s pomerančovým extraktem do oblíbených" [ref=e156] [cursor=pointer]:
+                - img [ref=e157]
+            - generic [ref=e159]:
+              - paragraph [ref=e161]: NAOBAY
+              - heading "Krém na ruce s pomerančovým extraktem" [level=3] [ref=e162]:
+                - link "Krém na ruce s pomerančovým extraktem" [ref=e163] [cursor=pointer]:
+                  - /url: /eshop/products/krem-na-ruce-s-pomerancovym-extraktem
+              - paragraph [ref=e164]: Speciálně vyvinutý krém pro udržení mladé a krásné pokožky rukou bez pocitu mastnoty. Obsahuje bambucké máslo*, které hydratuje a…
+              - generic [ref=e166]: Skladem
+              - generic [ref=e167]:
+                - strong [ref=e168]: 290 Kč
+                - link "Detail produktu" [ref=e169] [cursor=pointer]:
+                  - /url: /eshop/products/krem-na-ruce-s-pomerancovym-extraktem
+          - article [ref=e170]:
+            - generic [ref=e171]:
+              - link "Tonizační pleťová mlha" [ref=e172] [cursor=pointer]:
+                - /url: /eshop/products/tonizacni-pletova-mlha
+                - img "Tonizační pleťová mlha" [ref=e173]
+              - button "Přidat produkt Tonizační pleťová mlha do oblíbených" [ref=e174] [cursor=pointer]:
+                - img [ref=e175]
+            - generic [ref=e177]:
+              - paragraph [ref=e179]: NAOBAY
+              - heading "Tonizační pleťová mlha" [level=3] [ref=e180]:
+                - link "Tonizační pleťová mlha" [ref=e181] [cursor=pointer]:
+                  - /url: /eshop/products/tonizacni-pletova-mlha
+              - paragraph [ref=e182]: Tonizační pleťová mlha je osvěžující koktejl vitamínů, který hloubkově hydratuje, zklidňuje, rozjasňuje, harmonizuje a chrání. Mlha…
+              - generic [ref=e184]: Skladem
+              - generic [ref=e185]:
+                - strong [ref=e186]: 370 Kč
+                - link "Detail produktu" [ref=e187] [cursor=pointer]:
+                  - /url: /eshop/products/tonizacni-pletova-mlha
+          - article [ref=e188]:
+            - generic [ref=e189]:
+              - link "Multifunkční čistící gel pro muže" [ref=e190] [cursor=pointer]:
+                - /url: /eshop/products/multifunkcni-cistici-gel-pro-muze
+                - img "Multifunkční čistící gel pro muže" [ref=e191]
+              - button "Přidat produkt Multifunkční čistící gel pro muže do oblíbených" [ref=e192] [cursor=pointer]:
+                - img [ref=e193]
+            - generic [ref=e195]:
+              - paragraph [ref=e197]: NAOBAY
+              - heading "Multifunkční čistící gel pro muže" [level=3] [ref=e198]:
+                - link "Multifunkční čistící gel pro muže" [ref=e199] [cursor=pointer]:
+                  - /url: /eshop/products/multifunkcni-cistici-gel-pro-muze
+              - paragraph [ref=e200]: Tento přírodní BEZSULFÁTOVÝ obličejový gel šetrně čistí a chrání pleť. Obsahuje extrakty z máty a jinanu dvoulaločného, které čistí…
+              - generic [ref=e202]: Skladem
+              - generic [ref=e203]:
+                - strong [ref=e204]: 439 Kč
+                - link "Detail produktu" [ref=e205] [cursor=pointer]:
+                  - /url: /eshop/products/multifunkcni-cistici-gel-pro-muze
+  - contentinfo [ref=e206]:
+    - generic [ref=e207]:
+      - generic [ref=e208]:
+        - generic [ref=e209]:
+          - generic [ref=e210]: Kontakt
+          - heading "Lucie Kováříková" [level=2] [ref=e211]
+          - generic [ref=e212]:
+            - link "info@lkkosmetika.cz" [ref=e213] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+            - link "+420 731 481 191" [ref=e214] [cursor=pointer]:
+              - /url: tel:+420731481191
+            - generic [ref=e215]: Česká Bělá 122, PSČ 582 61
+            - generic [ref=e216]: "IČ: 888 28 808"
+          - generic [ref=e217]:
+            - link "Zpracování osobních údajů" [ref=e218] [cursor=pointer]:
+              - /url: /gdpr
+            - link "Obchodní podmínky" [ref=e219] [cursor=pointer]:
+              - /url: /obchodni-podminky
+        - link "LK Kosmetika" [ref=e221] [cursor=pointer]:
+          - /url: /
+          - img "LK Kosmetika" [ref=e222]
+        - navigation [ref=e223]:
+          - generic [ref=e224]: Navigace
+          - generic [ref=e225]:
+            - link "Úvod" [ref=e226] [cursor=pointer]:
+              - /url: /
+            - link "O mně" [ref=e227] [cursor=pointer]:
+              - /url: /o-mne
+            - link "Kosmetika" [ref=e228] [cursor=pointer]:
+              - /url: /kosmetika
+            - link "Mezoterapie" [ref=e229] [cursor=pointer]:
+              - /url: /mezoterapie
+            - link "Lash & Brow Bar" [ref=e230] [cursor=pointer]:
+              - /url: /brow-lash-bar
+            - link "Depilace" [ref=e231] [cursor=pointer]:
+              - /url: /depilace
+            - link "Kontakt" [ref=e232] [cursor=pointer]:
+              - /url: /kontakt
+            - link "E-shop" [ref=e233] [cursor=pointer]:
+              - /url: /eshop/products
+      - generic [ref=e234]:
+        - generic [ref=e235]:
+          - link "Facebook" [ref=e236] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img "Facebook" [ref=e237]
+          - link "Instagram" [ref=e238] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img "Instagram" [ref=e239]
+        - paragraph [ref=e240]: LK Kosmetika © 2026

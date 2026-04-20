@@ -1,0 +1,273 @@
+- generic [ref=e3]:
+  - status [ref=e4]: LK Kosmetika | LK Kosmetika
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "LK Kosmetika Lucie Kováříková" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img [ref=e8]
+        - generic [ref=e9]:
+          - generic [ref=e10]: LK Kosmetika
+          - generic [ref=e11]: Lucie Kováříková
+      - navigation [ref=e12]:
+        - link "Úvod" [ref=e13] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e14] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e15] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e16] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e17] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e18] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e19] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e20] [cursor=pointer]:
+          - /url: /eshop/products
+      - generic [ref=e21]:
+        - link "Oblíbené" [ref=e22] [cursor=pointer]:
+          - /url: /oblibene
+          - img [ref=e23]
+          - generic [ref=e25]: "0"
+        - link "Košík" [ref=e26] [cursor=pointer]:
+          - /url: /kosik
+          - img [ref=e27]
+  - main [ref=e30]:
+    - generic [ref=e31]:
+      - generic [ref=e33]:
+        - generic [ref=e34]: Kosmetický salon · Česká Bělá
+        - generic [ref=e35]:
+          - img [ref=e36]
+          - img "LK Kosmetika" [ref=e37]
+        - heading "Lucie Kováříková Kosmetika · Lash & Brow Bar · Depilace" [level=1] [ref=e38]:
+          - generic [ref=e39]: Lucie Kováříková
+          - generic [ref=e40]: Kosmetika · Lash & Brow Bar · Depilace
+        - generic [ref=e42]: Prohlédnout
+      - generic [ref=e45]:
+        - generic [ref=e46]: O salonu
+        - paragraph [ref=e47]:
+          - text: Věřím, že krása pramení z
+          - emphasis [ref=e48]: klidu, péče
+          - text: a harmonie s přírodou. Každé ošetření je chvilkou jen pro vás — prostor, kde se zastavíte a odevzdáte se citlivé profesionální péči.
+        - separator [ref=e49]
+      - generic [ref=e51]:
+        - generic [ref=e52]:
+          - generic [ref=e53]: Služby
+          - heading "Péče přizpůsobená vám" [level=2] [ref=e54]:
+            - text: Péče
+            - emphasis [ref=e55]: přizpůsobená vám
+        - generic [ref=e56]:
+          - link "Kosmetické služby Kosmetické služby Pracuji s italskou farmaceutickou kosmetikou PhysioNatura, která využívá pro výrobu své kosmetiky extrakty z červených hroznů odrůd Negroamaro a Primitivo a extrakty z odrůdy oliv Croatia. Ve složení používá bezpečné konzervanty a neobsahuje parabeny a silikony. Více informací" [ref=e57] [cursor=pointer]:
+            - /url: /kosmetika
+            - img "Kosmetické služby" [ref=e59]
+            - generic [ref=e60]:
+              - heading "Kosmetické služby" [level=3] [ref=e61]
+              - paragraph [ref=e62]: Pracuji s italskou farmaceutickou kosmetikou PhysioNatura, která využívá pro výrobu své kosmetiky extrakty z červených hroznů odrůd Negroamaro a Primitivo a extrakty z odrůdy oliv Croatia. Ve složení používá bezpečné konzervanty a neobsahuje parabeny a silikony.
+              - generic [ref=e63]:
+                - text: Více informací
+                - generic [ref=e64]: →
+          - link "Pedikúra Pedikúra Klasická mokrá pedikúra se stala absolutní špičkou v péči o chodidla a je stále oblíbenou metodou již desítky let. Začíná koupelí nohou v teplé lázni se změkčujícími přísadami. Během této doby dojde k uvolnění nečistot z nehtových lůžek a změkčení otlaků nohou. Součástí celé procedury je i peeling a relaxační masáž chodidel a lýtek. Více informací" [ref=e65] [cursor=pointer]:
+            - /url: /pedikura
+            - img "Pedikúra" [ref=e67]
+            - generic [ref=e68]:
+              - heading "Pedikúra" [level=3] [ref=e69]
+              - paragraph [ref=e70]: Klasická mokrá pedikúra se stala absolutní špičkou v péči o chodidla a je stále oblíbenou metodou již desítky let. Začíná koupelí nohou v teplé lázni se změkčujícími přísadami. Během této doby dojde k uvolnění nečistot z nehtových lůžek a změkčení otlaků nohou. Součástí celé procedury je i peeling a relaxační masáž chodidel a lýtek.
+              - generic [ref=e71]:
+                - text: Více informací
+                - generic [ref=e72]: →
+          - link "Mezoterapie Mezoterapie Jedná se o nejvyhledávanější neinvazivní metodu, pro dosažení mladšího vzhledu. Metoda účinně stimuluje tvorbu vlastního kolagenu a elastinu. Mikrojehličky zajistí několikanásobně vyšší vstřebání aktivních látek a výraznější efekt v porovnání s aplikací látek v podobě krémů. Více informací" [ref=e73] [cursor=pointer]:
+            - /url: /mezoterapie
+            - img "Mezoterapie" [ref=e75]
+            - generic [ref=e76]:
+              - heading "Mezoterapie" [level=3] [ref=e77]
+              - paragraph [ref=e78]: Jedná se o nejvyhledávanější neinvazivní metodu, pro dosažení mladšího vzhledu. Metoda účinně stimuluje tvorbu vlastního kolagenu a elastinu. Mikrojehličky zajistí několikanásobně vyšší vstřebání aktivních látek a výraznější efekt v porovnání s aplikací látek v podobě krémů.
+              - generic [ref=e79]:
+                - text: Více informací
+                - generic [ref=e80]: →
+          - link "Brow & Lash Bar Brow & Lash Bar Správná úprava obočí se stala velice významným trendem, přijďte do mého salónu vybrat správný tvar pomocí architektury obočí. Lash lifting je speciální úprava přirozených řas, které se natočí, opticky prodlouží, obarví a vyživí. Více informací" [ref=e81] [cursor=pointer]:
+            - /url: /brow-lash-bar
+            - img "Brow & Lash Bar" [ref=e83]
+            - generic [ref=e84]:
+              - heading "Brow & Lash Bar" [level=3] [ref=e85]
+              - paragraph [ref=e86]: Správná úprava obočí se stala velice významným trendem, přijďte do mého salónu vybrat správný tvar pomocí architektury obočí. Lash lifting je speciální úprava přirozených řas, které se natočí, opticky prodlouží, obarví a vyživí.
+              - generic [ref=e87]:
+                - text: Více informací
+                - generic [ref=e88]: →
+          - link "Depilace Depilace Nabízím všechny druhy depilací, dámské i pánské, depiluji jak samostržnými vosky, roll on vosky, tak cukrovou pastou, která je mnohem šetrnější. Na některé partie mám oblíbený vosk, na některé cukrovou pastu, ale vždy se domluvím s klientem, kterou metodu upřednostňuje. Více informací" [ref=e89] [cursor=pointer]:
+            - /url: /depilace
+            - img "Depilace" [ref=e91]
+            - generic [ref=e92]:
+              - heading "Depilace" [level=3] [ref=e93]
+              - paragraph [ref=e94]: Nabízím všechny druhy depilací, dámské i pánské, depiluji jak samostržnými vosky, roll on vosky, tak cukrovou pastou, která je mnohem šetrnější. Na některé partie mám oblíbený vosk, na některé cukrovou pastu, ale vždy se domluvím s klientem, kterou metodu upřednostňuje.
+              - generic [ref=e95]:
+                - text: Více informací
+                - generic [ref=e96]: →
+      - generic [ref=e98]:
+        - generic [ref=e99]:
+          - generic [ref=e100]: Vítejte
+          - heading "Ráda Vás přivítám ve svém salonu v České Bělé" [level=2] [ref=e101]
+          - generic [ref=e102]:
+            - paragraph [ref=e103]: Kontraindikace k ošetření jsou jakákoliv infekce v obličeji, otevřené a nezhojené rány v obličeji, chirurgický nebo dermatologický zákrok v obličeji (v krátkém období), opar, nachlazení a kašel.
+            - paragraph [ref=e104]: Lucie Kováříková je frekventantkou kosmetického institutu z Hradce Králové, kde zakončila profesní zkouškou akreditovaný kurz kosmetička pod záštitou ministerstva školství, mládeže a tělovýchovy.
+          - link "Více o mně →" [ref=e105] [cursor=pointer]:
+            - /url: /o-mne
+        - figure [ref=e106]:
+          - img "Lucie Kováříková v salonu" [ref=e107]
+      - generic [ref=e109]:
+        - generic [ref=e110]:
+          - generic [ref=e111]: Galerie
+          - heading "Ze zákulisí salonu" [level=2] [ref=e112]:
+            - text: Ze
+            - emphasis [ref=e113]: zákulisí
+            - text: salonu
+        - generic [ref=e114]:
+          - figure [ref=e115]:
+            - button "Barvení obočí bio hennou" [ref=e116] [cursor=pointer]:
+              - img "Barvení obočí bio hennou" [ref=e117]
+          - figure [ref=e118]:
+            - button "Lash lifting" [ref=e119] [cursor=pointer]:
+              - img "Lash lifting" [ref=e120]
+          - figure [ref=e121]:
+            - button "Mezoterapie" [ref=e122] [cursor=pointer]:
+              - img "Mezoterapie" [ref=e123]
+          - figure [ref=e124]:
+            - button "Depilace cukrovou pastou" [ref=e125] [cursor=pointer]:
+              - img "Depilace cukrovou pastou" [ref=e126]
+          - figure [ref=e127]:
+            - button "Brazilská depilace" [ref=e128] [cursor=pointer]:
+              - img "Brazilská depilace" [ref=e129]
+          - figure [ref=e130]:
+            - button "Kosmetické ošetření" [ref=e131] [cursor=pointer]:
+              - img "Kosmetické ošetření" [ref=e132]
+          - figure [ref=e133]:
+            - button "Úprava obočí" [ref=e134] [cursor=pointer]:
+              - img "Úprava obočí" [ref=e135]
+          - figure [ref=e136]:
+            - button "Detail z prostředí salonu" [ref=e137] [cursor=pointer]:
+              - img "Detail z prostředí salonu" [ref=e138]
+          - figure [ref=e139]:
+            - button "Kosmetické ošetření pleti" [ref=e140] [cursor=pointer]:
+              - img "Kosmetické ošetření pleti" [ref=e141]
+          - figure [ref=e142]:
+            - button "Úprava obočí a depilace voskem" [ref=e143] [cursor=pointer]:
+              - img "Úprava obočí a depilace voskem" [ref=e144]
+          - figure [ref=e145]:
+            - button "Depilace cukrovou pastou v salonu" [ref=e146] [cursor=pointer]:
+              - img "Depilace cukrovou pastou v salonu" [ref=e147]
+          - figure [ref=e148]:
+            - button "Péče při depilaci cukrovou pastou" [ref=e149] [cursor=pointer]:
+              - img "Péče při depilaci cukrovou pastou" [ref=e150]
+          - figure [ref=e151]:
+            - button "Detail depilační procedury" [ref=e152] [cursor=pointer]:
+              - img "Detail depilační procedury" [ref=e153]
+          - figure [ref=e154]:
+            - button "Detail péče o pokožku po depilaci" [ref=e155] [cursor=pointer]:
+              - img "Detail péče o pokožku po depilaci" [ref=e156]
+          - figure [ref=e157]:
+            - button "Kosmetické zázemí salonu" [ref=e158] [cursor=pointer]:
+              - img "Kosmetické zázemí salonu" [ref=e159]
+          - figure [ref=e160]:
+            - button "Salonové ošetření" [ref=e161] [cursor=pointer]:
+              - img "Salonové ošetření" [ref=e162]
+          - figure [ref=e163]:
+            - button "Cedule salonu Lucie Kováříková" [ref=e164] [cursor=pointer]:
+              - img "Cedule salonu Lucie Kováříková" [ref=e165]
+          - figure [ref=e166]:
+            - button "Eukalyptus — přírodní péče" [ref=e167] [cursor=pointer]:
+              - img "Eukalyptus — přírodní péče" [ref=e168]
+          - figure [ref=e169]:
+            - button "Detail kosmetického prostředí" [ref=e170] [cursor=pointer]:
+              - img "Detail kosmetického prostředí" [ref=e171]
+          - figure [ref=e172]:
+            - button "Prostředí salonu" [ref=e173] [cursor=pointer]:
+              - img "Prostředí salonu" [ref=e174]
+          - figure [ref=e175]:
+            - button "Kosmetické zázemí" [ref=e176] [cursor=pointer]:
+              - img "Kosmetické zázemí" [ref=e177]
+          - figure [ref=e178]:
+            - button "Salonní prostředí" [ref=e179] [cursor=pointer]:
+              - img "Salonní prostředí" [ref=e180]
+          - figure [ref=e181]:
+            - button "Interiér salonu" [ref=e182] [cursor=pointer]:
+              - img "Interiér salonu" [ref=e183]
+          - figure [ref=e184]:
+            - button "Detail interiéru" [ref=e185] [cursor=pointer]:
+              - img "Detail interiéru" [ref=e186]
+      - generic [ref=e188]:
+        - generic [ref=e189]: Rezervace
+        - heading "Těším se na vaši návštěvu" [level=2] [ref=e190]:
+          - text: Těším se na
+          - emphasis [ref=e191]: vaši návštěvu
+        - paragraph [ref=e192]: Objednejte se telefonicky nebo e-mailem — ráda vám najdu termín, který vám vyhovuje.
+        - generic [ref=e193]:
+          - link "Kontaktujte mě" [ref=e194] [cursor=pointer]:
+            - /url: /kontakt
+          - link "+420 731 481 191" [ref=e195] [cursor=pointer]:
+            - /url: tel:+420731481191
+  - contentinfo [ref=e196]:
+    - generic [ref=e197]:
+      - generic [ref=e198]:
+        - img "LK Kosmetika" [ref=e199]
+        - paragraph [ref=e200]:
+          - text: Kosmetický salon
+          - emphasis [ref=e201]: Lucie Kováříková
+      - generic [ref=e202]:
+        - heading "Kontakt" [level=3] [ref=e203]
+        - list [ref=e204]:
+          - listitem [ref=e205]:
+            - link "+420 731 481 191" [ref=e206] [cursor=pointer]:
+              - /url: tel:+420731481191
+          - listitem [ref=e207]:
+            - link "info@lkkosmetika.cz" [ref=e208] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+          - listitem [ref=e209]: Česká Bělá 122
+          - listitem [ref=e210]: PSČ 582 61
+          - listitem [ref=e211]: "IČ: 888 28 808"
+      - generic [ref=e212]:
+        - heading "Služby" [level=3] [ref=e213]
+        - list [ref=e214]:
+          - listitem [ref=e215]:
+            - link "Kosmetika" [ref=e216] [cursor=pointer]:
+              - /url: /kosmetika
+          - listitem [ref=e217]:
+            - link "Mezoterapie" [ref=e218] [cursor=pointer]:
+              - /url: /mezoterapie
+          - listitem [ref=e219]:
+            - link "Lash & Brow Bar" [ref=e220] [cursor=pointer]:
+              - /url: /brow-lash-bar
+          - listitem [ref=e221]:
+            - link "Depilace" [ref=e222] [cursor=pointer]:
+              - /url: /depilace
+          - listitem [ref=e223]:
+            - link "Pedikúra" [ref=e224] [cursor=pointer]:
+              - /url: /pedikura
+      - generic [ref=e225]:
+        - heading "Salon" [level=3] [ref=e226]
+        - list [ref=e227]:
+          - listitem [ref=e228]:
+            - link "Úvod" [ref=e229] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e230]:
+            - link "O mně" [ref=e231] [cursor=pointer]:
+              - /url: /o-mne
+          - listitem [ref=e232]:
+            - link "Kontakt" [ref=e233] [cursor=pointer]:
+              - /url: /kontakt
+          - listitem [ref=e234]:
+            - link "E-shop" [ref=e235] [cursor=pointer]:
+              - /url: /eshop/products
+        - generic [ref=e236]:
+          - link "Facebook" [ref=e237] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e238]
+          - link "Instagram" [ref=e240] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e241]
+    - generic [ref=e245]:
+      - paragraph [ref=e246]: Lucie Kováříková · © 2026
+      - generic [ref=e247]:
+        - link "Zpracování osobních údajů" [ref=e248] [cursor=pointer]:
+          - /url: /gdpr
+        - link "Obchodní podmínky" [ref=e249] [cursor=pointer]:
+          - /url: /obchodni-podminky
