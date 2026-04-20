@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defaultContact, navigationLinks } from '~/data/presentation'
+import { defaultContact } from '~/data/presentation'
 
 const year = new Date().getFullYear()
 const { data: settings } = await useStorefrontSettings()
@@ -13,9 +13,21 @@ const ico = computed(() => settings.value.business.ico || defaultContact.ico)
 const facebook = computed(() => settings.value.social.facebook || defaultContact.facebook)
 const instagram = computed(() => settings.value.social.instagram || defaultContact.instagram)
 
-const addressLine = computed(() => `${street.value}, PSČ ${zip.value}`)
+const serviceLinks = [
+  { label: 'Kosmetika', to: '/kosmetika' },
+  { label: 'Mezoterapie', to: '/mezoterapie' },
+  { label: 'Lash & Brow Bar', to: '/brow-lash-bar' },
+  { label: 'Depilace', to: '/depilace' },
+  { label: 'Pedikúra', to: '/pedikura' },
+]
 
-const footerLinks = navigationLinks.map(item => ({ label: item.label, to: item.to }))
+const aboutLinks = [
+  { label: 'Úvod', to: '/' },
+  { label: 'O mně', to: '/o-mne' },
+  { label: 'Kontakt', to: '/kontakt' },
+  { label: 'E-shop', to: '/eshop/products' },
+]
+
 const legalLinks = [
   { label: 'Zpracování osobních údajů', to: '/gdpr' },
   { label: 'Obchodní podmínky', to: '/obchodni-podminky' },
@@ -24,58 +36,80 @@ const legalLinks = [
 
 <template>
   <footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__top">
-        <section class="site-footer__column site-footer__column--contact">
-          <span class="eyebrow">Kontakt</span>
-          <h2 class="site-footer__title">
-            {{ companyName }}
-          </h2>
-
-          <div class="site-footer__list">
-            <a :href="`mailto:${email}`">{{ email }}</a>
-            <a :href="`tel:${phone.replaceAll(' ', '')}`">{{ phone }}</a>
-            <span>{{ addressLine }}</span>
-            <span>IČ: {{ ico }}</span>
-          </div>
-
-          <div class="site-footer__legal site-footer__legal--contact">
-            <NuxtLink v-for="item in legalLinks" :key="item.to" :to="item.to">
-              {{ item.label }}
-            </NuxtLink>
-          </div>
-        </section>
-
-        <div class="site-footer__brand-column">
-          <NuxtLink class="site-footer__brand" to="/">
-            <img alt="LK Kosmetika" class="site-footer__logo" src="/logo-light.png">
-          </NuxtLink>
-        </div>
-
-        <nav class="site-footer__column site-footer__column--nav">
-          <span class="eyebrow">Navigace</span>
-
-          <div class="site-footer__nav">
-            <NuxtLink v-for="item in footerLinks" :key="item.to" :to="item.to">
-              {{ item.label }}
-            </NuxtLink>
-          </div>
-        </nav>
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img alt="LK Kosmetika" class="site-footer__logo" src="/logo-light.png">
+        <p class="site-footer__tagline">
+          Kosmetický salon<br>
+          <em>Lucie Kováříková</em>
+        </p>
       </div>
 
-      <div class="site-footer__bottom">
+      <section class="site-footer__col">
+        <h3 class="site-footer__heading">
+          Kontakt
+        </h3>
+        <ul class="site-footer__list">
+          <li><a :href="`tel:${phone.replaceAll(' ', '')}`">{{ phone }}</a></li>
+          <li><a :href="`mailto:${email}`">{{ email }}</a></li>
+          <li>{{ street }}</li>
+          <li>PSČ {{ zip }}</li>
+          <li class="site-footer__muted">
+            IČ: {{ ico }}
+          </li>
+        </ul>
+      </section>
+
+      <section class="site-footer__col">
+        <h3 class="site-footer__heading">
+          Služby
+        </h3>
+        <ul class="site-footer__list">
+          <li v-for="item in serviceLinks" :key="item.to">
+            <NuxtLink :to="item.to">
+              {{ item.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+      </section>
+
+      <section class="site-footer__col">
+        <h3 class="site-footer__heading">
+          Salon
+        </h3>
+        <ul class="site-footer__list">
+          <li v-for="item in aboutLinks" :key="item.to">
+            <NuxtLink :to="item.to">
+              {{ item.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+
         <div class="site-footer__socials">
           <a v-if="facebook" :href="facebook" aria-label="Facebook" rel="noreferrer" target="_blank">
-            <img alt="Facebook" src="/facebook.png">
+            <svg aria-hidden="true" fill="currentColor" height="26" viewBox="0 0 24 24" width="26">
+              <path d="M13.5 21.88V13.5h2.78l.42-3.22H13.5V8.22c0-.93.26-1.57 1.6-1.57h1.71V3.77c-.3-.04-1.31-.13-2.5-.13-2.47 0-4.17 1.51-4.17 4.28v2.38H7.34v3.22h2.8v8.36z" />
+            </svg>
           </a>
           <a v-if="instagram" :href="instagram" aria-label="Instagram" rel="noreferrer" target="_blank">
-            <img alt="Instagram" src="/instagram.png">
+            <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" width="16">
+              <rect height="18" rx="5" width="18" x="3" y="3" />
+              <circle cx="12" cy="12" r="3.5" />
+              <circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none" />
+            </svg>
           </a>
         </div>
+      </section>
+    </div>
 
-        <p class="site-footer__copyright">
-          LK Kosmetika © {{ year }}
-        </p>
+    <div class="container site-footer__bottom">
+      <p class="site-footer__copyright">
+        {{ companyName }} · © {{ year }}
+      </p>
+      <div class="site-footer__legal">
+        <NuxtLink v-for="item in legalLinks" :key="item.to" :to="item.to">
+          {{ item.label }}
+        </NuxtLink>
       </div>
     </div>
   </footer>
@@ -83,144 +117,163 @@ const legalLinks = [
 
 <style scoped>
 .site-footer {
-  margin-top: 4rem;
   background: var(--color-dark);
-  color: rgba(255, 249, 242, 0.92);
-  padding: 3.2rem 0 1.35rem;
+  color: rgba(250, 247, 242, 0.78);
+  padding: 5rem 0 1.5rem;
+  margin-top: 0;
 }
 
-.site-footer__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: clamp(1.5rem, 3vw, 2.75rem);
-  width: 100%;
-  max-width: 47rem;
-  margin: 0 auto;
-}
-
-.site-footer__column,
-.site-footer__brand-column {
+.site-footer__inner {
   display: grid;
-  flex: 1 1 0;
-  justify-items: center;
-  align-content: start;
-  text-align: center;
-  min-width: 0;
-  width: auto;
-}
-
-.site-footer__brand-column {
-  gap: 1.75rem;
-}
-
-.site-footer__title {
-  margin: 0.85rem 0 0;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
-  line-height: 1.06;
-  max-width: 14rem;
-}
-
-.site-footer__list,
-.site-footer__nav,
-.site-footer__legal {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.site-footer__list {
-  margin-top: 1rem;
-}
-
-.site-footer__legal {
-  width: min(100%, 13rem);
-  justify-items: center;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 249, 242, 0.12);
-}
-
-.site-footer__legal--contact {
-  margin-top: 1.15rem;
-}
-
-.site-footer__list a,
-.site-footer__list span,
-.site-footer__nav a,
-.site-footer__legal a {
-  color: rgba(255, 249, 242, 0.72);
-  line-height: 1.65;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
 }
 
 .site-footer__brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  text-align: center;
+  gap: 1.2rem;
 }
 
 .site-footer__logo {
-  width: 9.8rem;
+  width: 8rem;
+  height: auto;
 }
 
-.site-footer__bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 2.2rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid rgba(255, 249, 242, 0.12);
+.site-footer__tagline {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(250, 247, 242, 0.88);
+}
+
+.site-footer__tagline em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.site-footer__heading {
+  margin: 0 0 1.1rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.site-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.site-footer__list a,
+.site-footer__list li {
+  color: rgba(250, 247, 242, 0.72);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  transition: color 0.2s var(--ease);
+}
+
+.site-footer__list a:hover {
+  color: var(--color-accent);
+}
+
+.site-footer__muted {
+  opacity: 0.6;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(250, 247, 242, 0.1);
+  margin-top: 0.3rem;
 }
 
 .site-footer__socials {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  display: inline-flex;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
 }
 
 .site-footer__socials a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  width: 3.3rem;
+  height: 3.3rem;
+  border: 1px solid rgba(250, 247, 242, 0.22);
+  color: rgba(250, 247, 242, 0.78);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
-.site-footer__socials img {
-  width: 1.32rem;
-  height: 1.32rem;
+.site-footer__socials a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: rgba(158, 165, 116, 0.08);
+}
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(250, 247, 242, 0.1);
 }
 
 .site-footer__copyright {
   margin: 0;
-  color: rgba(255, 249, 242, 0.58);
-  text-align: right;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.48);
 }
 
-@media (max-width: 960px) {
-  .site-footer__top {
-    flex-direction: column;
-    align-items: center;
-    gap: 1.8rem;
+.site-footer__legal {
+  display: inline-flex;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.site-footer__legal a {
+  font-size: 0.78rem;
+  color: rgba(250, 247, 242, 0.58);
+  transition: color 0.2s var(--ease);
+}
+
+.site-footer__legal a:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 1000px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
   }
 
-  .site-footer__column,
-  .site-footer__brand-column {
-    width: 100%;
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
   .site-footer__bottom {
     flex-direction: column;
+    align-items: flex-start;
   }
 
-  .site-footer__socials {
-    justify-content: center;
-  }
-
-  .site-footer__copyright {
-    text-align: center;
+  .site-footer__legal {
+    justify-content: flex-start;
   }
 }
 </style>

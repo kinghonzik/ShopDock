@@ -77,7 +77,7 @@ export const navigationLinks: NavLink[] = [
   { label: 'Lash & Brow Bar', to: '/brow-lash-bar' },
   { label: 'Depilace', to: '/depilace' },
   { label: 'Kontakt', to: '/kontakt' },
-  { label: 'E-shop', to: '/eshop/products', accent: true },
+  { label: 'E-shop', to: '/eshop/products' },
 ]
 
 export const homeHero = {
