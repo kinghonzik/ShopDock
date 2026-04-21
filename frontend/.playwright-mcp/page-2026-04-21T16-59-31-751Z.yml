@@ -1,0 +1,475 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "LK Kosmetika Lucie Kováříková" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img [ref=e7]
+        - generic [ref=e8]:
+          - generic [ref=e9]: LK Kosmetika
+          - generic [ref=e10]: Lucie Kováříková
+      - navigation [ref=e11]:
+        - link "Úvod" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e13] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e14] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e15] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e16] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e17] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e18] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e19] [cursor=pointer]:
+          - /url: /eshop/products
+      - generic [ref=e20]:
+        - link "Oblíbené" [ref=e21] [cursor=pointer]:
+          - /url: /oblibene
+          - img [ref=e22]
+          - generic [ref=e24]: "0"
+        - link "Košík" [ref=e25] [cursor=pointer]:
+          - /url: /kosik
+          - img [ref=e26]
+  - main [ref=e29]:
+    - article [ref=e30]:
+      - generic [ref=e33]:
+        - generic [ref=e34]: E-shop
+        - heading "Domácí péče vybraná pro klidný každodenní rytmus" [level=1] [ref=e35]
+        - paragraph [ref=e36]: Najdete tu produkty pro obličej, obočí i doplňkovou péči, které navazují na salonní služby. Výpis je možné filtrovat podle značky, řady, účinku i typu produktu.
+      - generic [ref=e38]:
+        - complementary [ref=e39]:
+          - heading "Filtry" [level=2] [ref=e41]
+          - group [ref=e42]:
+            - generic "Cena -" [ref=e43] [cursor=pointer]
+            - generic [ref=e44]:
+              - generic [ref=e45]:
+                - generic [ref=e46]: 69 Kč
+                - generic [ref=e47]: 1490 Kč
+              - generic [ref=e48]:
+                - slider "Minimální cena": "69"
+                - slider "Maximální cena": "1490"
+          - group [ref=e50]:
+            - generic "Dostupnost -" [ref=e51] [cursor=pointer]
+            - generic [ref=e52] [cursor=pointer]:
+              - checkbox "Skladem 45"
+              - generic [ref=e54]: Skladem
+              - generic [ref=e55]: "45"
+          - group [ref=e56]:
+            - generic "Značky -" [ref=e57] [cursor=pointer]
+            - generic [ref=e58] [cursor=pointer]:
+              - checkbox "BIOEARTH 6"
+              - generic [ref=e60]: BIOEARTH
+              - generic [ref=e61]: "6"
+            - generic [ref=e62] [cursor=pointer]:
+              - checkbox "Beautiful Brows 9"
+              - generic [ref=e64]: Beautiful Brows
+              - generic [ref=e65]: "9"
+            - generic [ref=e66] [cursor=pointer]:
+              - checkbox "NAOBAY 13"
+              - generic [ref=e68]: NAOBAY
+              - generic [ref=e69]: "13"
+            - generic [ref=e70] [cursor=pointer]:
+              - checkbox "Physio Natura 17"
+              - generic [ref=e72]: Physio Natura
+              - generic [ref=e73]: "17"
+          - group [ref=e74]:
+            - generic "Produktové řady -" [ref=e75] [cursor=pointer]
+            - generic [ref=e76] [cursor=pointer]:
+              - checkbox "Armónia 2"
+              - generic [ref=e78]: Armónia
+              - generic [ref=e79]: "2"
+            - generic [ref=e80] [cursor=pointer]:
+              - checkbox "Energheia 2"
+              - generic [ref=e82]: Energheia
+              - generic [ref=e83]: "2"
+            - generic [ref=e84] [cursor=pointer]:
+              - checkbox "Lactica 3"
+              - generic [ref=e86]: Lactica
+              - generic [ref=e87]: "3"
+            - generic [ref=e88] [cursor=pointer]:
+              - checkbox "Physionatura Cleansing 4"
+              - generic [ref=e90]: Physionatura Cleansing
+              - generic [ref=e91]: "4"
+            - generic [ref=e92] [cursor=pointer]:
+              - checkbox "Starway 5"
+              - generic [ref=e94]: Starway
+              - generic [ref=e95]: "5"
+          - group [ref=e96]:
+            - generic "Typ produktu -" [ref=e97] [cursor=pointer]
+            - generic [ref=e98] [cursor=pointer]:
+              - checkbox "Sérum 4"
+              - generic [ref=e100]: Sérum
+              - generic [ref=e101]: "4"
+            - generic [ref=e102] [cursor=pointer]:
+              - checkbox "Krém 11"
+              - generic [ref=e104]: Krém
+              - generic [ref=e105]: "11"
+            - generic [ref=e106] [cursor=pointer]:
+              - checkbox "Maska 6"
+              - generic [ref=e108]: Maska
+              - generic [ref=e109]: "6"
+            - generic [ref=e110] [cursor=pointer]:
+              - checkbox "Peeling 2"
+              - generic [ref=e112]: Peeling
+              - generic [ref=e113]: "2"
+            - generic [ref=e114] [cursor=pointer]:
+              - checkbox "Gel 3"
+              - generic [ref=e116]: Gel
+              - generic [ref=e117]: "3"
+            - generic [ref=e118] [cursor=pointer]:
+              - checkbox "Tonikum 4"
+              - generic [ref=e120]: Tonikum
+              - generic [ref=e121]: "4"
+            - generic [ref=e122] [cursor=pointer]:
+              - checkbox "Olej 1"
+              - generic [ref=e124]: Olej
+              - generic [ref=e125]: "1"
+            - generic [ref=e126] [cursor=pointer]:
+              - checkbox "Mléko 3"
+              - generic [ref=e128]: Mléko
+              - generic [ref=e129]: "3"
+            - generic [ref=e130] [cursor=pointer]:
+              - checkbox "Pěna 2"
+              - generic [ref=e132]: Pěna
+              - generic [ref=e133]: "2"
+            - generic [ref=e134] [cursor=pointer]:
+              - checkbox "Barva 4"
+              - generic [ref=e136]: Barva
+              - generic [ref=e137]: "4"
+            - generic [ref=e138] [cursor=pointer]:
+              - checkbox "Pigment 1"
+              - generic [ref=e140]: Pigment
+              - generic [ref=e141]: "1"
+            - generic [ref=e142] [cursor=pointer]:
+              - checkbox "Doplňky 6"
+              - generic [ref=e144]: Doplňky
+              - generic [ref=e145]: "6"
+          - group [ref=e146]:
+            - generic "Oblast použití -" [ref=e147] [cursor=pointer]
+            - generic [ref=e148] [cursor=pointer]:
+              - checkbox "Obličej 21"
+              - generic [ref=e150]: Obličej
+              - generic [ref=e151]: "21"
+            - generic [ref=e152] [cursor=pointer]:
+              - checkbox "Ruce 3"
+              - generic [ref=e154]: Ruce
+              - generic [ref=e155]: "3"
+            - generic [ref=e156] [cursor=pointer]:
+              - checkbox "Obočí 7"
+              - generic [ref=e158]: Obočí
+              - generic [ref=e159]: "7"
+            - generic [ref=e160] [cursor=pointer]:
+              - checkbox "Řasy 1"
+              - generic [ref=e162]: Řasy
+              - generic [ref=e163]: "1"
+            - generic [ref=e164] [cursor=pointer]:
+              - checkbox "Vlasy 1"
+              - generic [ref=e166]: Vlasy
+              - generic [ref=e167]: "1"
+            - generic [ref=e168] [cursor=pointer]:
+              - checkbox "Tělo 1"
+              - generic [ref=e170]: Tělo
+              - generic [ref=e171]: "1"
+          - group [ref=e172]:
+            - generic "Účinek -" [ref=e173] [cursor=pointer]
+            - generic [ref=e174] [cursor=pointer]:
+              - checkbox "Hydratace 25"
+              - generic [ref=e176]: Hydratace
+              - generic [ref=e177]: "25"
+            - generic [ref=e178] [cursor=pointer]:
+              - checkbox "Čištění 16"
+              - generic [ref=e180]: Čištění
+              - generic [ref=e181]: "16"
+            - generic [ref=e182] [cursor=pointer]:
+              - checkbox "Regenerace 13"
+              - generic [ref=e184]: Regenerace
+              - generic [ref=e185]: "13"
+            - generic [ref=e186] [cursor=pointer]:
+              - checkbox "Anti-age 14"
+              - generic [ref=e188]: Anti-age
+              - generic [ref=e189]: "14"
+            - generic [ref=e190] [cursor=pointer]:
+              - checkbox "Zklidnění 19"
+              - generic [ref=e192]: Zklidnění
+              - generic [ref=e193]: "19"
+            - generic [ref=e194] [cursor=pointer]:
+              - checkbox "Rozjasnění 4"
+              - generic [ref=e196]: Rozjasnění
+              - generic [ref=e197]: "4"
+            - generic [ref=e198] [cursor=pointer]:
+              - checkbox "Výživa 10"
+              - generic [ref=e200]: Výživa
+              - generic [ref=e201]: "10"
+          - group [ref=e202]:
+            - generic "Typ pleti -" [ref=e203] [cursor=pointer]
+            - generic [ref=e204] [cursor=pointer]:
+              - checkbox "Problematická 1"
+              - generic [ref=e206]: Problematická
+              - generic [ref=e207]: "1"
+        - generic [ref=e208]:
+          - generic [ref=e210]:
+            - generic [ref=e211]: Řazení
+            - combobox "Řazení" [ref=e212]:
+              - option "Doporučené" [selected]
+              - option "Nejnovější"
+              - option "Od nejlevnějšího"
+              - option "Od nejdražšího"
+          - generic [ref=e214]:
+            - article [ref=e215]:
+              - link "Barva na obočí, 20ml" [ref=e216] [cursor=pointer]:
+                - /url: /eshop/products/barva-na-oboci-20ml
+                - img "Barva na obočí, 20ml" [ref=e218]
+                - generic [ref=e219]:
+                  - paragraph [ref=e220]: Beautiful Brows
+                  - heading "Barva na obočí, 20ml" [level=3] [ref=e221]
+                  - paragraph [ref=e222]: Na výběr různé druhy odstínů.
+                  - generic [ref=e223]:
+                    - generic [ref=e224]: Skladem > 5 ks
+                    - generic [ref=e226]:
+                      - strong [ref=e227]: 349 Kč
+                      - generic [ref=e228]: Detail →
+              - button "Přidat produkt Barva na obočí, 20ml do oblíbených":
+                - img
+            - article [ref=e229]:
+              - link "Krém na ruce s pomerančovým extraktem" [ref=e230] [cursor=pointer]:
+                - /url: /eshop/products/krem-na-ruce-s-pomerancovym-extraktem
+                - img "Krém na ruce s pomerančovým extraktem" [ref=e232]
+                - generic [ref=e233]:
+                  - paragraph [ref=e234]: NAOBAY
+                  - heading "Krém na ruce s pomerančovým extraktem" [level=3] [ref=e235]
+                  - paragraph [ref=e236]: Speciálně vyvinutý krém pro udržení mladé a krásné pokožky rukou bez pocitu mastnoty. Obsahuje bambucké máslo*…
+                  - generic [ref=e237]:
+                    - generic [ref=e238]: Skladem > 5 ks
+                    - generic [ref=e240]:
+                      - strong [ref=e241]: 290 Kč
+                      - generic [ref=e242]: Detail →
+              - button "Přidat produkt Krém na ruce s pomerančovým extraktem do oblíbených":
+                - img
+            - article [ref=e243]:
+              - link "Tonizační pleťová mlha" [ref=e244] [cursor=pointer]:
+                - /url: /eshop/products/tonizacni-pletova-mlha
+                - img "Tonizační pleťová mlha" [ref=e246]
+                - generic [ref=e247]:
+                  - paragraph [ref=e248]: NAOBAY
+                  - heading "Tonizační pleťová mlha" [level=3] [ref=e249]
+                  - paragraph [ref=e250]: Tonizační pleťová mlha je osvěžující koktejl vitamínů, který hloubkově hydratuje, zklidňuje, rozjasňuje,…
+                  - generic [ref=e251]:
+                    - generic [ref=e252]: Skladem > 5 ks
+                    - generic [ref=e254]:
+                      - strong [ref=e255]: 370 Kč
+                      - generic [ref=e256]: Detail →
+              - button "Přidat produkt Tonizační pleťová mlha do oblíbených":
+                - img
+            - article [ref=e257]:
+              - link "Multifunkční čistící gel pro muže" [ref=e258] [cursor=pointer]:
+                - /url: /eshop/products/multifunkcni-cistici-gel-pro-muze
+                - img "Multifunkční čistící gel pro muže" [ref=e260]
+                - generic [ref=e261]:
+                  - paragraph [ref=e262]: NAOBAY
+                  - heading "Multifunkční čistící gel pro muže" [level=3] [ref=e263]
+                  - paragraph [ref=e264]: Tento přírodní BEZSULFÁTOVÝ obličejový gel šetrně čistí a chrání pleť. Obsahuje extrakty z máty a jinanu…
+                  - generic [ref=e265]:
+                    - generic [ref=e266]: Skladem > 5 ks
+                    - generic [ref=e268]:
+                      - strong [ref=e269]: 439 Kč
+                      - generic [ref=e270]: Detail →
+              - button "Přidat produkt Multifunkční čistící gel pro muže do oblíbených":
+                - img
+            - article [ref=e271]:
+              - link "Černá maska s fosilním dřevem" [ref=e272] [cursor=pointer]:
+                - /url: /eshop/products/cerna-maska-s-fosilnim-drevem
+                - img "Černá maska s fosilním dřevem" [ref=e274]
+                - generic [ref=e275]:
+                  - paragraph [ref=e276]: NAOBAY
+                  - heading "Černá maska s fosilním dřevem" [level=3] [ref=e277]
+                  - paragraph [ref=e278]: Hluboká detoxikační kúra k odstranění městského znečištění a hromadění nečistot z každého póru pokožky.…
+                  - generic [ref=e279]:
+                    - generic [ref=e280]: Skladem > 5 ks
+                    - generic [ref=e282]:
+                      - strong [ref=e283]: 690 Kč
+                      - generic [ref=e284]: Detail →
+              - button "Přidat produkt Černá maska s fosilním dřevem do oblíbených":
+                - img
+            - article [ref=e285]:
+              - link "Omlazující regenerační pleťové sérum (DEN A NOC)" [ref=e286] [cursor=pointer]:
+                - /url: /eshop/products/omlazujici-regeneracni-pletove-serum-den-a-noc
+                - img "Omlazující regenerační pleťové sérum (DEN A NOC)" [ref=e288]
+                - generic [ref=e289]:
+                  - paragraph [ref=e290]: NAOBAY
+                  - heading "Omlazující regenerační pleťové sérum (DEN A NOC)" [level=3] [ref=e291]
+                  - paragraph [ref=e292]: Toto sérum ve své formulaci kombinuje molekuly kyseliny hyaluronové, které pomáhají hydratovat a zadržovat…
+                  - generic [ref=e293]:
+                    - generic [ref=e294]: Skladem > 5 ks
+                    - generic [ref=e296]:
+                      - strong [ref=e297]: 1 490 Kč
+                      - generic [ref=e298]: Detail →
+              - button "Přidat produkt Omlazující regenerační pleťové sérum (DEN A NOC) do oblíbených":
+                - img
+            - article [ref=e299]:
+              - link "Hydratační a zklidňující krém s kys.hyaluronovou" [ref=e300] [cursor=pointer]:
+                - /url: /eshop/products/hydratacni-a-zklidnujici-krem-s-kys-hyaluronovou
+                - img "Hydratační a zklidňující krém s kys.hyaluronovou" [ref=e302]
+                - generic [ref=e303]:
+                  - paragraph [ref=e304]: NAOBAY
+                  - heading "Hydratační a zklidňující krém s kys.hyaluronovou" [level=3] [ref=e305]
+                  - paragraph [ref=e306]: Hluboce hydratační a zklidňující krém na obličej. Formulováno s výtažkem Centella Asiatica, mořskými řasami a…
+                  - generic [ref=e307]:
+                    - generic [ref=e308]: Skladem > 5 ks
+                    - generic [ref=e310]:
+                      - strong [ref=e311]: 590 Kč
+                      - generic [ref=e312]: Detail →
+              - button "Přidat produkt Hydratační a zklidňující krém s kys.hyaluronovou do oblíbených":
+                - img
+            - article [ref=e313]:
+              - link "Čisticí pleťové tonikum" [ref=e314] [cursor=pointer]:
+                - /url: /eshop/products/cistici-pletove-tonikum
+                - img "Čisticí pleťové tonikum" [ref=e316]
+                - generic [ref=e317]:
+                  - paragraph [ref=e318]: NAOBAY
+                  - heading "Čisticí pleťové tonikum" [level=3] [ref=e319]
+                  - paragraph [ref=e320]: V tomto toniku je koncentrována aktivní pumpa, která přinese vaší kůži veškerý půvab. Obsahuje hydrolyzované…
+                  - generic [ref=e321]:
+                    - generic [ref=e322]: Skladem > 5 ks
+                    - generic [ref=e324]:
+                      - strong [ref=e325]: 370 Kč
+                      - generic [ref=e326]: Detail →
+              - button "Přidat produkt Čisticí pleťové tonikum do oblíbených":
+                - img
+            - article [ref=e327]:
+              - link "Čistící pleťové mléko ORIGIN" [ref=e328] [cursor=pointer]:
+                - /url: /eshop/products/cistici-pletove-mleko-origin
+                - img "Čistící pleťové mléko ORIGIN" [ref=e330]
+                - generic [ref=e331]:
+                  - paragraph [ref=e332]: NAOBAY
+                  - heading "Čistící pleťové mléko ORIGIN" [level=3] [ref=e333]
+                  - paragraph [ref=e334]: Čisticí pleťové mléko, které hloubkově vyčistí vaši pokožku a zanechá ji jemnou, čistou a hydratovanou díky…
+                  - generic [ref=e335]:
+                    - generic [ref=e336]: Skladem > 5 ks
+                    - generic [ref=e338]:
+                      - strong [ref=e339]: 590 Kč
+                      - generic [ref=e340]: Detail →
+              - button "Přidat produkt Čistící pleťové mléko ORIGIN do oblíbených":
+                - img
+            - article [ref=e341]:
+              - link "Čistící pěna DETOX" [ref=e342] [cursor=pointer]:
+                - /url: /eshop/products/cistici-pena-detox
+                - img "Čistící pěna DETOX" [ref=e344]
+                - generic [ref=e345]:
+                  - paragraph [ref=e346]: NAOBAY
+                  - heading "Čistící pěna DETOX" [level=3] [ref=e347]
+                  - paragraph [ref=e348]: Okysličující čisticí rituál k odstranění nejodolnějších nečistot a vyvážení pokožky. S krémovou a mýdlovou…
+                  - generic [ref=e349]:
+                    - generic [ref=e350]: Skladem > 5 ks
+                    - generic [ref=e352]:
+                      - strong [ref=e353]: 530 Kč
+                      - generic [ref=e354]: Detail →
+              - button "Přidat produkt Čistící pěna DETOX do oblíbených":
+                - img
+            - article [ref=e355]:
+              - link "Extra výživný krém DETOX" [ref=e356] [cursor=pointer]:
+                - /url: /eshop/products/extra-vyzivny-krem-detox
+                - img "Extra výživný krém DETOX" [ref=e358]
+                - generic [ref=e359]:
+                  - paragraph [ref=e360]: NAOBAY
+                  - heading "Extra výživný krém DETOX" [level=3] [ref=e361]
+                  - paragraph [ref=e362]: Kombinace nabitá výživnými organickými oleji a bambuckým máslem pro hloubkovou výživu a obnovu pokožky. Jeho…
+                  - generic [ref=e363]:
+                    - generic [ref=e364]: Skladem > 5 ks
+                    - generic [ref=e366]:
+                      - strong [ref=e367]: 990 Kč
+                      - generic [ref=e368]: Detail →
+              - button "Přidat produkt Extra výživný krém DETOX do oblíbených":
+                - img
+            - article [ref=e369]:
+              - link "Lehký okysličující krém DETOX" [ref=e370] [cursor=pointer]:
+                - /url: /eshop/products/lehky-okyslicujici-krem-detox
+                - img "Lehký okysličující krém DETOX" [ref=e372]
+                - generic [ref=e373]:
+                  - paragraph [ref=e374]: NAOBAY
+                  - heading "Lehký okysličující krém DETOX" [level=3] [ref=e375]
+                  - paragraph [ref=e376]: Lehká emulze, která pokožku hydratuje, aniž by ji nasytila. Antioxidační síla zeleného čaje se spojí s…
+                  - generic [ref=e377]:
+                    - generic [ref=e378]: Skladem > 5 ks
+                    - generic [ref=e380]:
+                      - strong [ref=e381]: 890 Kč
+                      - generic [ref=e382]: Detail →
+              - button "Přidat produkt Lehký okysličující krém DETOX do oblíbených":
+                - img
+          - generic [ref=e383]:
+            - button "Předchozí" [disabled] [ref=e384]
+            - generic "Stránkování produktů" [ref=e385]:
+              - button "1" [ref=e386] [cursor=pointer]
+              - button "2" [ref=e387] [cursor=pointer]
+              - button "3" [ref=e388] [cursor=pointer]
+              - button "4" [ref=e389] [cursor=pointer]
+            - generic [ref=e390]:
+              - generic [ref=e391]: Strana 1 z 4
+              - button "Další" [ref=e392] [cursor=pointer]
+  - contentinfo [ref=e393]:
+    - generic [ref=e394]:
+      - generic [ref=e395]:
+        - img "LK Kosmetika" [ref=e396]
+        - paragraph [ref=e397]:
+          - text: Kosmetický salon
+          - emphasis [ref=e398]: Lucie Kováříková
+      - generic [ref=e399]:
+        - heading "Kontakt" [level=3] [ref=e400]
+        - list [ref=e401]:
+          - listitem [ref=e402]:
+            - link "+420 731 481 191" [ref=e403] [cursor=pointer]:
+              - /url: tel:+420731481191
+          - listitem [ref=e404]:
+            - link "info@lkkosmetika.cz" [ref=e405] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+          - listitem [ref=e406]: Česká Bělá 122
+          - listitem [ref=e407]: PSČ 582 61
+          - listitem [ref=e408]: "IČ: 888 28 808"
+      - generic [ref=e409]:
+        - heading "Služby" [level=3] [ref=e410]
+        - list [ref=e411]:
+          - listitem [ref=e412]:
+            - link "Kosmetika" [ref=e413] [cursor=pointer]:
+              - /url: /kosmetika
+          - listitem [ref=e414]:
+            - link "Mezoterapie" [ref=e415] [cursor=pointer]:
+              - /url: /mezoterapie
+          - listitem [ref=e416]:
+            - link "Lash & Brow Bar" [ref=e417] [cursor=pointer]:
+              - /url: /brow-lash-bar
+          - listitem [ref=e418]:
+            - link "Depilace" [ref=e419] [cursor=pointer]:
+              - /url: /depilace
+          - listitem [ref=e420]:
+            - link "Pedikúra" [ref=e421] [cursor=pointer]:
+              - /url: /pedikura
+      - generic [ref=e422]:
+        - heading "Salon" [level=3] [ref=e423]
+        - list [ref=e424]:
+          - listitem [ref=e425]:
+            - link "Úvod" [ref=e426] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e427]:
+            - link "O mně" [ref=e428] [cursor=pointer]:
+              - /url: /o-mne
+          - listitem [ref=e429]:
+            - link "Kontakt" [ref=e430] [cursor=pointer]:
+              - /url: /kontakt
+          - listitem [ref=e431]:
+            - link "E-shop" [ref=e432] [cursor=pointer]:
+              - /url: /eshop/products
+        - generic [ref=e433]:
+          - link "Facebook" [ref=e434] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e435]
+          - link "Instagram" [ref=e437] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e438]
+    - generic [ref=e442]:
+      - paragraph [ref=e443]: Lucie Kováříková · © 2026
+      - generic [ref=e444]:
+        - link "Zpracování osobních údajů" [ref=e445] [cursor=pointer]:
+          - /url: /gdpr
+        - link "Obchodní podmínky" [ref=e446] [cursor=pointer]:
+          - /url: /obchodni-podminky

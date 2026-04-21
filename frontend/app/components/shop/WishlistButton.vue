@@ -34,6 +34,11 @@ const buttonLabel = computed(() => {
     ? `Odebrat ${base} z oblíbených`
     : `Přidat ${base} do oblíbených`
 })
+const buttonTitle = computed(() => {
+  return isActive.value
+    ? 'Odebrat z oblíbených'
+    : 'Přidat do oblíbených'
+})
 
 function triggerAnimation() {
   isAnimating.value = false
@@ -68,6 +73,7 @@ function toggleWishlist() {
 <template>
   <button
     :aria-label="buttonLabel"
+    :title="buttonTitle"
     :class="[
       'wishlist-button',
       `wishlist-button--${variant}`,

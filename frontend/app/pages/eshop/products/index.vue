@@ -362,43 +362,28 @@ async function clearAllFilters() {
       <div class="container shop-layout">
         <ShopProductFilters
           :facets="data?.facets ?? { availability: [], badges: [], brands: [], collections: [], filters: [], price_range: { min: null, max: null } }"
+          :has-active-filters="hasActiveFilters"
           :selected="selected"
+          @clear-all="clearAllFilters"
         />
 
         <div ref="productsSection" class="shop-content" :aria-busy="pending ? 'true' : 'false'">
           <StoreModeNotice />
 
           <div class="shop-content__header">
-            <div>
-              <span class="eyebrow">Výpis</span>
-              <h2 class="section-title">
-                {{ data?.meta.total ?? 0 }} produktů
-              </h2>
-            </div>
+            <span v-if="isRefreshing" class="shop-content__status">Aktualizuji…</span>
 
-            <div class="shop-toolbar">
-              <label class="shop-toolbar__sort">
-                <span>Řazení</span>
-                <select :value="selected.sort" @change="updateSort(($event.target as HTMLSelectElement).value as SortValue)">
-                  <option v-for="option in sortOptions" :key="option.value" :value="option.value">
-                    {{ option.label }}
-                  </option>
-                </select>
-              </label>
-              <p v-if="isRefreshing" class="meta-text shop-content__status">
-                Aktualizuji výpis…
-              </p>
-            </div>
+            <label class="shop-toolbar__sort">
+              <span>Řazení</span>
+              <select :value="selected.sort" @change="updateSort(($event.target as HTMLSelectElement).value as SortValue)">
+                <option v-for="option in sortOptions" :key="option.value" :value="option.value">
+                  {{ option.label }}
+                </option>
+              </select>
+            </label>
           </div>
 
-          <div v-if="hasActiveFilters" class="shop-active surface-card">
-            <div class="shop-active__header">
-              <span class="eyebrow">Aktivní výběr</span>
-              <button class="ghost-button shop-active__clear" type="button" @click="clearAllFilters">
-                Smazat vše
-              </button>
-            </div>
-
+          <div v-if="hasActiveFilters" class="shop-active">
             <div class="shop-active__chips">
               <button
                 v-for="chip in activeFilterChips"
@@ -409,6 +394,10 @@ async function clearAllFilters() {
               >
                 <span>{{ chip.label }}</span>
                 <span aria-hidden="true">×</span>
+              </button>
+
+              <button class="shop-active__clear" type="button" @click="clearAllFilters">
+                Smazat vše
               </button>
             </div>
           </div>
@@ -503,87 +492,93 @@ async function clearAllFilters() {
 
 .shop-content__header {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-end;
   gap: 1rem;
   padding: 0.35rem 0 0.15rem;
 }
 
-.shop-toolbar {
-  display: flex;
-  align-items: end;
-  gap: 1rem;
+.shop-content__status {
+  margin-right: auto;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--color-accent-deep);
 }
 
 .shop-toolbar__sort {
-  display: grid;
-  gap: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .shop-toolbar__sort span {
   color: var(--color-muted);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .shop-toolbar__sort select {
-  min-width: 14rem;
-  min-height: 3rem;
-  padding: 0 1rem;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
-  background: rgba(255, 252, 248, 0.86);
+  min-width: 11rem;
+  min-height: 2.4rem;
+  padding: 0 0.9rem;
+  border: none;
+  border-bottom: 1px solid rgba(45, 36, 29, 0.16);
+  border-radius: 0;
+  background: transparent;
   color: var(--color-ink);
-}
-
-.shop-content__status {
-  white-space: nowrap;
+  font-weight: 600;
 }
 
 .shop-active {
-  display: grid;
-  gap: 0.9rem;
-  padding: 1rem 1.05rem;
-}
-
-.shop-active__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.shop-active__clear {
-  min-height: 2.5rem;
+  padding: 0.25rem 0;
 }
 
 .shop-active__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.45rem;
+  align-items: center;
 }
 
 .shop-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  min-height: 2.5rem;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid rgba(181, 155, 87, 0.22);
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(45, 36, 29, 0.14);
   border-radius: 999px;
-  background: rgba(255, 252, 248, 0.88);
-  color: var(--color-accent-deep);
-  font-weight: 700;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .shop-chip:hover {
-  transform: translateY(-1px);
-  border-color: rgba(181, 155, 87, 0.38);
-  background: rgba(255, 249, 241, 0.96);
+  border-color: rgba(181, 155, 87, 0.45);
+  background: rgba(255, 249, 241, 0.7);
+  color: var(--color-accent-deep);
+}
+
+.shop-active__clear {
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 0.3rem 0.4rem;
+  margin-left: 0.25rem;
+}
+
+.shop-active__clear:hover {
+  color: var(--color-accent-deep);
 }
 
 .shop-results {
@@ -622,7 +617,8 @@ async function clearAllFilters() {
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
+  column-gap: 1.4rem;
+  row-gap: 1.6rem;
 }
 
 .empty-state {
@@ -724,7 +720,7 @@ async function clearAllFilters() {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 560px) {
   .product-grid {
     grid-template-columns: 1fr;
   }
@@ -734,13 +730,10 @@ async function clearAllFilters() {
     align-items: stretch;
   }
 
-  .shop-content__header,
-  .pagination__summary,
-  .shop-active__header,
-  .shop-toolbar {
-    display: flex;
+  .shop-content__header {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.8rem;
   }
 
   .shop-toolbar__sort select {

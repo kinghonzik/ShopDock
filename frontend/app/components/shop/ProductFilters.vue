@@ -13,13 +13,40 @@ const props = defineProps<{
     maxPrice: number | null
     minPrice: number | null
   }
+  hasActiveFilters: boolean
+}>()
+
+const emit = defineEmits<{
+  'clear-all': []
 }>()
 
 const route = useRoute()
 const router = useRouter()
-const minPriceInput = ref('')
-const maxPriceInput = ref('')
 const isSubmitting = ref(false)
+
+const priceBounds = computed(() => ({
+  min: props.facets.price_range.min ?? 0,
+  max: props.facets.price_range.max ?? 2000,
+}))
+
+const minSlider = ref<number>(0)
+const maxSlider = ref<number>(0)
+
+const priceRangeStyle = computed(() => {
+  const range = priceBounds.value.max - priceBounds.value.min
+
+  if (range <= 0) {
+    return { left: '0%', right: '0%' }
+  }
+
+  const leftPercent = ((minSlider.value - priceBounds.value.min) / range) * 100
+  const rightPercent = ((priceBounds.value.max - maxSlider.value) / range) * 100
+
+  return {
+    left: `${leftPercent}%`,
+    right: `${rightPercent}%`,
+  }
+})
 
 function nextValues(current: string[], handle: string) {
   return current.includes(handle)
@@ -68,34 +95,41 @@ async function updatePriceQuery() {
 
   delete nextQuery.page
 
-  if (minPriceInput.value.trim() === '') {
+  if (minSlider.value <= priceBounds.value.min) {
     delete nextQuery.price_min
   } else {
-    nextQuery.price_min = minPriceInput.value.trim()
+    nextQuery.price_min = String(minSlider.value)
   }
 
-  if (maxPriceInput.value.trim() === '') {
+  if (maxSlider.value >= priceBounds.value.max) {
     delete nextQuery.price_max
   } else {
-    nextQuery.price_max = maxPriceInput.value.trim()
+    nextQuery.price_max = String(maxSlider.value)
   }
 
   await applyQuery(nextQuery)
 }
 
-async function clearPriceQuery() {
-  minPriceInput.value = ''
-  maxPriceInput.value = ''
+function onMinSliderInput(event: Event) {
+  const target = event.target as HTMLInputElement
+  const value = Number(target.value)
 
-  const nextQuery = {
-    ...route.query,
-  } as Record<string, string | string[]>
+  if (!Number.isFinite(value)) {
+    return
+  }
 
-  delete nextQuery.page
-  delete nextQuery.price_min
-  delete nextQuery.price_max
+  minSlider.value = Math.min(value, maxSlider.value)
+}
 
-  await applyQuery(nextQuery)
+function onMaxSliderInput(event: Event) {
+  const target = event.target as HTMLInputElement
+  const value = Number(target.value)
+
+  if (!Number.isFinite(value)) {
+    return
+  }
+
+  maxSlider.value = Math.max(value, minSlider.value)
 }
 
 function toggleAvailability(handle: string) {
@@ -120,22 +154,29 @@ function toggleFilter(groupHandle: string, valueHandle: string) {
 }
 
 watch(
-  () => [props.selected.minPrice, props.selected.maxPrice],
-  ([minPrice, maxPrice]) => {
-    minPriceInput.value = minPrice !== null ? String(minPrice) : ''
-    maxPriceInput.value = maxPrice !== null ? String(maxPrice) : ''
+  () => [props.selected.minPrice, props.selected.maxPrice, priceBounds.value.min, priceBounds.value.max] as const,
+  ([minPrice, maxPrice, boundMin, boundMax]) => {
+    minSlider.value = minPrice !== null ? minPrice : boundMin
+    maxSlider.value = maxPrice !== null ? maxPrice : boundMax
   },
   { immediate: true },
 )
 </script>
 
 <template>
-  <aside class="filters surface-card" :aria-busy="isSubmitting ? 'true' : 'false'">
+  <aside class="filters" :aria-busy="isSubmitting ? 'true' : 'false'">
     <div class="filters__header">
-      <span class="eyebrow">Výběr</span>
       <h2 class="section-title filters__title">
         Filtry
       </h2>
+      <button
+        v-if="hasActiveFilters"
+        class="filters__clear"
+        type="button"
+        @click="emit('clear-all')"
+      >
+        Smazat vše
+      </button>
       <p v-if="isSubmitting" class="filters__status">
         Upravuji výpis…
       </p>
@@ -143,35 +184,36 @@ watch(
 
     <details class="filters__group" open>
       <summary>Cena</summary>
-      <div class="filters__price-grid">
-        <label class="filters__field">
-          <span>Od</span>
+      <div class="filters__price">
+        <div class="filters__price-values">
+          <span>{{ minSlider }} Kč</span>
+          <span>{{ maxSlider }} Kč</span>
+        </div>
+
+        <div class="filters__slider">
+          <div class="filters__slider-track" />
+          <div class="filters__slider-range" :style="priceRangeStyle" />
           <input
-            v-model="minPriceInput"
-            :placeholder="facets.price_range.min !== null ? String(facets.price_range.min) : '0'"
-            inputmode="numeric"
-            min="0"
-            type="number"
+            :max="priceBounds.max"
+            :min="priceBounds.min"
+            :value="minSlider"
+            aria-label="Minimální cena"
+            class="filters__slider-input"
+            type="range"
+            @input="onMinSliderInput"
+            @change="updatePriceQuery"
           >
-        </label>
-        <label class="filters__field">
-          <span>Do</span>
           <input
-            v-model="maxPriceInput"
-            :placeholder="facets.price_range.max !== null ? String(facets.price_range.max) : '0'"
-            inputmode="numeric"
-            min="0"
-            type="number"
+            :max="priceBounds.max"
+            :min="priceBounds.min"
+            :value="maxSlider"
+            aria-label="Maximální cena"
+            class="filters__slider-input"
+            type="range"
+            @input="onMaxSliderInput"
+            @change="updatePriceQuery"
           >
-        </label>
-      </div>
-      <div class="filters__actions">
-        <button class="pill-button filters__button" type="button" @click="updatePriceQuery">
-          Použít
-        </button>
-        <button class="ghost-button filters__button" type="button" @click="clearPriceQuery">
-          Smazat
-        </button>
+        </div>
       </div>
     </details>
 
@@ -279,32 +321,55 @@ watch(
 
 <style scoped>
 .filters {
-  padding: 1.15rem 1.05rem;
+  padding: 0.4rem 1.4rem 0.4rem 0;
   position: sticky;
   top: 6.4rem;
+  border-right: 1px solid rgba(45, 36, 29, 0.08);
 }
 
 .filters__header {
-  margin-bottom: 1rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.filters__clear {
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 0.3rem 0;
+  transition: color 0.18s ease;
+}
+
+.filters__clear:hover {
+  color: var(--color-accent-deep);
 }
 
 .filters__status {
-  margin-top: 0.75rem;
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  font-weight: 700;
+  flex-basis: 100%;
+  margin-top: 0.3rem;
+  color: var(--color-accent-deep);
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .filters__title {
-  margin-top: 0.7rem;
-  font-size: 2.3rem;
+  margin: 0;
+  font-size: 1.65rem;
+  line-height: 1;
 }
 
 .filters__group {
-  border-top: 1px solid var(--color-line);
-  padding: 1rem 0;
+  border-top: 1px solid rgba(45, 36, 29, 0.08);
+  padding: 0.9rem 0;
 }
 
 .filters__group:first-of-type {
@@ -314,12 +379,17 @@ watch(
 
 .filters__group summary {
   cursor: pointer;
-  font-weight: 800;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink);
   list-style: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding: 0.25rem 0;
 }
 
 .filters__group summary::-webkit-details-marker {
@@ -341,10 +411,11 @@ watch(
   position: relative;
   display: grid;
   grid-template-columns: auto auto 1fr auto;
-  gap: 0.7rem;
+  gap: 0.6rem;
   align-items: center;
-  padding: 0.65rem 0.15rem;
+  padding: 0.45rem 0.1rem;
   color: var(--color-muted);
+  font-size: 0.92rem;
   cursor: pointer;
   transition: opacity 0.18s ease, color 0.18s ease;
 }
@@ -361,22 +432,25 @@ watch(
 
 .filters__checkbox {
   position: relative;
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 0.34rem;
-  border: 1px solid rgba(45, 36, 29, 0.18);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 8px 16px rgba(45, 36, 29, 0.04);
-  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 3px;
+  border: 1.5px solid rgba(45, 36, 29, 0.28);
+  background: #fff;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.filters__option:hover:not(.is-disabled) .filters__checkbox {
+  border-color: rgba(181, 155, 87, 0.65);
 }
 
 .filters__checkbox::after {
   content: '';
   position: absolute;
-  top: 0.12rem;
-  left: 0.35rem;
-  width: 0.24rem;
-  height: 0.54rem;
+  top: 0.18rem;
+  left: 0.44rem;
+  width: 0.3rem;
+  height: 0.66rem;
   border-right: 2px solid #fff;
   border-bottom: 2px solid #fff;
   opacity: 0;
@@ -409,66 +483,122 @@ watch(
 }
 
 .filters__count {
-  min-width: 2.1rem;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(181, 155, 87, 0.12);
-  color: var(--color-accent-deep);
-  font-weight: 800;
-  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: right;
+  min-width: 1.6rem;
 }
 
 .filters__option.is-selected .filters__count {
-  background: rgba(181, 155, 87, 0.18);
-}
-
-.filters__option.is-disabled .filters__count {
-  background: rgba(45, 36, 29, 0.07);
-  color: rgba(45, 36, 29, 0.55);
-}
-
-.filters__price-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 0.95rem;
-}
-
-.filters__field {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.filters__field span {
-  color: var(--color-muted);
-  font-size: 0.82rem;
+  color: var(--color-accent-deep);
   font-weight: 700;
 }
 
-.filters__field input {
-  width: 100%;
-  min-height: 2.9rem;
-  border: 1px solid var(--color-line);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.72);
-  padding: 0 0.85rem;
-  color: var(--color-ink);
+.filters__option.is-disabled .filters__count {
+  color: rgba(45, 36, 29, 0.4);
 }
 
-.filters__actions {
+.filters__price {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.filters__price-values {
   display: flex;
-  gap: 0.65rem;
-  margin-top: 0.85rem;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--color-ink);
+  font-weight: 700;
+  font-size: 0.95rem;
 }
 
-.filters__button {
-  min-height: 2.8rem;
-  flex: 1;
+.filters__slider {
+  position: relative;
+  height: 1.6rem;
+  padding: 0 0.75rem;
+}
+
+.filters__slider-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  margin-top: -1.5px;
+  background: rgba(45, 36, 29, 0.12);
+  border-radius: 999px;
+}
+
+.filters__slider-range {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--color-accent-deep);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.filters__slider-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1.6rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  appearance: none;
+  pointer-events: none;
+}
+
+.filters__slider-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-accent-deep);
+  box-shadow: 0 4px 10px rgba(45, 36, 29, 0.18);
+  cursor: grab;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.filters__slider-input::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.filters__slider-input::-moz-range-thumb {
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-accent-deep);
+  box-shadow: 0 4px 10px rgba(45, 36, 29, 0.18);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.filters__slider-input::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 1.6rem;
+}
+
+.filters__slider-input::-moz-range-track {
+  background: transparent;
+  height: 1.6rem;
 }
 
 @media (max-width: 900px) {
   .filters {
     position: static;
+    padding: 0 0 1.5rem;
+    border-right: 0;
+    border-bottom: 1px solid rgba(45, 36, 29, 0.08);
   }
 }
 </style>

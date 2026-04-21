@@ -1,0 +1,391 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "LK Kosmetika Lucie Kováříková" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img [ref=e7]
+        - generic [ref=e8]:
+          - generic [ref=e9]: LK Kosmetika
+          - generic [ref=e10]: Lucie Kováříková
+      - navigation [ref=e11]:
+        - link "Úvod" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e13] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e14] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e15] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e16] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e17] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e18] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e19] [cursor=pointer]:
+          - /url: /eshop/products
+      - generic [ref=e20]:
+        - link "Oblíbené" [ref=e21] [cursor=pointer]:
+          - /url: /oblibene
+          - img [ref=e22]
+          - generic [ref=e24]: "0"
+        - link "Košík" [ref=e25] [cursor=pointer]:
+          - /url: /kosik
+          - img [ref=e26]
+  - main [ref=e29]:
+    - article [ref=e30]:
+      - generic [ref=e33]:
+        - generic [ref=e34]: E-shop
+        - heading "Domácí péče vybraná pro klidný každodenní rytmus" [level=1] [ref=e35]
+        - paragraph [ref=e36]: Najdete tu produkty pro obličej, obočí i doplňkovou péči, které navazují na salonní služby. Výpis je možné filtrovat podle značky, řady, účinku i typu produktu.
+      - generic [ref=e38]:
+        - complementary [ref=e39]:
+          - generic [ref=e40]:
+            - generic [ref=e41]:
+              - generic [ref=e42]: Výběr
+              - heading "Filtry" [level=2] [ref=e43]
+            - button "Smazat vše" [ref=e44] [cursor=pointer]
+          - group [ref=e45]:
+            - generic "Cena -" [ref=e46] [cursor=pointer]
+            - generic [ref=e47]:
+              - generic [ref=e48]:
+                - generic [ref=e49]: 200 Kč
+                - generic [ref=e50]: 1290 Kč
+              - generic [ref=e51]:
+                - slider "Minimální cena": "220"
+                - slider "Maximální cena": "1290"
+          - group [ref=e53]:
+            - generic "Dostupnost -" [ref=e54] [cursor=pointer]
+            - generic [ref=e55] [cursor=pointer]:
+              - checkbox "Skladem 6"
+              - generic [ref=e57]: Skladem
+              - generic [ref=e58]: "6"
+          - group [ref=e59]:
+            - generic "Značky -" [ref=e60] [cursor=pointer]
+            - generic [ref=e61] [cursor=pointer]:
+              - checkbox "BIOEARTH 6" [checked]
+              - generic [ref=e63]: BIOEARTH
+              - generic [ref=e64]: "6"
+            - generic [ref=e65]:
+              - checkbox "Beautiful Brows 0" [disabled]
+              - generic [ref=e67]: Beautiful Brows
+              - generic [ref=e68]: "0"
+            - generic [ref=e69]:
+              - checkbox "NAOBAY 0" [disabled]
+              - generic [ref=e71]: NAOBAY
+              - generic [ref=e72]: "0"
+            - generic [ref=e73]:
+              - checkbox "Physio Natura 0" [disabled]
+              - generic [ref=e75]: Physio Natura
+              - generic [ref=e76]: "0"
+          - group [ref=e77]:
+            - generic "Produktové řady -" [ref=e78] [cursor=pointer]
+            - generic [ref=e79]:
+              - checkbox "Armónia 0" [disabled]
+              - generic [ref=e81]: Armónia
+              - generic [ref=e82]: "0"
+            - generic [ref=e83]:
+              - checkbox "Energheia 0" [disabled]
+              - generic [ref=e85]: Energheia
+              - generic [ref=e86]: "0"
+            - generic [ref=e87]:
+              - checkbox "Lactica 0" [disabled]
+              - generic [ref=e89]: Lactica
+              - generic [ref=e90]: "0"
+            - generic [ref=e91]:
+              - checkbox "Physionatura Cleansing 0" [disabled]
+              - generic [ref=e93]: Physionatura Cleansing
+              - generic [ref=e94]: "0"
+            - generic [ref=e95]:
+              - checkbox "Starway 0" [disabled]
+              - generic [ref=e97]: Starway
+              - generic [ref=e98]: "0"
+          - group [ref=e99]:
+            - generic "Typ produktu -" [ref=e100] [cursor=pointer]
+            - generic [ref=e101] [cursor=pointer]:
+              - checkbox "Sérum 2"
+              - generic [ref=e103]: Sérum
+              - generic [ref=e104]: "2"
+            - generic [ref=e105] [cursor=pointer]:
+              - checkbox "Krém 1"
+              - generic [ref=e107]: Krém
+              - generic [ref=e108]: "1"
+            - generic [ref=e109] [cursor=pointer]:
+              - checkbox "Maska 3"
+              - generic [ref=e111]: Maska
+              - generic [ref=e112]: "3"
+            - generic [ref=e113]:
+              - checkbox "Peeling 0" [disabled]
+              - generic [ref=e115]: Peeling
+              - generic [ref=e116]: "0"
+            - generic [ref=e117]:
+              - checkbox "Gel 0" [disabled]
+              - generic [ref=e119]: Gel
+              - generic [ref=e120]: "0"
+            - generic [ref=e121]:
+              - checkbox "Tonikum 0" [disabled]
+              - generic [ref=e123]: Tonikum
+              - generic [ref=e124]: "0"
+            - generic [ref=e125]:
+              - checkbox "Olej 0" [disabled]
+              - generic [ref=e127]: Olej
+              - generic [ref=e128]: "0"
+            - generic [ref=e129]:
+              - checkbox "Mléko 0" [disabled]
+              - generic [ref=e131]: Mléko
+              - generic [ref=e132]: "0"
+            - generic [ref=e133]:
+              - checkbox "Pěna 0" [disabled]
+              - generic [ref=e135]: Pěna
+              - generic [ref=e136]: "0"
+            - generic [ref=e137]:
+              - checkbox "Barva 0" [disabled]
+              - generic [ref=e139]: Barva
+              - generic [ref=e140]: "0"
+            - generic [ref=e141]:
+              - checkbox "Pigment 0" [disabled]
+              - generic [ref=e143]: Pigment
+              - generic [ref=e144]: "0"
+            - generic [ref=e145]:
+              - checkbox "Doplňky 0" [disabled]
+              - generic [ref=e147]: Doplňky
+              - generic [ref=e148]: "0"
+          - group [ref=e149]:
+            - generic "Oblast použití -" [ref=e150] [cursor=pointer]
+            - generic [ref=e151] [cursor=pointer]:
+              - checkbox "Obličej 6"
+              - generic [ref=e153]: Obličej
+              - generic [ref=e154]: "6"
+            - generic [ref=e155]:
+              - checkbox "Ruce 0" [disabled]
+              - generic [ref=e157]: Ruce
+              - generic [ref=e158]: "0"
+            - generic [ref=e159]:
+              - checkbox "Obočí 0" [disabled]
+              - generic [ref=e161]: Obočí
+              - generic [ref=e162]: "0"
+            - generic [ref=e163]:
+              - checkbox "Řasy 0" [disabled]
+              - generic [ref=e165]: Řasy
+              - generic [ref=e166]: "0"
+            - generic [ref=e167]:
+              - checkbox "Vlasy 0" [disabled]
+              - generic [ref=e169]: Vlasy
+              - generic [ref=e170]: "0"
+            - generic [ref=e171]:
+              - checkbox "Tělo 0" [disabled]
+              - generic [ref=e173]: Tělo
+              - generic [ref=e174]: "0"
+          - group [ref=e175]:
+            - generic "Účinek -" [ref=e176] [cursor=pointer]
+            - generic [ref=e177] [cursor=pointer]:
+              - checkbox "Hydratace 6"
+              - generic [ref=e179]: Hydratace
+              - generic [ref=e180]: "6"
+            - generic [ref=e181]:
+              - checkbox "Čištění 0" [disabled]
+              - generic [ref=e183]: Čištění
+              - generic [ref=e184]: "0"
+            - generic [ref=e185]:
+              - checkbox "Regenerace 0" [disabled]
+              - generic [ref=e187]: Regenerace
+              - generic [ref=e188]: "0"
+            - generic [ref=e189] [cursor=pointer]:
+              - checkbox "Anti-age 4"
+              - generic [ref=e191]: Anti-age
+              - generic [ref=e192]: "4"
+            - generic [ref=e193]:
+              - checkbox "Zklidnění 0" [disabled]
+              - generic [ref=e195]: Zklidnění
+              - generic [ref=e196]: "0"
+            - generic [ref=e197]:
+              - checkbox "Rozjasnění 0" [disabled]
+              - generic [ref=e199]: Rozjasnění
+              - generic [ref=e200]: "0"
+            - generic [ref=e201] [cursor=pointer]:
+              - checkbox "Výživa 1"
+              - generic [ref=e203]: Výživa
+              - generic [ref=e204]: "1"
+          - group [ref=e205]:
+            - generic "Typ pleti -" [ref=e206] [cursor=pointer]
+            - generic [ref=e207] [cursor=pointer]:
+              - checkbox "Problematická 1"
+              - generic [ref=e209]: Problematická
+              - generic [ref=e210]: "1"
+        - generic [ref=e211]:
+          - generic [ref=e212]:
+            - paragraph [ref=e213]:
+              - generic [ref=e214]: "6"
+              - generic [ref=e215]: produktů
+            - generic [ref=e216]:
+              - generic [ref=e217]: Řazení
+              - combobox "Řazení" [ref=e218]:
+                - option "Doporučené" [selected]
+                - option "Nejnovější"
+                - option "Od nejlevnějšího"
+                - option "Od nejdražšího"
+          - generic [ref=e220]:
+            - button "BIOEARTH" [ref=e221] [cursor=pointer]:
+              - generic [ref=e222]: BIOEARTH
+              - generic [ref=e223]: ×
+            - button "Od 200 Kč" [ref=e224] [cursor=pointer]:
+              - generic [ref=e225]: Od 200 Kč
+              - generic [ref=e226]: ×
+            - button "Smazat vše" [ref=e227] [cursor=pointer]
+          - generic [ref=e229]:
+            - article [ref=e230]:
+              - link "Denní krém s mikrofiltrovaným extraktem ze šnečího slizu, Crème Suprême" [ref=e231] [cursor=pointer]:
+                - /url: /eshop/products/denni-krem-s-mikrofiltrovanym-extraktem-ze-sneciho-slizu-creme-supreme
+                - img "Denní krém s mikrofiltrovaným extraktem ze šnečího slizu, Crème Suprême" [ref=e233]
+                - generic [ref=e234]:
+                  - paragraph [ref=e235]: BIOEARTH
+                  - heading "Denní krém s mikrofiltrovaným extraktem ze šnečího slizu, Crème Suprême" [level=3] [ref=e236]
+                  - paragraph [ref=e237]: Pleťový krém se silným tenzorovým efektem určený k ošetření pokožky vykazující první známky stárnutí.…
+                  - generic [ref=e238]:
+                    - generic [ref=e239]: Skladem > 5 ks
+                    - generic [ref=e241]:
+                      - strong [ref=e242]: 1 290 Kč
+                      - generic [ref=e243]: Detail
+              - button "Přidat produkt Denní krém s mikrofiltrovaným extraktem ze šnečího slizu, Crème Suprême do oblíbených":
+                - img
+            - article [ref=e244]:
+              - link "Loom plátýnková maska na obličej se šnečím extraktem - jednorázová maska" [ref=e245] [cursor=pointer]:
+                - /url: /eshop/products/loom-platynkova-maska-na-oblicej-se-snecim-extraktem-jednorazova-maska
+                - img "Loom plátýnková maska na obličej se šnečím extraktem - jednorázová maska" [ref=e247]
+                - generic [ref=e248]:
+                  - paragraph [ref=e249]: BIOEARTH
+                  - heading "Loom plátýnková maska na obličej se šnečím extraktem - jednorázová maska" [level=3] [ref=e250]
+                  - paragraph [ref=e251]: "Typ pleti: všechny typy pleti, ideální pro dehydratovanou, unavenou, ochablou pleť, první vrásky, akné"
+                  - generic [ref=e252]:
+                    - generic [ref=e253]: Skladem > 5 ks
+                    - generic [ref=e255]:
+                      - strong [ref=e256]: 220 Kč
+                      - generic [ref=e257]: Detail
+              - button "Přidat produkt Loom plátýnková maska na obličej se šnečím extraktem - jednorázová maska do oblíbených":
+                - img
+            - article [ref=e258]:
+              - link "Povzbuzující hydratační maska na obličej s jablečnou šťávou" [ref=e259] [cursor=pointer]:
+                - /url: /eshop/products/povzbuzujici-hydratacni-maska-na-oblicej-s-jablecnou-stavou
+                - img "Povzbuzující hydratační maska na obličej s jablečnou šťávou" [ref=e261]
+                - generic [ref=e262]:
+                  - paragraph [ref=e263]: BIOEARTH
+                  - heading "Povzbuzující hydratační maska na obličej s jablečnou šťávou" [level=3] [ref=e264]
+                  - paragraph [ref=e265]: Jednorázová maska na obličej z celulózy navržená tak, aby poskytovala intenzivní pocit hydratace díky…
+                  - generic [ref=e266]:
+                    - generic [ref=e267]: Skladem > 5 ks
+                    - generic [ref=e269]:
+                      - strong [ref=e270]: 220 Kč
+                      - generic [ref=e271]: Detail
+              - button "Přidat produkt Povzbuzující hydratační maska na obličej s jablečnou šťávou do oblíbených":
+                - img
+            - article [ref=e272]:
+              - link "Epigenetická liftingová maska na obličej s kmenovými buňkami" [ref=e273] [cursor=pointer]:
+                - /url: /eshop/products/epigeneticka-liftingova-maska-na-oblicej-s-kmenovymi-bunkami
+                - img "Epigenetická liftingová maska na obličej s kmenovými buňkami" [ref=e275]
+                - generic [ref=e276]:
+                  - paragraph [ref=e277]: BIOEARTH
+                  - heading "Epigenetická liftingová maska na obličej s kmenovými buňkami" [level=3] [ref=e278]
+                  - paragraph [ref=e279]: Účinná jednorázová maska na obličej z celulózy pro jemné kosmetické ošetření s vyhlazujícím efektem.…
+                  - generic [ref=e280]:
+                    - generic [ref=e281]: Skladem > 5 ks
+                    - generic [ref=e283]:
+                      - strong [ref=e284]: 220 Kč
+                      - generic [ref=e285]: Detail
+              - button "Přidat produkt Epigenetická liftingová maska na obličej s kmenovými buňkami do oblíbených":
+                - img
+            - article [ref=e286]:
+              - link "Sérum na obličej proti stárnutí, 5 ml" [ref=e287] [cursor=pointer]:
+                - /url: /eshop/products/serum-na-oblicej-proti-starnuti-5-ml
+                - img "Sérum na obličej proti stárnutí, 5 ml" [ref=e289]
+                - generic [ref=e290]:
+                  - paragraph [ref=e291]: BIOEARTH
+                  - heading "Sérum na obličej proti stárnutí, 5 ml" [level=3] [ref=e292]
+                  - paragraph [ref=e293]: Jak používat Naneste několik kapek séra na obličej a jemně masírujte, dokud se úplně nevstřebá. Na to naneste…
+                  - generic [ref=e294]:
+                    - generic [ref=e295]: Skladem > 5 ks
+                    - generic [ref=e297]:
+                      - strong [ref=e298]: 220 Kč
+                      - generic [ref=e299]: Detail
+              - button "Přidat produkt Sérum na obličej proti stárnutí, 5 ml do oblíbených":
+                - img
+            - article [ref=e300]:
+              - link "Sérum loom Suprême se šnecím extraktem" [ref=e301] [cursor=pointer]:
+                - /url: /eshop/products/serum-loom-supreme-se-snecim-extraktem
+                - img "Sérum loom Suprême se šnecím extraktem" [ref=e303]
+                - generic [ref=e304]:
+                  - paragraph [ref=e305]: BIOEARTH
+                  - heading "Sérum loom Suprême se šnecím extraktem" [level=3] [ref=e306]
+                  - paragraph [ref=e307]: Popis Sérum na tvář nejnovější generace pro ošetření pokožky vykazující první známky stárnutí. Obohacený o…
+                  - generic [ref=e308]:
+                    - generic [ref=e309]: Skladem > 5 ks
+                    - generic [ref=e311]:
+                      - strong [ref=e312]: 1 290 Kč
+                      - generic [ref=e313]: Detail
+              - button "Přidat produkt Sérum loom Suprême se šnecím extraktem do oblíbených":
+                - img
+  - contentinfo [ref=e314]:
+    - generic [ref=e315]:
+      - generic [ref=e316]:
+        - img "LK Kosmetika" [ref=e317]
+        - paragraph [ref=e318]:
+          - text: Kosmetický salon
+          - emphasis [ref=e319]: Lucie Kováříková
+      - generic [ref=e320]:
+        - heading "Kontakt" [level=3] [ref=e321]
+        - list [ref=e322]:
+          - listitem [ref=e323]:
+            - link "+420 731 481 191" [ref=e324] [cursor=pointer]:
+              - /url: tel:+420731481191
+          - listitem [ref=e325]:
+            - link "info@lkkosmetika.cz" [ref=e326] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+          - listitem [ref=e327]: Česká Bělá 122
+          - listitem [ref=e328]: PSČ 582 61
+          - listitem [ref=e329]: "IČ: 888 28 808"
+      - generic [ref=e330]:
+        - heading "Služby" [level=3] [ref=e331]
+        - list [ref=e332]:
+          - listitem [ref=e333]:
+            - link "Kosmetika" [ref=e334] [cursor=pointer]:
+              - /url: /kosmetika
+          - listitem [ref=e335]:
+            - link "Mezoterapie" [ref=e336] [cursor=pointer]:
+              - /url: /mezoterapie
+          - listitem [ref=e337]:
+            - link "Lash & Brow Bar" [ref=e338] [cursor=pointer]:
+              - /url: /brow-lash-bar
+          - listitem [ref=e339]:
+            - link "Depilace" [ref=e340] [cursor=pointer]:
+              - /url: /depilace
+          - listitem [ref=e341]:
+            - link "Pedikúra" [ref=e342] [cursor=pointer]:
+              - /url: /pedikura
+      - generic [ref=e343]:
+        - heading "Salon" [level=3] [ref=e344]
+        - list [ref=e345]:
+          - listitem [ref=e346]:
+            - link "Úvod" [ref=e347] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e348]:
+            - link "O mně" [ref=e349] [cursor=pointer]:
+              - /url: /o-mne
+          - listitem [ref=e350]:
+            - link "Kontakt" [ref=e351] [cursor=pointer]:
+              - /url: /kontakt
+          - listitem [ref=e352]:
+            - link "E-shop" [ref=e353] [cursor=pointer]:
+              - /url: /eshop/products
+        - generic [ref=e354]:
+          - link "Facebook" [ref=e355] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e356]
+          - link "Instagram" [ref=e358] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e359]
+    - generic [ref=e363]:
+      - paragraph [ref=e364]: Lucie Kováříková · © 2026
+      - generic [ref=e365]:
+        - link "Zpracování osobních údajů" [ref=e366] [cursor=pointer]:
+          - /url: /gdpr
+        - link "Obchodní podmínky" [ref=e367] [cursor=pointer]:
+          - /url: /obchodni-podminky
