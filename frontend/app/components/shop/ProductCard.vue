@@ -328,4 +328,58 @@ const stockTone = computed(() => {
   font-weight: 500;
   font-size: 1rem;
 }
+
+@media (max-width: 560px) {
+  .product-card__body {
+    padding: 0.8rem 0.8rem 0.9rem;
+    gap: 0.4rem;
+  }
+
+  .product-card__brand {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  .product-card__title {
+    font-size: 1.15rem;
+  }
+
+  .product-card__summary {
+    display: none;
+  }
+
+  .product-card__footer {
+    gap: 0.45rem;
+    padding-top: 0.35rem;
+  }
+
+  .product-card__action {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .product-card__price {
+    font-size: 1.05rem;
+  }
+
+  .product-card__cta {
+    width: 100%;
+    padding: 0 0.7rem;
+    min-height: 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  .product-card__stock {
+    font-size: 0.78rem;
+  }
+
+  .product-card__wishlist {
+    width: 2.3rem;
+    height: 2.3rem;
+    top: 0.55rem;
+    right: 0.55rem;
+  }
+}
 </style>

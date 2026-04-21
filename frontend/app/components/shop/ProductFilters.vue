@@ -23,11 +23,49 @@ const emit = defineEmits<{
 const route = useRoute()
 const router = useRouter()
 const isSubmitting = ref(false)
+const isCollapsed = ref(false)
 
-const priceBounds = computed(() => ({
-  min: props.facets.price_range.min ?? 0,
-  max: props.facets.price_range.max ?? 2000,
-}))
+onMounted(() => {
+  if (window.matchMedia('(max-width: 900px)').matches) {
+    isCollapsed.value = true
+  }
+})
+
+const stablePriceBounds = ref<{ min: number, max: number } | null>(null)
+
+const priceBounds = computed(() => {
+  if (stablePriceBounds.value) {
+    return stablePriceBounds.value
+  }
+
+  return {
+    min: props.facets.price_range.min ?? 0,
+    max: props.facets.price_range.max ?? 2000,
+  }
+})
+
+watch(
+  () => [props.facets.price_range.min, props.facets.price_range.max] as const,
+  ([rawMin, rawMax]) => {
+    if (rawMin === null && rawMax === null) {
+      return
+    }
+
+    const nextMin = rawMin ?? 0
+    const nextMax = rawMax ?? 2000
+
+    if (!stablePriceBounds.value) {
+      stablePriceBounds.value = { min: nextMin, max: nextMax }
+      return
+    }
+
+    stablePriceBounds.value = {
+      min: Math.min(stablePriceBounds.value.min, nextMin),
+      max: Math.max(stablePriceBounds.value.max, nextMax),
+    }
+  },
+  { immediate: true },
+)
 
 const minSlider = ref<number>(0)
 const maxSlider = ref<number>(0)
@@ -164,11 +202,19 @@ watch(
 </script>
 
 <template>
-  <aside class="filters" :aria-busy="isSubmitting ? 'true' : 'false'">
+  <aside class="filters" :class="{ 'is-collapsed': isCollapsed }" :aria-busy="isSubmitting ? 'true' : 'false'">
     <div class="filters__header">
-      <h2 class="section-title filters__title">
-        Filtry
-      </h2>
+      <button
+        class="filters__toggle"
+        type="button"
+        :aria-expanded="!isCollapsed"
+        @click="isCollapsed = !isCollapsed"
+      >
+        <h2 class="section-title filters__title">
+          Filtry
+        </h2>
+        <span aria-hidden="true" class="filters__toggle-icon">{{ isCollapsed ? '+' : '−' }}</span>
+      </button>
       <button
         v-if="hasActiveFilters"
         class="filters__clear"
@@ -182,6 +228,7 @@ watch(
       </p>
     </div>
 
+    <div v-show="!isCollapsed" class="filters__body">
     <details class="filters__group" open>
       <summary>Cena</summary>
       <div class="filters__price">
@@ -316,23 +363,60 @@ watch(
         <small class="filters__count">{{ value.count }}</small>
       </label>
     </details>
+    </div>
   </aside>
 </template>
 
 <style scoped>
 .filters {
   padding: 0.4rem 1.4rem 0.4rem 0;
-  position: sticky;
-  top: 6.4rem;
   border-right: 1px solid rgba(45, 36, 29, 0.08);
 }
 
 .filters__header {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.2rem;
+}
+
+.filters.is-collapsed .filters__header {
+  margin-bottom: 0;
+}
+
+.filters__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.18s ease;
+}
+
+.filters__toggle:hover {
+  color: var(--color-accent-deep);
+}
+
+.filters__toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-muted);
+  transition: color 0.18s ease;
+}
+
+.filters__toggle:hover .filters__toggle-icon {
+  color: var(--color-accent-deep);
 }
 
 .filters__clear {
@@ -595,7 +679,6 @@ watch(
 
 @media (max-width: 900px) {
   .filters {
-    position: static;
     padding: 0 0 1.5rem;
     border-right: 0;
     border-bottom: 1px solid rgba(45, 36, 29, 0.08);

@@ -85,7 +85,7 @@ const selected = computed(() => {
 
 const requestOptions = computed(() => ({
   page: parsePage(route.query.page as string | string[] | undefined),
-  perPage: 12,
+  perPage: 30,
   sort: selected.value.sort,
   availability: selected.value.availability,
   brands: selected.value.brands,
@@ -109,6 +109,7 @@ const hasData = computed(() => Boolean(data.value))
 const hasProducts = computed(() => Boolean(data.value?.data.length))
 const currentPage = computed(() => data.value?.meta.current_page ?? requestOptions.value.page)
 const lastPage = computed(() => data.value?.meta.last_page ?? 1)
+const totalProducts = computed(() => data.value?.meta.total ?? 0)
 const isRefreshing = computed(() => pending.value && hasData.value)
 const visiblePages = computed<(number | string)[]>(() => {
   const total = lastPage.value
@@ -237,6 +238,29 @@ const activeFilterChips = computed<ActiveFilterChip[]>(() => {
 
 const hasActiveFilters = computed(() => activeFilterChips.value.length > 0)
 
+watch(
+  () => JSON.stringify({
+    availability: selected.value.availability,
+    brands: selected.value.brands,
+    collections: selected.value.collections,
+    badges: selected.value.badges,
+    filters: selected.value.filters,
+    minPrice: selected.value.minPrice,
+    maxPrice: selected.value.maxPrice,
+    sort: selected.value.sort,
+  }),
+  () => {
+    if (!import.meta.client) {
+      return
+    }
+
+    productsSection.value?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
+  },
+)
+
 useSeoMeta({
   title: 'E-shop',
   description: 'Kurátorovaný výběr domácí péče s filtrováním podle značky, produktové řady, účinku i typu produktu.',
@@ -344,17 +368,17 @@ async function clearAllFilters() {
 
 <template>
   <article>
-    <section class="page-hero">
-      <div class="container">
-        <div class="page-hero__panel">
-          <span class="eyebrow">E-shop</span>
-          <h1 class="section-title">
-            Domácí péče vybraná pro klidný každodenní rytmus
-          </h1>
-          <p class="lead" style="margin-top: 1rem; max-width: 42rem;">
-            Najdete tu produkty pro obličej, obočí i doplňkovou péči, které navazují na salonní služby. Výpis je možné filtrovat podle značky, řady, účinku i typu produktu.
-          </p>
-        </div>
+    <section class="service-hero shop-hero">
+      <div class="container service-hero__inner">
+        <span class="eyebrow eyebrow--center">Domácí péče</span>
+        <h1 class="display-title service-hero__title">
+          Rituál, který <em class="italic-accent">pokračuje doma</em>
+        </h1>
+        <p class="service-hero__tagline">
+          Kurátorovaný výběr kosmetiky, kterou sama používám v&nbsp;salonu —
+          pro pleť, obočí i&nbsp;každodenní péči, jež navazuje
+          na&nbsp;proceduru a&nbsp;prodlužuje její účinek.
+        </p>
       </div>
     </section>
 
@@ -372,6 +396,12 @@ async function clearAllFilters() {
 
           <div class="shop-content__header">
             <span v-if="isRefreshing" class="shop-content__status">Aktualizuji…</span>
+
+            <p v-if="hasProducts" class="shop-content__meta">
+              <span v-if="lastPage > 1">Strana {{ currentPage }} z {{ lastPage }}</span>
+              <span v-if="lastPage > 1" class="shop-content__meta-sep" aria-hidden="true">·</span>
+              <span>{{ totalProducts }} {{ totalProducts === 1 ? 'produkt' : (totalProducts >= 2 && totalProducts <= 4 ? 'produkty' : 'produktů') }}</span>
+            </p>
 
             <label class="shop-toolbar__sort">
               <span>Řazení</span>
@@ -431,17 +461,18 @@ async function clearAllFilters() {
             </div>
           </div>
 
-          <div v-if="lastPage > 1" class="pagination">
+          <nav v-if="lastPage > 1" class="pagination" aria-label="Stránkování produktů">
             <button
               :disabled="currentPage <= 1"
-              class="ghost-button pagination__edge"
+              class="pagination__nav"
               type="button"
+              aria-label="Předchozí stránka"
               @click="goToPage(currentPage - 1)"
             >
-              Předchozí
+              <span aria-hidden="true">←</span>
             </button>
 
-            <div class="pagination__pages" aria-label="Stránkování produktů">
+            <div class="pagination__pages">
               <template v-for="item in visiblePages" :key="item">
                 <span v-if="typeof item !== 'number'" class="pagination__ellipsis" aria-hidden="true">…</span>
                 <button
@@ -457,20 +488,16 @@ async function clearAllFilters() {
               </template>
             </div>
 
-            <div class="pagination__summary">
-              <span class="meta-text">
-                Strana {{ currentPage }} z {{ lastPage }}
-              </span>
-              <button
-                :disabled="currentPage >= lastPage"
-                class="ghost-button pagination__edge"
-                type="button"
-                @click="goToPage(currentPage + 1)"
-              >
-                Další
-              </button>
-            </div>
-          </div>
+            <button
+              :disabled="currentPage >= lastPage"
+              class="pagination__nav"
+              type="button"
+              aria-label="Další stránka"
+              @click="goToPage(currentPage + 1)"
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </nav>
         </div>
       </div>
     </section>
@@ -478,6 +505,14 @@ async function clearAllFilters() {
 </template>
 
 <style scoped>
+.shop-hero {
+  padding: 5rem 0 1.5rem;
+}
+
+.section {
+  padding-top: 3.5rem;
+}
+
 .shop-layout {
   display: grid;
   grid-template-columns: minmax(15.5rem, 17rem) minmax(0, 1fr);
@@ -488,6 +523,7 @@ async function clearAllFilters() {
 .shop-content {
   display: grid;
   gap: 1.1rem;
+  scroll-margin-top: 6.5rem;
 }
 
 .shop-content__header {
@@ -503,6 +539,22 @@ async function clearAllFilters() {
   font-size: 0.78rem;
   letter-spacing: 0.02em;
   color: var(--color-accent-deep);
+}
+
+.shop-content__meta {
+  margin: 0 auto 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.shop-content__meta-sep {
+  color: rgba(45, 36, 29, 0.28);
 }
 
 .shop-toolbar__sort {
@@ -627,71 +679,87 @@ async function clearAllFilters() {
 }
 
 .pagination {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  gap: 1rem;
-  padding-top: 0.5rem;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgba(45, 36, 29, 0.08);
 }
 
 .pagination__pages {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .pagination__page,
+.pagination__nav,
 .pagination__ellipsis {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
+  min-width: 3rem;
+  min-height: 3rem;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0;
 }
 
-.pagination__page {
-  border: 1px solid rgba(45, 36, 29, 0.14);
-  background: rgba(255, 252, 248, 0.82);
-  color: var(--color-muted);
-  cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
-}
-
-.pagination__page:hover {
+.pagination__page,
+.pagination__nav {
+  border: 1px solid rgba(45, 36, 29, 0.16);
+  background: #fff;
   color: var(--color-ink);
-  border-color: rgba(181, 155, 87, 0.32);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagination__page:hover:not(.is-active),
+.pagination__nav:not(:disabled):hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #fff;
   transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(45, 36, 29, 0.18);
 }
 
 .pagination__page.is-active {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: #fff;
-  box-shadow: 0 14px 26px rgba(181, 155, 87, 0.24);
+  box-shadow: 0 14px 26px rgba(181, 155, 87, 0.28);
+  cursor: default;
 }
 
-.pagination__page:disabled,
-.pagination__edge:disabled {
-  opacity: 0.48;
+.pagination__nav {
+  font-family: system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.pagination__nav > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-1px);
+}
+
+.pagination__nav:disabled {
+  opacity: 0.32;
   cursor: not-allowed;
-}
-
-.pagination__edge:not(:disabled) {
-  cursor: pointer;
+  background: transparent;
 }
 
 .pagination__ellipsis {
   color: var(--color-muted);
-}
-
-.pagination__summary {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.9rem;
+  min-width: 1.5rem;
+  letter-spacing: 0.1em;
 }
 
 .listing-fade-enter-active,
@@ -722,12 +790,21 @@ async function clearAllFilters() {
 
 @media (max-width: 560px) {
   .product-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+    row-gap: 1rem;
   }
 
   .pagination {
-    grid-template-columns: 1fr;
-    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .pagination__page,
+  .pagination__nav,
+  .pagination__ellipsis {
+    min-width: 2.6rem;
+    min-height: 2.6rem;
+    font-size: 1.25rem;
   }
 
   .shop-content__header {
@@ -739,10 +816,6 @@ async function clearAllFilters() {
   .shop-toolbar__sort select {
     min-width: 0;
     width: 100%;
-  }
-
-  .pagination__pages {
-    justify-content: flex-start;
   }
 }
 </style>
