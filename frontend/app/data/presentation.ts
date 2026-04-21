@@ -37,6 +37,7 @@ export interface ServicePricingTable {
 export interface ServiceSection {
   title: string
   price?: string
+  oldPrice?: string
   image: string
   imageAlt: string
   secondaryImage?: string
@@ -479,6 +480,7 @@ export const servicePages: Record<string, ServicePageContent> = {
       {
         title: 'Barvení obočí bio hennou',
         price: '550 Kč / cca 90 min',
+        oldPrice: '750 Kč',
         image: '/img/bio-Henna2.jpg',
         imageAlt: 'Barvení obočí bio hennou',
         body: [
@@ -500,11 +502,12 @@ export const servicePages: Record<string, ServicePageContent> = {
       {
         title: 'Lash lifting Bomb',
         price: '550 Kč / cca 90 min',
+        oldPrice: '750 Kč',
         image: '/img/lash-lifting.jpg',
         imageAlt: 'Lash lifting',
         body: [
-          'Vaše řasy budou krásně přirozeně natočené, silnější, hustší a opticky prodloužené / načerněné.',
-          'Efekt vydrží 6-8 týdnů.',
+          'Vaše řasy budou krásně přirozeně natočené, silnější, hustší a opticky prodloužené / načerněné. Efekt vydrží 6-8 týdnů.',
+          'Když pak řasy nalíčíte, věřím, že Vás pohled ohromí.',
         ],
         lists: [
           {
@@ -546,6 +549,7 @@ export const servicePages: Record<string, ServicePageContent> = {
         imageAlt: 'Dámská brazilská depilace',
         body: [
           'Jedná se o depilaci intimních partií. Chloupky se vytrhávají i s kořínkem z folikulu. Vzhledem k citlivosti těchto partií je nejvhodnějším materiálem pro brazilskou depilaci cukrová pasta, která nepoškodí jemnou pokožku a sliznice v těchto oblastech.',
+          'Pravá brazilská depilace znamená kompletní odstranění chloupků. V Evropě se ale pod pojmem brazilská depilace označuje i taková depilace, při které se v pubické oblasti ponechá ochlupení tvořící určitý tvar.',
         ],
         lists: [
           {
@@ -574,9 +578,7 @@ export const servicePages: Record<string, ServicePageContent> = {
         title: 'Depilace cukrovou pastou',
         image: '/img/depilace-pastou2.jpg',
         imageAlt: 'Depilace cukrovou pastou',
-        body: [
-          'Cukrová pasta je nejšetrnější volba pro citlivé partie a intimní oblasti.',
-        ],
+        body: [],
         pricingTables: [
           {
             title: 'Ceník depilace cukrovou pastou',
@@ -600,9 +602,7 @@ export const servicePages: Record<string, ServicePageContent> = {
         title: 'Depilace roll-on voskem Starpil',
         image: '/img/depilace-voskem2.jpg',
         imageAlt: 'Depilace roll-on voskem',
-        body: [
-          'Roll-on vosk používám hlavně na větší plochy, kde je potřeba rychlý a čistý postup.',
-        ],
+        body: [],
         pricingTables: [
           {
             title: 'Ceník depilace roll-on voskem Starpil',
@@ -621,9 +621,7 @@ export const servicePages: Record<string, ServicePageContent> = {
         title: 'Depilace šetrným samostržným voskem Cirépil',
         image: '/img/gallery/depilace-pastou.jpg',
         imageAlt: 'Depilace šetrným voskem Cirépil',
-        body: [
-          'Šetrný samostržný vosk Cirépil používám na menší a citlivější partie.',
-        ],
+        body: [],
         pricingTables: [
           {
             title: 'Ceník depilace šetrným samostržným voskem Cirépil',

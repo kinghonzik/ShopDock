@@ -4,7 +4,10 @@
       "mcp__playwright__browser_navigate",
       "mcp__playwright__browser_take_screenshot",
       "mcp__playwright__browser_evaluate",
-      "mcp__playwright__browser_resize"
+      "mcp__playwright__browser_resize",
+      "WebFetch(domain:www.lkkosmetika.cz)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/kontakt)"
     ]
-  }
+  },
+  "spinnerTipsEnabled": false
 }

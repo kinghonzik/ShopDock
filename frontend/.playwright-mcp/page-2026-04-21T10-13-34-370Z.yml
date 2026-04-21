@@ -1,0 +1,86 @@
+- generic [ref=e2]:
+  - navigation [ref=e5]:
+    - list [ref=e7]:
+      - listitem [ref=e8]:
+        - link "Úvod" [ref=e9] [cursor=pointer]:
+          - /url: /
+      - listitem [ref=e10]:
+        - link "O mě" [ref=e11] [cursor=pointer]:
+          - /url: /o-mne
+      - listitem [ref=e12]:
+        - link "Kosmetika" [ref=e13] [cursor=pointer]:
+          - /url: /kosmetika
+      - listitem [ref=e14]:
+        - link "Mezoterapie" [ref=e15] [cursor=pointer]:
+          - /url: /mezoterapie
+      - listitem [ref=e16]:
+        - link "Lash & brow bar" [ref=e17] [cursor=pointer]:
+          - /url: /brow-lash-bar
+      - listitem [ref=e18]:
+        - link "Depilace" [ref=e19] [cursor=pointer]:
+          - /url: /depilace
+      - listitem [ref=e20]:
+        - link "Kontakt" [ref=e21] [cursor=pointer]:
+          - /url: /kontakt
+      - listitem [ref=e22]:
+        - link "! Eshop !" [ref=e23] [cursor=pointer]:
+          - /url: /eshop/products
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - heading "BROW & LASH BAR" [level=1] [ref=e27]
+      - generic [ref=e28]:
+        - paragraph [ref=e29]:
+          - strong [ref=e31]: Jedná se o precizní úpravu obočí pomocí architektury obočí – vyměřování nitěmi a speciálním pravítkem, ale vždy se vychází z Vašeho přirozeného tvaru. Okolní chloupky se doladí depilací voskem. Obočí tvoří rám obličeje, vyjadřuje emoce, a je tak důležitou linií v obličeji.
+        - paragraph [ref=e32]:
+          - strong [ref=e34]: Ráda s Vámi najdu Váš ideální tvar. Henna na kůži vydrží 7 – 10 dní, tam kde kůži chrání chloupky o něco déle. Na chloupcích vydrží 3-4 týdny. Tvar obočí, díky depilaci, vydrží přibližně 3 týdny. 2.-3.týden si klientka pouze jemně dokresluje obočí například tužkou, ale stále máte s Vaším obočím méně práce, než před aplikací a 4.týden už opět příjdete na úpravu. Pro dámy, které z různých důvodů odmítají tetování obočí je úprava bio Hennou ideální řešení.
+        - paragraph [ref=e35]:
+          - strong [ref=e37]: Lash lifting boom je metoda krásné úpravy přirozených řas, která není tak tvrdá jako úmělé řasy. Přitom oči nádherně prokouknou a tak perfektně doplní úpravu obočí. 24 hod po aplikaci se nedoporučuje použít řasenku, aby sérum na řasách působilo co nejdéle. Když pak řasy nalíčíte, věřím, že Vás pohled ohromí.
+    - generic [ref=e38]:
+      - img "Biohena - architektura obočí" [ref=e41]
+      - generic [ref=e42]:
+        - heading "BARVENÍ OBOČÍ BIO HENNOU" [level=3] [ref=e43]
+        - paragraph [ref=e44]: a precizní úprava pomocí architektury obočí
+        - paragraph [ref=e45]:
+          - emphasis [ref=e47]:
+            - strong [ref=e48]: CCA 90 MINUT – 750 KČ 550 KČ
+    - generic [ref=e49]:
+      - generic [ref=e50]:
+        - heading "LASH LIFTING BOMB" [level=3] [ref=e51]
+        - paragraph [ref=e52]: Vaše řasy budou krásně přirozeně natočené, silnější, hustší a opticky prodloužené / načerněné. Efekt vydrží 6-8 týdnů.
+        - paragraph [ref=e53]: "Kontraindikace: folikulitida, oční infekce, ekzém v blízkosti očí, suché nebo vodnaté oči, zánět, poranění v oblasti aplikace, otok, nedávná aplikace, senná rýma. Po laserové operaci počkat 6 týdnů po 2. zákroku. A po eye liftingu počkat 4-6 měsíců."
+        - paragraph [ref=e54]:
+          - emphasis [ref=e56]:
+            - strong [ref=e57]: CCA 90 MINUT – 750 KČ 550 KČ
+      - img "Lash lifting bomb - řasy natočené, silnější, prodloužené." [ref=e60]
+  - generic [ref=e61]:
+    - generic [ref=e63]:
+      - generic [ref=e64]:
+        - generic [ref=e65]: Lucie Kováříková
+        - generic [ref=e67]: Česká Bělá 122, PSČ 582 61
+        - generic [ref=e69]: info@lkkosmetika.cz
+        - generic [ref=e71]: "Tel: +420 731 481 191"
+        - generic [ref=e72]:
+          - link "Zpracování osobních údajů" [ref=e74] [cursor=pointer]:
+            - /url: /gdpr
+          - link "Obchodní podmínky" [ref=e76] [cursor=pointer]:
+            - /url: /obchodni-podminky
+      - link "kosmetika logo" [ref=e78] [cursor=pointer]:
+        - /url: /
+        - img "kosmetika logo" [ref=e79]
+      - generic [ref=e80]:
+        - generic [ref=e81]: Služby
+        - generic [ref=e82]:
+          - link "KOSMETICKÉ SLUŽBY" [ref=e84] [cursor=pointer]:
+            - /url: /kosmetika
+          - link "PEDIKÚRA" [ref=e86] [cursor=pointer]:
+            - /url: /pedikura
+          - link "MEZOTHERAPIE" [ref=e88] [cursor=pointer]:
+            - /url: /mezoterapie
+          - link "BROW & LASH BAR" [ref=e90] [cursor=pointer]:
+            - /url: /brow-lash-bar
+          - link "DEPILACE" [ref=e92] [cursor=pointer]:
+            - /url: /depilace
+    - generic [ref=e93]:
+      - generic [ref=e94]: "sídlo: Česká Bělá 221, PSČ 582 61"
+      - generic [ref=e95]: Zapsaná v ŽR
+    - generic [ref=e96]: LK cosmetics © 2026 Lucie Kováříková

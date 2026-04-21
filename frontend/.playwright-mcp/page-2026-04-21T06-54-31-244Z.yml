@@ -1,0 +1,88 @@
+- generic [ref=e2]:
+  - navigation [ref=e5]:
+    - list [ref=e7]:
+      - listitem [ref=e8]:
+        - link "Úvod" [ref=e9] [cursor=pointer]:
+          - /url: /
+      - listitem [ref=e10]:
+        - link "O mě" [ref=e11] [cursor=pointer]:
+          - /url: /o-mne
+      - listitem [ref=e12]:
+        - link "Kosmetika" [ref=e13] [cursor=pointer]:
+          - /url: /kosmetika
+      - listitem [ref=e14]:
+        - link "Mezoterapie" [ref=e15] [cursor=pointer]:
+          - /url: /mezoterapie
+      - listitem [ref=e16]:
+        - link "Lash & brow bar" [ref=e17] [cursor=pointer]:
+          - /url: /brow-lash-bar
+      - listitem [ref=e18]:
+        - link "Depilace" [ref=e19] [cursor=pointer]:
+          - /url: /depilace
+      - listitem [ref=e20]:
+        - link "Kontakt" [ref=e21] [cursor=pointer]:
+          - /url: /kontakt
+      - listitem [ref=e22]:
+        - link "! Eshop !" [ref=e23] [cursor=pointer]:
+          - /url: /eshop/products
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - heading "MEZOTERAPIE" [level=1] [ref=e27]
+      - generic [ref=e28]:
+        - paragraph [ref=e29]:
+          - strong [ref=e31]: Ke své práci používám kvalitní dermapero značky Dermica of Switzerland, které má bezkonkurenční sílu v motoru. 900 vpichů za sekundu pomocí 12ti jehel zapracují sérum do kůže. Vpichy vytvoří na kůži mikrotraumata, buňky se začnou obnovovat, aby zahojily poraněnou tkáň a nastává tvorba vlastního kolagenu. Procedura reguluje nadměrný pigment, zlepšuje stav akné, zmírňuje a vyhlazuje jemné vrásky, zlepšuje elasticitu a sílu kůže, zlepšuje stav jizev - hlavně po akné/neštovicích ale i strie a celkově omlazuje pleť, krk a dekolt.
+        - paragraph [ref=e32]:
+          - strong [ref=e34]: Po této proceduře se nedoporučuje 24 hod aplikovat make-up a také se na 2-3 dny vyhnout slunění včetně solárií.
+    - generic [ref=e35]:
+      - img "Goldpen - dermapero" [ref=e38]
+      - generic [ref=e39]:
+        - heading "GOLDPEN" [level=3] [ref=e40]
+        - paragraph [ref=e41]: Mezoterapie kvalitním švýcarským dermaperem – goldpen
+        - paragraph [ref=e42]:
+          - emphasis [ref=e44]: "Ošetření zahrnuje: čištění a tonizace pleti, první zapracování kys.hyaluronové dermaperem, druhé a třetí zapracování vhodného séra MD:ceutikals, závěrečná hojivá maska a pozákrokový krém SPF 50 MD:ceutikals."
+        - paragraph [ref=e45]:
+          - emphasis [ref=e47]: Je vyžadováno opakování po 14ti dnech ve třech až čtyřech cyklech pro ideální výsledky. U strií osm až deset opakování.
+        - paragraph [ref=e48]:
+          - emphasis [ref=e50]:
+            - strong [ref=e51]: CCA 60 MINUT 1 ošetření – 2500 KČ
+        - paragraph [ref=e52]:
+          - emphasis [ref=e54]:
+            - strong [ref=e55]: Kúra 3 ošetření – 6500 KČ
+    - generic [ref=e56]:
+      - generic [ref=e57]:
+        - paragraph [ref=e58]: Pro ošetření dermaperem používám britskou značku MD ceutikals, která byla vyvinuta farmakology, dermatology a lékaři estetické a anti-agingové medicíny vědeckého oddělení společnosti Scientist Skinlab. Vlastní výrobní linky a výzkumná laboratoř společnosti se nacházejí ve městě Stockport, hrabství Cheshire ve Velké Británii, při výrobě se přísně dodržují světoznámé standardy britské kvality. Řada MD Complex™ se skládá z produktů pro péči o starší kůži obličeje a těla obsahujících ty nejaktivnější a nejnezbytnější látky, které mají antioxidační, ochranné, hydratační, obnovující, posílující a anti-agingové účinky.
+        - paragraph [ref=e59]: Přípravky pro korekci hyperpigmentace, proti padání vlasů a lokálním tukovým nahromaděním obsahují vysoké koncentrace aktivních složek, jejichž kombinace byly vyvinuty speciálně pro tuto značku.
+        - paragraph [ref=e60]: Kontraindikace k ošetření jsou jakákoliv infekce v obličeji, otevřené a nezhojené rány v obličeji, chirurgický nebo dermatologický zákrok v obličeji (v krátkém období), při špatné srážlivosti krve, těhotenství, autoimunitní onemocnění, cukrovka, akné v aktivní fázi, herpes simplex a herpes zoster a při užívání retinolu (72h před procedurou), opar, nachlazení a kašel.
+      - img "Ošetření dermaperem - MD ceutikals" [ref=e63]
+  - generic [ref=e64]:
+    - generic [ref=e66]:
+      - generic [ref=e67]:
+        - generic [ref=e68]: Lucie Kováříková
+        - generic [ref=e70]: Česká Bělá 122, PSČ 582 61
+        - generic [ref=e72]: info@lkkosmetika.cz
+        - generic [ref=e74]: "Tel: +420 731 481 191"
+        - generic [ref=e75]:
+          - link "Zpracování osobních údajů" [ref=e77] [cursor=pointer]:
+            - /url: /gdpr
+          - link "Obchodní podmínky" [ref=e79] [cursor=pointer]:
+            - /url: /obchodni-podminky
+      - link "kosmetika logo" [ref=e81] [cursor=pointer]:
+        - /url: /
+        - img "kosmetika logo" [ref=e82]
+      - generic [ref=e83]:
+        - generic [ref=e84]: Služby
+        - generic [ref=e85]:
+          - link "KOSMETICKÉ SLUŽBY" [ref=e87] [cursor=pointer]:
+            - /url: /kosmetika
+          - link "PEDIKÚRA" [ref=e89] [cursor=pointer]:
+            - /url: /pedikura
+          - link "MEZOTHERAPIE" [ref=e91] [cursor=pointer]:
+            - /url: /mezoterapie
+          - link "BROW & LASH BAR" [ref=e93] [cursor=pointer]:
+            - /url: /brow-lash-bar
+          - link "DEPILACE" [ref=e95] [cursor=pointer]:
+            - /url: /depilace
+    - generic [ref=e96]:
+      - generic [ref=e97]: "sídlo: Česká Bělá 221, PSČ 582 61"
+      - generic [ref=e98]: Zapsaná v ŽR
+    - generic [ref=e99]: LK cosmetics © 2026 Lucie Kováříková

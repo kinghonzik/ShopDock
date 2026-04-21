@@ -82,6 +82,8 @@ const tileImages: Record<string, string> = {
   '/brow-lash-bar': '/img/gallery/uprava-oboci_depilace-voskem.jpg',
   '/depilace': '/img/gallery/depilace-pastou3.jpg',
 }
+
+const visibleTiles = computed(() => homeTiles.filter(tile => tile.link !== '/pedikura'))
 </script>
 
 <template>
@@ -130,7 +132,7 @@ const tileImages: Record<string, string> = {
 
         <div class="services__grid">
           <NuxtLink
-            v-for="tile in homeTiles"
+            v-for="tile in visibleTiles"
             :key="tile.link"
             :to="tile.link"
             class="service-card"
@@ -388,20 +390,8 @@ const tileImages: Record<string, string> = {
 
 .services__grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.6rem;
-}
-
-.services__grid > .service-card {
-  grid-column: span 2;
-}
-
-.services__grid > .service-card:nth-child(4) {
-  grid-column: 2 / span 2;
-}
-
-.services__grid > .service-card:nth-child(5) {
-  grid-column: 4 / span 2;
 }
 
 .service-card {
@@ -460,7 +450,7 @@ const tileImages: Record<string, string> = {
   font-size: 0.95rem;
   line-height: 1.75;
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 7;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -712,12 +702,6 @@ const tileImages: Record<string, string> = {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .services__grid > .service-card,
-  .services__grid > .service-card:nth-child(4),
-  .services__grid > .service-card:nth-child(5) {
-    grid-column: auto;
-  }
-
   .gallery__grid {
     column-count: 3;
   }
@@ -742,12 +726,6 @@ const tileImages: Record<string, string> = {
 
   .services__grid {
     grid-template-columns: 1fr;
-  }
-
-  .services__grid > .service-card,
-  .services__grid > .service-card:nth-child(4),
-  .services__grid > .service-card:nth-child(5) {
-    grid-column: auto;
   }
 
   .gallery__grid {
