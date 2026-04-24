@@ -10,11 +10,22 @@ const street = computed(() => settings.value.business.address.street || defaultC
 const city = computed(() => settings.value.business.address.city || defaultContact.city)
 const zip = computed(() => settings.value.business.address.zip || defaultContact.zip)
 const ico = computed(() => settings.value.business.ico || defaultContact.ico)
-const mapLat = '49.6434001'
-const mapLng = '15.6911913'
+const mapLat = 49.6434001
+const mapLng = 15.6911913
+const mapBboxDelta = 0.006
 
-const mapEmbedSrc = computed(() => `https://maps.google.com/maps?hl=cs&q=${mapLat},${mapLng}&z=15&output=embed`)
-const mapLink = computed(() => `https://www.google.com/maps/search/?api=1&query=${mapLat},${mapLng}`)
+const mapEmbedSrc = computed(() => {
+  const left = mapLng - mapBboxDelta
+  const right = mapLng + mapBboxDelta
+  const top = mapLat + mapBboxDelta
+  const bottom = mapLat - mapBboxDelta
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${left}%2C${bottom}%2C${right}%2C${top}&layer=mapnik`
+})
+const mapLink = computed(() => `https://www.openstreetmap.org/?mlat=${mapLat}&mlon=${mapLng}#map=17/${mapLat}/${mapLng}`)
+
+// Google Maps varianta — zakomentováno, dokud nebude souhlas s cookies
+// const mapEmbedSrc = computed(() => `https://maps.google.com/maps?hl=cs&q=${mapLat},${mapLng}&z=15&output=embed`)
+// const mapLink = computed(() => `https://www.google.com/maps/search/?api=1&query=${mapLat},${mapLng}`)
 
 useSeoMeta({
   title: 'Kontakt',
@@ -87,6 +98,21 @@ useSeoMeta({
               referrerpolicy="no-referrer-when-downgrade"
               title="Mapa LK Kosmetika"
             />
+            <svg
+              aria-hidden="true"
+              class="contact-map__pin"
+              fill="none"
+              height="44"
+              viewBox="0 0 24 32"
+              width="32"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 0C5.37 0 0 5.2 0 11.6 0 20.3 12 32 12 32s12-11.7 12-20.4C24 5.2 18.63 0 12 0z"
+                fill="#d6342a"
+              />
+              <circle cx="12" cy="11.6" fill="#fff" r="4.4" />
+            </svg>
           </div>
         </div>
       </div>
@@ -207,6 +233,7 @@ useSeoMeta({
 }
 
 .contact-map__frame {
+  position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-line-strong);
@@ -219,6 +246,16 @@ useSeoMeta({
   width: 100%;
   height: 28rem;
   border: 0;
+}
+
+.contact-map__pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, calc(-100% + 4px));
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  z-index: 2;
 }
 
 @media (max-width: 960px) {

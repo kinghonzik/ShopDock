@@ -34,3 +34,42 @@ useSeoMeta({
     </template>
   </ContentServiceDetailPage>
 </template>
+
+<style scoped>
+:deep(.service-item__pricing) {
+  gap: 1.2rem;
+}
+
+:deep(.service-price__title) {
+  font-size: 0.72rem;
+  margin-bottom: 0.7rem;
+}
+
+:deep(.service-price__row) {
+  padding: 0.5rem 0;
+  gap: 0.8rem;
+}
+
+:deep(.service-price__row dt) {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+:deep(.service-price__row dd) {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  :deep(.service-price__row dt) {
+    font-size: 0.98rem;
+  }
+
+  :deep(.service-price__row dd) {
+    font-size: 1.02rem;
+  }
+
+  :deep(.service-price__row) {
+    padding: 0.42rem 0;
+  }
+}
+</style>
