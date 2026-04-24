@@ -1,0 +1,107 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "LK Kosmetika" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img [ref=e7]
+        - generic [ref=e9]: LK Kosmetika
+      - navigation:
+        - link "Úvod":
+          - /url: /
+        - link "O mně":
+          - /url: /o-mne
+        - link "Kosmetika":
+          - /url: /kosmetika
+        - link "Mezoterapie":
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar":
+          - /url: /brow-lash-bar
+        - link "Depilace":
+          - /url: /depilace
+        - link "Kontakt":
+          - /url: /kontakt
+        - link "E-shop":
+          - /url: /eshop/products
+      - generic [ref=e10]:
+        - link "Oblíbené" [ref=e11] [cursor=pointer]:
+          - /url: /oblibene
+          - img [ref=e12]
+          - generic [ref=e14]: "0"
+        - button "Košík" [ref=e15] [cursor=pointer]:
+          - img [ref=e16]
+        - button "Menu" [ref=e19] [cursor=pointer]
+  - main [ref=e23]:
+    - article [ref=e24]:
+      - generic [ref=e26]:
+        - generic [ref=e27]: Pokladna
+        - heading "Za chvíli hotovo" [level=1] [ref=e28]:
+          - text: Za chvíli
+          - emphasis [ref=e29]: hotovo
+        - paragraph [ref=e30]: Tři krátké kroky a objednávka je na cestě.
+      - paragraph [ref=e34]: Načítám košík a možnosti dopravy…
+  - contentinfo [ref=e35]:
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - img "LK Kosmetika" [ref=e38]
+        - paragraph [ref=e39]:
+          - text: Kosmetický salon
+          - emphasis [ref=e40]: Lucie Kováříková
+      - generic [ref=e41]:
+        - heading "Kontakt" [level=3] [ref=e42]
+        - list [ref=e43]:
+          - listitem [ref=e44]:
+            - link "+420 731 481 191" [ref=e45] [cursor=pointer]:
+              - /url: tel:+420731481191
+          - listitem [ref=e46]:
+            - link "info@lkkosmetika.cz" [ref=e47] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+          - listitem [ref=e48]: Česká Bělá 122
+          - listitem [ref=e49]: PSČ 582 61
+          - listitem [ref=e50]: "IČ: 888 28 808"
+      - generic [ref=e51]:
+        - heading "Služby" [level=3] [ref=e52]
+        - list [ref=e53]:
+          - listitem [ref=e54]:
+            - link "Kosmetika" [ref=e55] [cursor=pointer]:
+              - /url: /kosmetika
+          - listitem [ref=e56]:
+            - link "Mezoterapie" [ref=e57] [cursor=pointer]:
+              - /url: /mezoterapie
+          - listitem [ref=e58]:
+            - link "Lash & Brow Bar" [ref=e59] [cursor=pointer]:
+              - /url: /brow-lash-bar
+          - listitem [ref=e60]:
+            - link "Depilace" [ref=e61] [cursor=pointer]:
+              - /url: /depilace
+          - listitem [ref=e62]:
+            - link "Pedikúra" [ref=e63] [cursor=pointer]:
+              - /url: /pedikura
+      - generic [ref=e64]:
+        - heading "Salon" [level=3] [ref=e65]
+        - list [ref=e66]:
+          - listitem [ref=e67]:
+            - link "Úvod" [ref=e68] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e69]:
+            - link "O mně" [ref=e70] [cursor=pointer]:
+              - /url: /o-mne
+          - listitem [ref=e71]:
+            - link "Kontakt" [ref=e72] [cursor=pointer]:
+              - /url: /kontakt
+          - listitem [ref=e73]:
+            - link "E-shop" [ref=e74] [cursor=pointer]:
+              - /url: /eshop/products
+        - generic [ref=e75]:
+          - link "Facebook" [ref=e76] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e77]
+          - link "Instagram" [ref=e79] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e80]
+    - generic [ref=e84]:
+      - paragraph [ref=e85]: Lucie Kováříková · © 2026
+      - generic [ref=e86]:
+        - link "Zpracování osobních údajů" [ref=e87] [cursor=pointer]:
+          - /url: /gdpr
+        - link "Obchodní podmínky" [ref=e88] [cursor=pointer]:
+          - /url: /obchodni-podminky

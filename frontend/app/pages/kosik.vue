@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { CartLinePayload } from '~/types/storefront'
+
 const { data: settings } = await useStorefrontSettings()
 const { cart, ensureLoaded, initialized, pending, removeLine, updateLine, clear } = useStorefrontCart()
 
@@ -7,6 +9,20 @@ const actionError = ref<string | null>(null)
 const isLoadingCart = computed(() => !initialized.value)
 const checkoutDisabled = computed(() => {
   return isLoadingCart.value || cart.value.is_empty || settings.value.catalogue.mode !== 'shop'
+})
+
+const FREE_SHIPPING_THRESHOLD = 1500
+
+const freeShippingProgress = computed(() => {
+  const subtotal = cart.value.totals.sub_total?.value || 0
+  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal)
+  const percent = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100))
+
+  return {
+    remaining,
+    percent,
+    reached: subtotal >= FREE_SHIPPING_THRESHOLD,
+  }
 })
 
 function extractErrorMessage(error: any) {
@@ -23,7 +39,7 @@ function extractErrorMessage(error: any) {
   return error?.data?.message || error?.message || 'Košík se nepodařilo upravit.'
 }
 
-function variantLabel(line: typeof cart.value.lines[number]) {
+function variantLabel(line: CartLinePayload) {
   const options = line.variant.options.filter(Boolean)
 
   if (options.length) {
@@ -79,101 +95,137 @@ useSeoMeta({
 </script>
 
 <template>
-  <article>
-    <section class="page-hero">
-      <div class="container">
-        <div class="page-hero__panel">
-          <span class="eyebrow">E-shop</span>
-          <h1 class="section-title">
-            Košík
-          </h1>
-          <p class="lead" style="margin-top: 1rem; max-width: 40rem;">
-            Přehled vybraných produktů. Dopravu, platbu a kontaktní údaje doplníte v pokladně.
-          </p>
-        </div>
+  <article class="cart-page">
+    <section class="service-hero">
+      <div class="container service-hero__inner">
+        <span class="eyebrow eyebrow--center">E-shop</span>
+        <h1 class="display-title service-hero__title">
+          Tvůj <em class="italic-accent">košík</em>
+        </h1>
+        <p class="service-hero__tagline">
+          Zkontroluj výběr. Dopravu a platbu doplníš v dalším kroku.
+        </p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container cart-layout">
-        <div class="cart-main">
-          <StoreModeNotice />
+    <section class="section cart-section">
+      <div class="container">
+        <StoreModeNotice />
 
-          <div v-if="actionError" class="surface-card cart-message cart-message--error">
-            {{ actionError }}
-          </div>
+        <p v-if="actionError" class="cart-alert">
+          {{ actionError }}
+        </p>
 
-          <div v-if="isLoadingCart" class="surface-card cart-message">
+        <div v-if="isLoadingCart" class="cart-empty">
+          <p class="meta-text">
             Načítám košík…
-          </div>
-
-          <div v-else-if="cart.is_empty" class="surface-card cart-message">
-            <p>Košík je zatím prázdný.</p>
-            <NuxtLink class="pill-button" to="/eshop/products">
-              Pokračovat do katalogu
-            </NuxtLink>
-          </div>
-
-          <div v-else class="cart-lines surface-card">
-            <article v-for="line in cart.lines" :key="line.id" class="cart-line">
-              <NuxtLink :to="line.product.slug ? `/eshop/products/${line.product.slug}` : '/eshop/products'" class="cart-line__media">
-                <img :alt="line.product.name || 'Produkt'" :src="line.product.thumbnail_url || '/uvod-2.png'">
-              </NuxtLink>
-
-              <div class="cart-line__body">
-                <div class="cart-line__top">
-                  <div>
-                    <h2 class="cart-line__title">
-                      <NuxtLink :to="line.product.slug ? `/eshop/products/${line.product.slug}` : '/eshop/products'">
-                        {{ line.product.name }}
-                      </NuxtLink>
-                    </h2>
-                    <p class="cart-line__variant">
-                      {{ variantLabel(line) }}
-                    </p>
-                  </div>
-
-                  <strong class="cart-line__price">
-                    {{ line.line_total?.formatted || line.unit_price?.formatted || 'Cena na dotaz' }}
-                  </strong>
-                </div>
-
-                <div class="cart-line__controls">
-                  <div class="cart-line__quantity">
-                    <button :disabled="pending" type="button" @click="changeQuantity(line.id, line.quantity - 1)">
-                      -
-                    </button>
-                    <span>{{ line.quantity }}</span>
-                    <button :disabled="pending" type="button" @click="changeQuantity(line.id, line.quantity + 1)">
-                      +
-                    </button>
-                  </div>
-
-                  <button :disabled="pending" class="ghost-button cart-line__remove" type="button" @click="removeItem(line.id)">
-                    Odebrat
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
+          </p>
         </div>
 
-        <aside class="cart-summary surface-card">
-          <template v-if="isLoadingCart">
-            <span class="eyebrow">Souhrn</span>
-            <h2 class="section-title cart-summary__title">
-              Košík
-            </h2>
-            <p class="meta-text">
-              Načítám položky a cenu objednávky.
-            </p>
-          </template>
+        <div v-else-if="cart.is_empty" class="cart-empty">
+          <span class="eyebrow eyebrow--center">Prázdný košík</span>
+          <h2 class="section-title">
+            Zatím je tu <em class="italic-accent">klid</em>
+          </h2>
+          <p class="lead">
+            Prohlédni si katalog a přidej svou první péči.
+          </p>
+          <NuxtLink class="btn btn--primary" to="/eshop/products">
+            Do katalogu
+          </NuxtLink>
+        </div>
 
-          <template v-else>
+        <div v-else class="cart-layout">
+          <div class="cart-lines">
+            <div class="cart-lines__head">
+              <span class="eyebrow">Položky</span>
+              <button :disabled="pending" type="button" class="cart-clear" @click="clearCart">
+                Vyprázdnit košík
+              </button>
+            </div>
+
+            <ul class="cart-lines__list">
+              <li v-for="line in cart.lines" :key="line.id" class="cart-line">
+                <NuxtLink
+                  :to="line.product.slug ? `/eshop/products/${line.product.slug}` : '/eshop/products'"
+                  class="cart-line__media"
+                >
+                  <img :alt="line.product.name || 'Produkt'" :src="line.product.thumbnail_url || '/uvod-2.png'">
+                </NuxtLink>
+
+                <div class="cart-line__body">
+                  <div class="cart-line__top">
+                    <NuxtLink
+                      :to="line.product.slug ? `/eshop/products/${line.product.slug}` : '/eshop/products'"
+                      class="cart-line__title"
+                    >
+                      {{ line.product.name }}
+                    </NuxtLink>
+                    <strong class="cart-line__price">
+                      {{ line.line_total?.formatted || line.unit_price?.formatted || 'Cena na dotaz' }}
+                    </strong>
+                  </div>
+
+                  <p class="cart-line__variant">
+                    {{ variantLabel(line) }}
+                  </p>
+
+                  <div class="cart-line__controls">
+                    <div class="cart-qty">
+                      <button
+                        :disabled="pending"
+                        type="button"
+                        aria-label="Snížit množství"
+                        @click="changeQuantity(line.id, line.quantity - 1)"
+                      >−</button>
+                      <span>{{ line.quantity }}</span>
+                      <button
+                        :disabled="pending"
+                        type="button"
+                        aria-label="Zvýšit množství"
+                        @click="changeQuantity(line.id, line.quantity + 1)"
+                      >+</button>
+                    </div>
+
+                    <button
+                      :disabled="pending"
+                      type="button"
+                      class="cart-line__remove"
+                      @click="removeItem(line.id)"
+                    >
+                      Odebrat
+                    </button>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="cart-summary">
             <span class="eyebrow">Souhrn</span>
-            <h2 class="section-title cart-summary__title">
-              {{ cart.item_count }} ks
+            <h2 class="cart-summary__title">
+              {{ cart.totals.sub_total?.formatted || '0 Kč' }}
             </h2>
+            <p class="cart-summary__count">
+              {{ cart.item_count }} {{ cart.item_count === 1 ? 'položka' : cart.item_count < 5 ? 'položky' : 'položek' }} · mezisoučet
+            </p>
+
+            <div class="cart-summary__progress">
+              <template v-if="freeShippingProgress.reached">
+                <p class="cart-summary__progress-text">
+                  <span class="cart-summary__progress-badge">✓</span>
+                  Máš dopravu zdarma
+                </p>
+              </template>
+              <template v-else>
+                <p class="cart-summary__progress-text">
+                  Do dopravy zdarma zbývá <strong>{{ freeShippingProgress.remaining.toLocaleString('cs-CZ') }} Kč</strong>
+                </p>
+                <div class="cart-summary__progress-bar">
+                  <span :style="{ width: `${freeShippingProgress.percent}%` }" />
+                </div>
+              </template>
+            </div>
 
             <dl class="cart-summary__rows">
               <div>
@@ -182,125 +234,167 @@ useSeoMeta({
               </div>
               <div>
                 <dt>Doprava a platba</dt>
-                <dd>Vyberete v pokladně</dd>
+                <dd class="cart-summary__soft">
+                  Vyberete v pokladně
+                </dd>
               </div>
             </dl>
-
-            <div class="cart-summary__total">
-              <span>Aktuální součet</span>
-              <strong>{{ cart.totals.grand_total?.formatted || cart.totals.sub_total?.formatted || '0 Kč' }}</strong>
-            </div>
 
             <div class="cart-summary__actions">
               <NuxtLink
                 :class="{ 'is-disabled': checkoutDisabled }"
                 :tabindex="checkoutDisabled ? -1 : 0"
-                class="pill-button cart-summary__button"
+                class="btn btn--primary cart-summary__cta"
                 :to="checkoutDisabled ? '/eshop/products' : '/pokladna'"
               >
                 {{ settings.catalogue.mode === 'shop' ? 'Pokračovat do pokladny' : 'Objednávky jsou vypnuté' }}
               </NuxtLink>
-              <button :disabled="pending || cart.is_empty" class="ghost-button cart-summary__button" type="button" @click="clearCart">
-                Vyprázdnit košík
-              </button>
+              <NuxtLink class="btn btn--ghost cart-summary__cta" to="/eshop/products">
+                Pokračovat v nákupu
+              </NuxtLink>
             </div>
-          </template>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
   </article>
 </template>
 
 <style scoped>
+.cart-section {
+  padding-top: 2.5rem;
+}
+
+.cart-alert {
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(163, 84, 64, 0.28);
+  background: rgba(163, 84, 64, 0.08);
+  color: #8b4b3b;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.cart-empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem 5rem;
+  text-align: center;
+}
+
+.cart-empty .btn {
+  margin-top: 0.4rem;
+}
+
 .cart-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
-  gap: 1.4rem;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  gap: 3.5rem;
   align-items: start;
 }
 
-.cart-main {
-  display: grid;
+.cart-lines__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-line);
 }
 
-.cart-message,
-.cart-lines,
-.cart-summary {
-  padding: 1.2rem;
-}
-
-.cart-message {
-  display: grid;
-  gap: 1rem;
+.cart-clear {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--color-muted);
+  transition: color 0.2s var(--ease);
 }
 
-.cart-message p {
+.cart-clear:hover:not(:disabled) {
+  color: var(--color-ink);
+}
+
+.cart-clear:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cart-lines__list {
+  list-style: none;
   margin: 0;
-}
-
-.cart-message--error {
-  background: rgba(163, 84, 64, 0.08);
-  color: #8b4b3b;
-}
-
-.cart-lines {
-  display: grid;
+  padding: 0;
 }
 
 .cart-line {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  gap: 1.15rem;
-  padding: 1rem 0;
-  border-top: 1px solid rgba(45, 36, 29, 0.08);
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--color-line);
 }
 
-.cart-line:first-child {
-  padding-top: 0;
-  border-top: 0;
+.cart-line:last-child {
+  border-bottom: 0;
 }
 
 .cart-line__media {
   display: block;
-  border-radius: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
   overflow: hidden;
-  background: linear-gradient(180deg, #f7f0e6, #efe5d7);
+  aspect-ratio: 1 / 1;
 }
 
 .cart-line__media img {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   object-fit: cover;
 }
 
 .cart-line__body {
   display: grid;
-  gap: 1rem;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
 .cart-line__top {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
 }
 
 .cart-line__title {
-  margin: 0;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem;
-  line-height: 1;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-ink);
+  transition: color 0.2s var(--ease);
 }
 
-.cart-line__variant {
-  margin: 0.45rem 0 0;
-  color: var(--color-muted);
+.cart-line__title:hover {
+  color: var(--color-accent-deep);
 }
 
 .cart-line__price {
+  font-size: 1.05rem;
+  font-weight: 600;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-line__variant {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .cart-line__controls {
@@ -308,61 +402,150 @@ useSeoMeta({
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  margin-top: 0.65rem;
 }
 
-.cart-line__quantity {
+.cart-qty {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  border: 1px solid var(--color-line-strong);
 }
 
-.cart-line__quantity button {
-  width: 2.35rem;
-  height: 2.35rem;
-  border: 1px solid rgba(45, 36, 29, 0.12);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+.cart-qty button {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  background: transparent;
   color: var(--color-ink);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
 }
 
-.cart-line__quantity span {
-  min-width: 1.6rem;
+.cart-qty button:hover:not(:disabled) {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+}
+
+.cart-qty button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cart-qty span {
+  min-width: 2.2rem;
   text-align: center;
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .cart-line__remove {
-  min-height: 2.7rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color 0.2s var(--ease);
 }
 
-.cart-line__quantity button:disabled,
-.cart-line__remove:disabled,
-.cart-summary__button:disabled {
-  opacity: 0.58;
+.cart-line__remove:hover:not(:disabled) {
+  color: var(--color-ink);
+}
+
+.cart-line__remove:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
 }
 
 .cart-summary {
-  position: sticky;
-  top: 6.4rem;
   display: grid;
-  gap: 1rem;
+  gap: 1.1rem;
+  padding: 2rem 2rem 2.25rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.cart-summary .eyebrow {
+  margin-bottom: -0.3rem;
 }
 
 .cart-summary__title {
-  margin-top: 0.65rem;
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 4vw, 3rem);
+  line-height: 1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-summary__count {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.cart-summary__progress {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.cart-summary__progress-text {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--color-ink-soft);
+}
+
+.cart-summary__progress-text strong {
+  color: var(--color-accent-deep);
+  font-weight: 700;
+}
+
+.cart-summary__progress-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.cart-summary__progress-bar {
+  position: relative;
+  height: 3px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.cart-summary__progress-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--color-accent);
+  transition: width 0.4s var(--ease);
 }
 
 .cart-summary__rows {
   display: grid;
-  gap: 0.8rem;
+  gap: 0.7rem;
   margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
 }
 
-.cart-summary__rows div,
-.cart-summary__total {
+.cart-summary__rows > div {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -370,58 +553,62 @@ useSeoMeta({
 }
 
 .cart-summary__rows dt {
+  font-size: 0.9rem;
   color: var(--color-muted);
 }
 
 .cart-summary__rows dd {
   margin: 0;
   text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.cart-summary__total {
-  padding-top: 1rem;
-  border-top: 1px solid rgba(45, 36, 29, 0.08);
-}
-
-.cart-summary__total strong {
-  font-size: 1.3rem;
+.cart-summary__soft {
+  font-weight: 400 !important;
+  color: var(--color-muted);
+  font-size: 0.85rem;
 }
 
 .cart-summary__actions {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.55rem;
+  margin-top: 0.4rem;
 }
 
-.cart-summary__button {
+.cart-summary__cta {
   width: 100%;
 }
 
-.cart-summary__button.is-disabled {
-  opacity: 0.58;
+.cart-summary__cta.is-disabled {
+  opacity: 0.5;
   pointer-events: none;
 }
 
 @media (max-width: 980px) {
   .cart-layout {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
   .cart-summary {
-    position: static;
+    padding: 1.5rem 1.5rem 1.75rem;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 560px) {
   .cart-line {
-    grid-template-columns: 1fr;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.2rem 0;
   }
 
-  .cart-line__top,
-  .cart-line__controls,
-  .cart-summary__rows div,
-  .cart-summary__total {
-    flex-direction: column;
-    align-items: flex-start;
+  .cart-line__title {
+    font-size: 1.2rem;
+  }
+
+  .cart-line__price {
+    font-size: 0.95rem;
   }
 }
 </style>

@@ -1,0 +1,202 @@
+- generic [ref=e3]:
+  - status [ref=e89]: Pokladna | LK Kosmetika
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "LK Kosmetika" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img [ref=e7]
+        - generic [ref=e9]: LK Kosmetika
+      - navigation:
+        - link "Úvod":
+          - /url: /
+        - link "O mně":
+          - /url: /o-mne
+        - link "Kosmetika":
+          - /url: /kosmetika
+        - link "Mezoterapie":
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar":
+          - /url: /brow-lash-bar
+        - link "Depilace":
+          - /url: /depilace
+        - link "Kontakt":
+          - /url: /kontakt
+        - link "E-shop":
+          - /url: /eshop/products
+      - generic [ref=e10]:
+        - link "Oblíbené" [ref=e11] [cursor=pointer]:
+          - /url: /oblibene
+          - img [ref=e12]
+          - generic [ref=e14]: "1"
+        - button "Košík" [ref=e15] [cursor=pointer]:
+          - img [ref=e16]
+          - generic [ref=e90]: "1"
+        - button "Menu" [ref=e19] [cursor=pointer]
+  - main [ref=e23]:
+    - article [ref=e24]:
+      - generic [ref=e26]:
+        - generic [ref=e27]: Pokladna
+        - heading "Za chvíli hotovo" [level=1] [ref=e28]:
+          - text: Za chvíli
+          - emphasis [ref=e29]: hotovo
+        - paragraph [ref=e30]: Tři krátké kroky a objednávka je na cestě.
+      - generic [ref=e91]:
+        - generic [ref=e92]:
+          - button "Kontakt test@example.com Změnit" [ref=e153] [cursor=pointer]:
+            - generic [ref=e154]: ✓
+            - generic [ref=e97]:
+              - generic [ref=e98]: Kontakt
+              - generic [ref=e155]: test@example.com
+            - generic [ref=e156]: Změnit
+          - button "Doručení Jan Novak · Česká 1 · 11000 Praha Změnit" [ref=e186] [cursor=pointer]:
+            - generic [ref=e187]: ✓
+            - generic [ref=e113]:
+              - generic [ref=e114]: Doručení
+              - generic [ref=e188]: Jan Novak · Česká 1 · 11000 Praha
+            - generic [ref=e189]: Změnit
+          - generic [ref=e115]:
+            - button "3 Doprava a platba" [ref=e116] [cursor=pointer]:
+              - generic [ref=e118]: "3"
+              - generic [ref=e120]: Doprava a platba
+            - generic [ref=e190]:
+              - generic [ref=e191]:
+                - generic [ref=e192]: Doprava
+                - generic [ref=e193]:
+                  - generic [ref=e194] [cursor=pointer]:
+                    - radio "Doručení na adresu českou poštou 80 Kč" [checked]
+                    - strong [ref=e197]: Doručení na adresu českou poštou
+                    - generic [ref=e198]: 80 Kč
+                  - generic [ref=e199] [cursor=pointer]:
+                    - radio "Doručení službou PPL 100 Kč"
+                    - strong [ref=e202]: Doručení službou PPL
+                    - generic [ref=e203]: 100 Kč
+              - generic [ref=e204]:
+                - generic [ref=e205]: Platba
+                - generic [ref=e206]:
+                  - generic [ref=e207] [cursor=pointer]:
+                    - radio "Dobírka (při doručení) 20 Kč" [checked]
+                    - strong [ref=e210]: Dobírka (při doručení)
+                    - generic [ref=e211]: 20 Kč
+                  - generic [ref=e212] [cursor=pointer]:
+                    - radio "Bankovní převod (předem) Platební údaje obdržíte emailem 0 Kč"
+                    - generic [ref=e214]:
+                      - strong [ref=e215]: Bankovní převod (předem)
+                      - paragraph [ref=e216]: Platební údaje obdržíte emailem
+                    - generic [ref=e217]: 0 Kč
+                  - generic [ref=e218] [cursor=pointer]:
+                    - radio "QR platba Rychlá offline platba pomocí QR kódu. 0 Kč"
+                    - generic [ref=e220]:
+                      - strong [ref=e221]: QR platba
+                      - paragraph [ref=e222]: Rychlá offline platba pomocí QR kódu.
+                    - generic [ref=e223]: 0 Kč
+              - generic [ref=e224]:
+                - generic [ref=e225]:
+                  - text: Poznámka
+                  - generic [ref=e226]: nepovinné
+                - textbox [ref=e228]:
+                  - /placeholder: Např. preferovaný čas doručení…
+              - generic [ref=e229]:
+                - button "Dokončit objednávku" [ref=e230] [cursor=pointer]
+                - paragraph [ref=e231]:
+                  - text: Dokončením souhlasíte s
+                  - link "obchodními podmínkami" [ref=e232] [cursor=pointer]:
+                    - /url: /obchodni-podminky
+                  - text: .
+        - complementary [ref=e121]:
+          - generic [ref=e122]: Souhrn
+          - heading "449 Kč" [level=2] [ref=e123]
+          - paragraph [ref=e124]: 1 položka · celkem
+          - list [ref=e125]:
+            - listitem [ref=e126]:
+              - link "Barva na obočí, 20ml 1" [ref=e127] [cursor=pointer]:
+                - /url: /eshop/products/barva-na-oboci-20ml
+                - img "Barva na obočí, 20ml" [ref=e128]
+                - generic [ref=e129]: "1"
+              - generic [ref=e130]:
+                - strong [ref=e131]: Barva na obočí, 20ml
+                - paragraph [ref=e132]: světle hnědá
+              - generic [ref=e133]: 349 Kč
+          - generic [ref=e134]:
+            - generic [ref=e135]:
+              - term [ref=e136]: Mezisoučet
+              - definition [ref=e137]: 349 Kč
+            - generic [ref=e138]:
+              - term [ref=e139]: Doprava
+              - definition [ref=e140]: 80 Kč
+            - generic [ref=e141]:
+              - term [ref=e142]: Platba
+              - definition [ref=e143]: 20 Kč
+            - generic [ref=e144]:
+              - term [ref=e145]: Celkem
+              - definition [ref=e146]: 449 Kč
+      - generic [ref=e148]:
+        - generic [ref=e149]:
+          - generic [ref=e150]: Celkem
+          - strong [ref=e151]: 449 Kč
+        - button "Dokončit" [ref=e185] [cursor=pointer]
+  - contentinfo [ref=e35]:
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - img "LK Kosmetika" [ref=e38]
+        - paragraph [ref=e39]:
+          - text: Kosmetický salon
+          - emphasis [ref=e40]: Lucie Kováříková
+      - generic [ref=e41]:
+        - heading "Kontakt" [level=3] [ref=e42]
+        - list [ref=e43]:
+          - listitem [ref=e44]:
+            - link "+420 731 481 191" [ref=e45] [cursor=pointer]:
+              - /url: tel:+420731481191
+          - listitem [ref=e46]:
+            - link "info@lkkosmetika.cz" [ref=e47] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+          - listitem [ref=e48]: Česká Bělá 122
+          - listitem [ref=e49]: PSČ 582 61
+          - listitem [ref=e50]: "IČ: 888 28 808"
+      - generic [ref=e51]:
+        - heading "Služby" [level=3] [ref=e52]
+        - list [ref=e53]:
+          - listitem [ref=e54]:
+            - link "Kosmetika" [ref=e55] [cursor=pointer]:
+              - /url: /kosmetika
+          - listitem [ref=e56]:
+            - link "Mezoterapie" [ref=e57] [cursor=pointer]:
+              - /url: /mezoterapie
+          - listitem [ref=e58]:
+            - link "Lash & Brow Bar" [ref=e59] [cursor=pointer]:
+              - /url: /brow-lash-bar
+          - listitem [ref=e60]:
+            - link "Depilace" [ref=e61] [cursor=pointer]:
+              - /url: /depilace
+          - listitem [ref=e62]:
+            - link "Pedikúra" [ref=e63] [cursor=pointer]:
+              - /url: /pedikura
+      - generic [ref=e64]:
+        - heading "Salon" [level=3] [ref=e65]
+        - list [ref=e66]:
+          - listitem [ref=e67]:
+            - link "Úvod" [ref=e68] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e69]:
+            - link "O mně" [ref=e70] [cursor=pointer]:
+              - /url: /o-mne
+          - listitem [ref=e71]:
+            - link "Kontakt" [ref=e72] [cursor=pointer]:
+              - /url: /kontakt
+          - listitem [ref=e73]:
+            - link "E-shop" [ref=e74] [cursor=pointer]:
+              - /url: /eshop/products
+        - generic [ref=e75]:
+          - link "Facebook" [ref=e76] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e77]
+          - link "Instagram" [ref=e79] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e80]
+    - generic [ref=e84]:
+      - paragraph [ref=e85]: Lucie Kováříková · © 2026
+      - generic [ref=e86]:
+        - link "Zpracování osobních údajů" [ref=e87] [cursor=pointer]:
+          - /url: /gdpr
+        - link "Obchodní podmínky" [ref=e88] [cursor=pointer]:
+          - /url: /obchodni-podminky

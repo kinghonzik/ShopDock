@@ -6,6 +6,7 @@ const isMenuOpen = ref(false)
 const isScrolled = ref(false)
 const { cart, ensureLoaded } = useStorefrontCart()
 const wishlist = useStorefrontWishlist()
+const cartDrawer = useCartDrawer()
 
 onMounted(() => {
   void ensureLoaded()
@@ -53,6 +54,18 @@ function isActive(target: string) {
         </NuxtLink>
       </nav>
 
+      <button
+        :aria-expanded="isMenuOpen"
+        aria-label="Menu"
+        class="site-header__toggle"
+        type="button"
+        @click="isMenuOpen = !isMenuOpen"
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
       <div class="site-actions">
         <NuxtLink
           aria-label="Oblíbené"
@@ -66,11 +79,12 @@ function isActive(target: string) {
           <span v-if="wishlist.count" class="site-icon__badge">{{ wishlist.count }}</span>
         </NuxtLink>
 
-        <NuxtLink
+        <button
           aria-label="Košík"
-          :class="{ 'is-active': isActive('/kosik') }"
-          class="site-icon"
-          to="/kosik"
+          :class="{ 'is-active': isActive('/kosik') || isActive('/pokladna') }"
+          class="site-icon site-icon--button"
+          type="button"
+          @click="cartDrawer.open()"
         >
           <svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="22">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
@@ -78,18 +92,6 @@ function isActive(target: string) {
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
           <span v-if="cart.item_count" class="site-icon__badge">{{ cart.item_count }}</span>
-        </NuxtLink>
-
-        <button
-          :aria-expanded="isMenuOpen"
-          aria-label="Menu"
-          class="site-header__toggle"
-          type="button"
-          @click="isMenuOpen = !isMenuOpen"
-        >
-          <span />
-          <span />
-          <span />
         </button>
       </div>
     </div>
@@ -180,6 +182,7 @@ function isActive(target: string) {
   text-transform: uppercase;
   color: var(--color-ink-soft);
   padding: 0.5rem 0;
+  white-space: nowrap;
   transition: color 0.22s var(--ease);
 }
 
@@ -223,6 +226,12 @@ function isActive(target: string) {
   transition: color 0.2s var(--ease);
 }
 
+.site-icon--button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
 .site-icon:hover,
 .site-icon.is-active {
   color: var(--color-accent-deep);
@@ -250,9 +259,10 @@ function isActive(target: string) {
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 4px;
-  width: 2.4rem;
-  height: 2.4rem;
+  align-items: center;
+  gap: 6px;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -260,14 +270,14 @@ function isActive(target: string) {
 
 .site-header__toggle span {
   display: block;
-  width: 1.3rem;
-  height: 1px;
+  width: 1.8rem;
+  height: 1.5px;
   background: var(--color-ink);
   transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
 }
 
 .site-header.is-open .site-header__toggle span:nth-child(1) {
-  transform: translateY(5px) rotate(45deg);
+  transform: translateY(7.5px) rotate(45deg);
 }
 
 .site-header.is-open .site-header__toggle span:nth-child(2) {
@@ -275,32 +285,29 @@ function isActive(target: string) {
 }
 
 .site-header.is-open .site-header__toggle span:nth-child(3) {
-  transform: translateY(-5px) rotate(-45deg);
+  transform: translateY(-7.5px) rotate(-45deg);
 }
 
-@media (max-width: 1100px) {
-  .site-nav {
-    gap: 1.3rem;
-  }
-
-  .site-nav__link {
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-  }
-
+@media (max-width: 1180px) {
   .site-brand__sub {
     display: none;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .site-header__inner {
+    position: relative;
     grid-template-columns: auto auto;
+    justify-content: space-between;
     gap: 1rem;
   }
 
   .site-header__toggle {
     display: inline-flex;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .site-nav {
@@ -309,7 +316,8 @@ function isActive(target: string) {
     left: 0;
     right: 0;
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
+    text-align: center;
     gap: 0;
     padding: 1.5rem 2rem 2rem;
     background: rgba(250, 247, 242, 0.98);
@@ -328,6 +336,7 @@ function isActive(target: string) {
   }
 
   .site-nav__link {
+    width: 100%;
     padding: 0.9rem 0;
     border-bottom: 1px solid var(--color-line);
     font-size: 0.82rem;

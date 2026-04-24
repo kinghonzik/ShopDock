@@ -10,6 +10,7 @@ const { data: settings } = await useStorefrontSettings()
 const cartStore = useStorefrontCart()
 const { cart } = cartStore
 const wishlist = useStorefrontWishlist()
+const cartDrawer = useCartDrawer()
 
 const { data: product, error } = await useAsyncData(
   () => `product-${route.params.slug}`,
@@ -20,7 +21,6 @@ const activeImage = ref<string | null>(null)
 const selectedVariantId = ref<number | null>(null)
 const quantity = ref(1)
 const addToCartPending = ref(false)
-const addToCartMessage = ref<string | null>(null)
 const addToCartError = ref<string | null>(null)
 
 onMounted(() => {
@@ -287,12 +287,11 @@ async function addToCart() {
   }
 
   addToCartPending.value = true
-  addToCartMessage.value = null
   addToCartError.value = null
 
   try {
     await cartStore.add(selectedVariant.value.id, Math.max(1, quantity.value || 1))
-    addToCartMessage.value = 'Produkt byl přidán do košíku.'
+    cartDrawer.open()
   } catch (error: any) {
     addToCartError.value = extractErrorMessage(error)
   } finally {
@@ -314,7 +313,6 @@ watchEffect(() => {
 })
 
 watch(selectedVariantId, () => {
-  addToCartMessage.value = null
   addToCartError.value = null
 })
 
@@ -458,10 +456,7 @@ useSeoMeta({
               variant="detail"
             />
 
-            <p v-if="addToCartMessage" class="detail-purchase__feedback detail-purchase__feedback--success">
-              {{ addToCartMessage }}
-            </p>
-            <p v-else-if="addToCartError" class="detail-purchase__feedback detail-purchase__feedback--error">
+            <p v-if="addToCartError" class="detail-purchase__feedback detail-purchase__feedback--error">
               {{ addToCartError }}
             </p>
 

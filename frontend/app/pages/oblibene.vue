@@ -78,100 +78,161 @@ useSeoMeta({
 </script>
 
 <template>
-  <article>
-    <section class="page-hero">
-      <div class="container">
-        <div class="page-hero__panel">
-          <span class="eyebrow">E-shop</span>
-          <h1 class="section-title">
-            Oblíbené
-          </h1>
-          <p class="lead wishlist-lead">
-            Produkty, ke kterým se chcete vrátit později. Zatím fungují lokálně jen v tomto zařízení.
-          </p>
-        </div>
+  <article class="wishlist-page">
+    <section class="service-hero">
+      <div class="container service-hero__inner">
+        <span class="eyebrow eyebrow--center">E-shop</span>
+        <h1 class="display-title service-hero__title">
+          Moje <em class="italic-accent">oblíbené</em>
+        </h1>
+        <p class="service-hero__tagline">
+          Produkty, ke kterým se chceš vrátit. Uloženo lokálně v tomto zařízení.
+        </p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container wishlist-layout">
-        <div class="wishlist-header">
-          <div>
-            <span class="eyebrow">Seznam</span>
-            <h2 class="section-title">
-              {{ productCountLabel }}
-            </h2>
-          </div>
-
-          <button
-            v-if="wishlistCount"
-            class="ghost-button"
-            type="button"
-            @click="clearWishlist"
-          >
-            Vymazat oblíbené
-          </button>
+    <section class="section wishlist-section">
+      <div class="container">
+        <div v-if="pending" class="wishlist-empty">
+          <p class="meta-text">
+            Načítám oblíbené produkty…
+          </p>
         </div>
 
-        <div v-if="pending" class="surface-card empty-state">
-          Načítám oblíbené produkty…
+        <div v-else-if="error" class="wishlist-empty">
+          <p class="meta-text">
+            {{ error }}
+          </p>
         </div>
 
-        <div v-else-if="error" class="surface-card empty-state">
-          {{ error }}
-        </div>
-
-        <div v-else-if="!wishlistCount" class="surface-card empty-state">
-          <p>Ještě tu nemáte žádný uložený produkt.</p>
-          <NuxtLink class="pill-button" to="/eshop/products">
-            Projít katalog
+        <div v-else-if="!wishlistCount" class="wishlist-empty">
+          <span class="eyebrow eyebrow--center">Prázdný seznam</span>
+          <h2 class="section-title">
+            Zatím je tu <em class="italic-accent">prázdno</em>
+          </h2>
+          <p class="lead">
+            Uloženým srdíčkem si odložíš produkt pro pozdější návrat.
+          </p>
+          <NuxtLink class="btn btn--primary" to="/eshop/products">
+            Do katalogu
           </NuxtLink>
         </div>
 
-        <div v-else-if="!products.length" class="surface-card empty-state">
-          Některé uložené produkty už nejsou dostupné.
+        <div v-else-if="!products.length" class="wishlist-empty">
+          <p class="meta-text">
+            Některé uložené produkty už nejsou dostupné.
+          </p>
         </div>
 
-        <div v-else class="wishlist-grid">
-          <ShopProductCard
-            v-for="product in products"
-            :key="product.id"
-            :mode="settings.catalogue.mode"
-            :product="product"
-          />
-        </div>
+        <template v-else>
+          <div class="wishlist-toolbar">
+            <span class="eyebrow">{{ productCountLabel }}</span>
+            <button
+              class="wishlist-clear"
+              type="button"
+              @click="clearWishlist"
+            >
+              Vymazat oblíbené
+            </button>
+          </div>
+
+          <div class="wishlist-grid">
+            <ShopProductCard
+              v-for="product in products"
+              :key="product.id"
+              :mode="settings.catalogue.mode"
+              :product="product"
+            />
+          </div>
+        </template>
       </div>
     </section>
   </article>
 </template>
 
 <style scoped>
-.wishlist-lead {
-  margin-top: 1rem;
-  max-width: 40rem;
+.service-hero {
+  padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2rem, 5vw, 3.5rem);
 }
 
-.wishlist-layout {
-  display: grid;
-  gap: 1.2rem;
-}
-
-.wishlist-header {
+.service-hero__inner {
   display: flex;
-  align-items: end;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.service-hero__title {
+  margin: 0;
+}
+
+.service-hero__tagline {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--color-ink-soft);
+  line-height: 1.6;
+}
+
+.wishlist-section {
+  padding-top: 0;
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.wishlist-toolbar {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.wishlist-clear {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+
+.wishlist-clear:hover {
+  color: var(--color-accent-deep);
 }
 
 .wishlist-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
+  gap: 1.4rem;
 }
 
-.empty-state {
-  padding: 2rem;
-  color: var(--color-muted);
+.wishlist-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+  padding: clamp(3rem, 6vw, 4.5rem) 1.5rem;
+}
+
+.wishlist-empty .section-title {
+  margin: 0;
+}
+
+.wishlist-empty .lead {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.wishlist-empty .btn {
+  margin-top: 0.4rem;
 }
 
 @media (max-width: 1120px) {
@@ -180,14 +241,14 @@ useSeoMeta({
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 640px) {
   .wishlist-grid {
     grid-template-columns: 1fr;
   }
 
-  .wishlist-header {
+  .wishlist-toolbar {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
   }
 }
 </style>

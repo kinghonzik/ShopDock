@@ -1,0 +1,199 @@
+- generic [ref=e3]:
+  - status [ref=e4]: Barva na obočí, 20ml | LK Kosmetika
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "LK Kosmetika Lucie Kováříková" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img [ref=e8]
+        - generic [ref=e9]:
+          - generic [ref=e10]: LK Kosmetika
+          - generic [ref=e11]: Lucie Kováříková
+      - navigation [ref=e12]:
+        - link "Úvod" [ref=e13] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e14] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e15] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e16] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e17] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e18] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e19] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e20] [cursor=pointer]:
+          - /url: /eshop/products
+      - generic [ref=e21]:
+        - link "Oblíbené" [ref=e22] [cursor=pointer]:
+          - /url: /oblibene
+          - img [ref=e23]
+          - generic [ref=e25]: "1"
+        - button "Košík" [ref=e26] [cursor=pointer]:
+          - img [ref=e27]
+  - main [ref=e30]:
+    - article [ref=e31]:
+      - generic [ref=e33]:
+        - button "Zpět" [ref=e34] [cursor=pointer]:
+          - generic [ref=e35]: ←
+          - generic [ref=e36]: Zpět
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - img "Barva na obočí, 20ml" [ref=e40]
+            - generic [ref=e41]:
+              - button "Barva na obočí, 20ml" [ref=e42] [cursor=pointer]:
+                - img "Barva na obočí, 20ml" [ref=e43]
+              - button "Barva na obočí, 20ml" [ref=e44] [cursor=pointer]:
+                - img "Barva na obočí, 20ml" [ref=e45]
+              - button "Barva na obočí, 20ml" [ref=e46] [cursor=pointer]:
+                - img "Barva na obočí, 20ml" [ref=e47]
+              - button "Barva na obočí, 20ml" [ref=e48] [cursor=pointer]:
+                - img "Barva na obočí, 20ml" [ref=e49]
+              - button "Barva na obočí, 20ml" [ref=e50] [cursor=pointer]:
+                - img "Barva na obočí, 20ml" [ref=e51]
+          - complementary [ref=e52]:
+            - paragraph [ref=e53]: Beautiful Brows
+            - heading "Barva na obočí, 20ml" [level=1] [ref=e54]
+            - generic [ref=e56]: Skladem 4 z 4 variant
+            - paragraph [ref=e59]: Na výběr různé druhy odstínů.
+            - generic [ref=e61]: 349 Kč
+            - generic [ref=e62]:
+              - generic [ref=e63]: Varianta
+              - generic [ref=e64]:
+                - button "světle hnědá Skladem 349 Kč" [ref=e65] [cursor=pointer]:
+                  - generic [ref=e66]:
+                    - generic [ref=e67]: světle hnědá
+                    - generic [ref=e68]: Skladem
+                  - generic [ref=e70]: 349 Kč
+                - button "tmavě hnědá Skladem 349 Kč" [ref=e71] [cursor=pointer]:
+                  - generic [ref=e72]:
+                    - generic [ref=e73]: tmavě hnědá
+                    - generic [ref=e74]: Skladem
+                  - generic [ref=e76]: 349 Kč
+                - button "intenzivní černá Skladem 349 Kč" [ref=e77] [cursor=pointer]:
+                  - generic [ref=e78]:
+                    - generic [ref=e79]: intenzivní černá
+                    - generic [ref=e80]: Skladem
+                  - generic [ref=e82]: 349 Kč
+                - button "modro-černá Skladem 349 Kč" [ref=e83] [cursor=pointer]:
+                  - generic [ref=e84]:
+                    - generic [ref=e85]: modro-černá
+                    - generic [ref=e86]: Skladem
+                  - generic [ref=e88]: 349 Kč
+            - generic [ref=e90]:
+              - generic [ref=e91]:
+                - generic [ref=e92]: Množství
+                - generic [ref=e93]:
+                  - button "Snížit množství" [disabled] [ref=e94]: −
+                  - spinbutton [ref=e95]: "1"
+                  - button "Zvýšit množství" [ref=e96] [cursor=pointer]: +
+              - button "Přidat do košíku" [ref=e97] [cursor=pointer]
+            - button "Přidat produkt Barva na obočí, 20ml do oblíbených" [ref=e98] [cursor=pointer]:
+              - img [ref=e99]
+              - generic [ref=e101]: Uložit do oblíbených
+            - generic [ref=e103]:
+              - term [ref=e104]: Značka
+              - definition [ref=e105]: Beautiful Brows
+        - generic [ref=e106]:
+          - generic [ref=e107]:
+            - generic [ref=e108]: Popis
+            - heading "O produktu" [level=2] [ref=e109]
+            - generic [ref=e110]:
+              - paragraph [ref=e111]:
+                - text: Intenzivní krémová barva na obočí
+                - strong [ref=e112]: odstín NATURAL
+                - text: (studený odstín) pro dosažení přirozené barvy obočí. Míchání spolu s 3% krémovým peroxidem.
+                - text: Barvy jsou určeny k profesionálnímu i domácímu použití. Vyvážená kombinace pečlivě vybraných pečujících složek, jako je lanolin, nebo slunečnicový olej zaručuje bezpečnou aplikaci, která jde ruku v ruce se současnými kosmetickými trendy v péči o obočí, řasy i pokožku.
+                - strong [ref=e113]: "Odstín doporučujeme pro:"
+                - text: všechny odstíny blond, zrz, světle hnědé vlasy.
+              - paragraph [ref=e114]:
+                - strong [ref=e115]:
+                  - emphasis [ref=e116]: Jak použít
+                - text: Podrobný návod je součástí každého balení. K aktivaci barvy je zapotřebí použít výhradně krémový aktivátor barvy s 3% peroxidem Beautiful Brows.
+              - paragraph [ref=e117]:
+                - strong [ref=e118]: Upozornění
+                - text: ": barva může způsobit alergické reakce, proto před prvním použitím proveďte test snášenlivosti. Při barvení používejte rukavice."
+                - strong [ref=e119]: Tento produkt není vhodný pro osoby mladší 16 let.
+              - paragraph [ref=e120]:
+                - strong [ref=e121]: "Nebarvěte si obočí pokud:"
+              - list [ref=e122]:
+                - listitem [ref=e123]: Máte vyrážku v obličeji, citlivou, podrážděnou nebo poraněnou pokožku.
+                - listitem [ref=e124]: Pokud jste prodělala v minulosti alergickou reakci v důsledku barvení řas nebo obočí.
+                - listitem [ref=e125]: Pokud jste prodělala v minulosti alergickou reakci na dočasné tetování hennou.
+          - generic [ref=e126]:
+            - generic [ref=e127]: Specifikace
+            - heading "Filtry a detaily" [level=2] [ref=e128]
+            - generic [ref=e129]:
+              - generic [ref=e130]:
+                - term [ref=e131]: Typ produktu
+                - definition [ref=e132]: Barva
+              - generic [ref=e133]:
+                - term [ref=e134]: Oblast použití
+                - definition [ref=e135]: Obočí
+  - contentinfo [ref=e136]:
+    - generic [ref=e137]:
+      - generic [ref=e138]:
+        - img "LK Kosmetika" [ref=e139]
+        - paragraph [ref=e140]:
+          - text: Kosmetický salon
+          - emphasis [ref=e141]: Lucie Kováříková
+      - generic [ref=e142]:
+        - heading "Kontakt" [level=3] [ref=e143]
+        - list [ref=e144]:
+          - listitem [ref=e145]:
+            - link "+420 731 481 191" [ref=e146] [cursor=pointer]:
+              - /url: tel:+420731481191
+          - listitem [ref=e147]:
+            - link "info@lkkosmetika.cz" [ref=e148] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+          - listitem [ref=e149]: Česká Bělá 122
+          - listitem [ref=e150]: PSČ 582 61
+          - listitem [ref=e151]: "IČ: 888 28 808"
+      - generic [ref=e152]:
+        - heading "Služby" [level=3] [ref=e153]
+        - list [ref=e154]:
+          - listitem [ref=e155]:
+            - link "Kosmetika" [ref=e156] [cursor=pointer]:
+              - /url: /kosmetika
+          - listitem [ref=e157]:
+            - link "Mezoterapie" [ref=e158] [cursor=pointer]:
+              - /url: /mezoterapie
+          - listitem [ref=e159]:
+            - link "Lash & Brow Bar" [ref=e160] [cursor=pointer]:
+              - /url: /brow-lash-bar
+          - listitem [ref=e161]:
+            - link "Depilace" [ref=e162] [cursor=pointer]:
+              - /url: /depilace
+          - listitem [ref=e163]:
+            - link "Pedikúra" [ref=e164] [cursor=pointer]:
+              - /url: /pedikura
+      - generic [ref=e165]:
+        - heading "Salon" [level=3] [ref=e166]
+        - list [ref=e167]:
+          - listitem [ref=e168]:
+            - link "Úvod" [ref=e169] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e170]:
+            - link "O mně" [ref=e171] [cursor=pointer]:
+              - /url: /o-mne
+          - listitem [ref=e172]:
+            - link "Kontakt" [ref=e173] [cursor=pointer]:
+              - /url: /kontakt
+          - listitem [ref=e174]:
+            - link "E-shop" [ref=e175] [cursor=pointer]:
+              - /url: /eshop/products
+        - generic [ref=e176]:
+          - link "Facebook" [ref=e177] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e178]
+          - link "Instagram" [ref=e180] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e181]
+    - generic [ref=e185]:
+      - paragraph [ref=e186]: Lucie Kováříková · © 2026
+      - generic [ref=e187]:
+        - link "Zpracování osobních údajů" [ref=e188] [cursor=pointer]:
+          - /url: /gdpr
+        - link "Obchodní podmínky" [ref=e189] [cursor=pointer]:
+          - /url: /obchodni-podminky

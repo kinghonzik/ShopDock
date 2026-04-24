@@ -7,5 +7,6 @@
       <NuxtPage />
     </main>
     <SiteFooter />
+    <ShopCartDrawer />
   </div>
 </template>

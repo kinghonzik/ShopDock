@@ -714,14 +714,25 @@ const visibleTiles = computed(() => homeTiles.filter(tile => tile.link !== '/ped
   }
 
   .welcome__image {
-    aspect-ratio: 16 / 11;
+    aspect-ratio: auto;
+    max-width: 28rem;
+    margin: 0 auto;
     order: -1;
+  }
+
+  .welcome__image img {
+    height: auto;
+    width: 100%;
   }
 }
 
 @media (max-width: 720px) {
   .hero {
     padding: 3rem 0 3rem;
+  }
+
+  .section--philosophy {
+    padding: 2.5rem 0;
   }
 
   .services__grid {

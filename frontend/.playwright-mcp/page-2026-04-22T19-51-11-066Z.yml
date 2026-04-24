@@ -1,0 +1,116 @@
+- generic [ref=e3]:
+  - status [ref=e4]: Oblíbené | LK Kosmetika
+  - banner [ref=e5]:
+    - generic [ref=e6]:
+      - link "LK Kosmetika Lucie Kováříková" [ref=e7] [cursor=pointer]:
+        - /url: /
+        - img [ref=e8]
+        - generic [ref=e9]:
+          - generic [ref=e10]: LK Kosmetika
+          - generic [ref=e11]: Lucie Kováříková
+      - navigation [ref=e12]:
+        - link "Úvod" [ref=e13] [cursor=pointer]:
+          - /url: /
+        - link "O mně" [ref=e14] [cursor=pointer]:
+          - /url: /o-mne
+        - link "Kosmetika" [ref=e15] [cursor=pointer]:
+          - /url: /kosmetika
+        - link "Mezoterapie" [ref=e16] [cursor=pointer]:
+          - /url: /mezoterapie
+        - link "Lash & Brow Bar" [ref=e17] [cursor=pointer]:
+          - /url: /brow-lash-bar
+        - link "Depilace" [ref=e18] [cursor=pointer]:
+          - /url: /depilace
+        - link "Kontakt" [ref=e19] [cursor=pointer]:
+          - /url: /kontakt
+        - link "E-shop" [ref=e20] [cursor=pointer]:
+          - /url: /eshop/products
+      - generic [ref=e21]:
+        - link "Oblíbené" [ref=e22] [cursor=pointer]:
+          - /url: /oblibene
+          - img [ref=e23]
+          - generic [ref=e25]: "0"
+        - button "Košík" [ref=e26] [cursor=pointer]:
+          - img [ref=e27]
+  - main [ref=e30]:
+    - article [ref=e31]:
+      - generic [ref=e33]:
+        - generic [ref=e34]: E-shop
+        - heading "Moje oblíbené" [level=1] [ref=e35]:
+          - text: Moje
+          - emphasis [ref=e36]: oblíbené
+        - paragraph [ref=e37]: Produkty, ke kterým se chceš vrátit. Uloženo lokálně v tomto zařízení.
+      - generic [ref=e40]:
+        - generic [ref=e41]: Prázdný seznam
+        - heading "Zatím je tu prázdno" [level=2] [ref=e42]:
+          - text: Zatím je tu
+          - emphasis [ref=e43]: prázdno
+        - paragraph [ref=e44]: Uloženým srdíčkem si odložíš produkt pro pozdější návrat.
+        - link "Do katalogu" [ref=e45] [cursor=pointer]:
+          - /url: /eshop/products
+  - contentinfo [ref=e46]:
+    - generic [ref=e47]:
+      - generic [ref=e48]:
+        - img "LK Kosmetika" [ref=e49]
+        - paragraph [ref=e50]:
+          - text: Kosmetický salon
+          - emphasis [ref=e51]: Lucie Kováříková
+      - generic [ref=e52]:
+        - heading "Kontakt" [level=3] [ref=e53]
+        - list [ref=e54]:
+          - listitem [ref=e55]:
+            - link "+420 731 481 191" [ref=e56] [cursor=pointer]:
+              - /url: tel:+420731481191
+          - listitem [ref=e57]:
+            - link "info@lkkosmetika.cz" [ref=e58] [cursor=pointer]:
+              - /url: mailto:info@lkkosmetika.cz
+          - listitem [ref=e59]: Česká Bělá 122
+          - listitem [ref=e60]: PSČ 582 61
+          - listitem [ref=e61]: "IČ: 888 28 808"
+      - generic [ref=e62]:
+        - heading "Služby" [level=3] [ref=e63]
+        - list [ref=e64]:
+          - listitem [ref=e65]:
+            - link "Kosmetika" [ref=e66] [cursor=pointer]:
+              - /url: /kosmetika
+          - listitem [ref=e67]:
+            - link "Mezoterapie" [ref=e68] [cursor=pointer]:
+              - /url: /mezoterapie
+          - listitem [ref=e69]:
+            - link "Lash & Brow Bar" [ref=e70] [cursor=pointer]:
+              - /url: /brow-lash-bar
+          - listitem [ref=e71]:
+            - link "Depilace" [ref=e72] [cursor=pointer]:
+              - /url: /depilace
+          - listitem [ref=e73]:
+            - link "Pedikúra" [ref=e74] [cursor=pointer]:
+              - /url: /pedikura
+      - generic [ref=e75]:
+        - heading "Salon" [level=3] [ref=e76]
+        - list [ref=e77]:
+          - listitem [ref=e78]:
+            - link "Úvod" [ref=e79] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e80]:
+            - link "O mně" [ref=e81] [cursor=pointer]:
+              - /url: /o-mne
+          - listitem [ref=e82]:
+            - link "Kontakt" [ref=e83] [cursor=pointer]:
+              - /url: /kontakt
+          - listitem [ref=e84]:
+            - link "E-shop" [ref=e85] [cursor=pointer]:
+              - /url: /eshop/products
+        - generic [ref=e86]:
+          - link "Facebook" [ref=e87] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e88]
+          - link "Instagram" [ref=e90] [cursor=pointer]:
+            - /url: https://www.facebook.com/Kosmetika-Pardubice-111444871170600
+            - img [ref=e91]
+    - generic [ref=e95]:
+      - paragraph [ref=e96]: Lucie Kováříková · © 2026
+      - generic [ref=e97]:
+        - link "Zpracování osobních údajů" [ref=e98] [cursor=pointer]:
+          - /url: /gdpr
+        - link "Obchodní podmínky" [ref=e99] [cursor=pointer]:
+          - /url: /obchodni-podminky

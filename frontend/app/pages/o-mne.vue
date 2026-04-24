@@ -342,7 +342,14 @@ const specializations = [
   }
 
   .about-intro__portrait {
-    aspect-ratio: 16 / 11;
+    aspect-ratio: auto;
+    max-width: 28rem;
+    margin: 0 auto;
+  }
+
+  .about-intro__portrait img {
+    height: auto;
+    width: 100%;
   }
 
   .about-skills__list {

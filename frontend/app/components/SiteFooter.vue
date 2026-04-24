@@ -264,16 +264,38 @@ const legalLinks = [
 @media (max-width: 600px) {
   .site-footer__inner {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.4rem;
+  }
+
+  .site-footer__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .site-footer__list {
+    justify-items: center;
+  }
+
+  .site-footer__muted {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .site-footer__socials {
+    justify-content: center;
   }
 
   .site-footer__bottom {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
   }
 
   .site-footer__legal {
-    justify-content: flex-start;
+    justify-content: center;
   }
 }
 </style>

@@ -14,7 +14,13 @@
       "Grep",
       "Bash(ls *)",
       "Bash(cat *)",
-      "Bash(dir *)"
+      "Bash(dir *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "mcp__playwright__browser_console_messages",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_click",
+      "Bash(curl -s http://localhost:3000/obchodni-podminky)",
+      "Bash(grep -oE 'legal-content content-html[^<]{0,50}.*')"
     ],
     "additionalDirectories": [
       "C:\\Web\\ShopDock"
