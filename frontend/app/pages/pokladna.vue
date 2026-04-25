@@ -304,7 +304,7 @@ onMounted(async () => {
   syncDefaultMethods()
 })
 
-useSeoMeta({
+useStorefrontSeo({
   title: 'Pokladna',
   description: 'Doprava, platba a dokončení objednávky.',
 })

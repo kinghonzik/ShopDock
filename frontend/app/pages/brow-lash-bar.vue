@@ -3,9 +3,10 @@ import { servicePages } from '~/data/presentation'
 
 const content = servicePages['brow-lash-bar']
 
-useSeoMeta({
+useStorefrontSeo({
   title: content.seoTitle,
   description: content.seoDescription,
+  image: '/img/lash-lifting.jpg',
 })
 </script>
 

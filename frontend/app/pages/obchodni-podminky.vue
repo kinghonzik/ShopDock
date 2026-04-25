@@ -2,7 +2,7 @@
 const api = useStorefrontApi()
 const { data: document } = await useAsyncData('document-conditions', () => api.getDocument('conditions'))
 
-useSeoMeta({
+useStorefrontSeo({
   title: 'Obchodní podmínky',
   description: 'Obchodní podmínky webu a e-shopu LK Kosmetika.',
 })

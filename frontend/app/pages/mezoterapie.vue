@@ -4,9 +4,10 @@ import { servicePages } from '~/data/presentation'
 const content = servicePages.mezoterapie
 
 
-useSeoMeta({
+useStorefrontSeo({
   title: content.seoTitle,
   description: content.seoDescription,
+  image: '/img/mezoterapie2.jpg',
 })
 </script>
 

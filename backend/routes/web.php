@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CheckoutController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Storefront\AuthController;
 use App\Http\Controllers\Storefront\PasswordResetController;
 use App\Http\Controllers\SwitchAdminLocaleController;
@@ -10,6 +11,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::redirect('/lunar', '/admin');
 Route::redirect('/lunar/login', '/admin/login');

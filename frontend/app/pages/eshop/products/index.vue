@@ -261,7 +261,7 @@ watch(
   },
 )
 
-useSeoMeta({
+useStorefrontSeo({
   title: 'E-shop',
   description: 'Kurátorovaný výběr domácí péče s filtrováním podle značky, produktové řady, účinku i typu produktu.',
 })

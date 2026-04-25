@@ -45,14 +45,17 @@ const fallbackSettings: StorefrontSettings = {
 
 export function useStorefrontSettings() {
   const api = useStorefrontApi()
+  const nuxtApp = useNuxtApp()
 
   return useAsyncData('store-settings', async () => {
-    try {
-      return await api.getStoreSettings()
-    } catch {
-      return fallbackSettings
-    }
+    const shared = (nuxtApp as any)._storeSettingsPromise as Promise<StorefrontSettings> | undefined
+    if (shared) return shared
+
+    const promise = api.getStoreSettings().catch(() => fallbackSettings)
+    ;(nuxtApp as any)._storeSettingsPromise = promise
+    return await promise
   }, {
     default: () => fallbackSettings,
+    dedupe: 'defer',
   })
 }

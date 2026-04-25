@@ -8,6 +8,14 @@ export default defineNuxtConfig({
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
     },
   },
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      failOnError: false,
+      ignore: ['/eshop/products'],
+    },
+  },
+  ssr: true,
   app: {
     head: {
       htmlAttrs: {
@@ -19,6 +27,8 @@ export default defineNuxtConfig({
       ],
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { property: 'og:site_name', content: 'LK Kosmetika' },
+        { property: 'og:locale', content: 'cs_CZ' },
       ],
     },
   },

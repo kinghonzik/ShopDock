@@ -1,0 +1,69 @@
+# LK Kosmetika — SPA fallback + caching pro statický Nuxt build
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS (odkomentovat na produkci)
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Backend Laravel pod /api — přesměrovat do api/public/
+  RewriteRule ^api$ api/public/ [L]
+  RewriteRule ^api/(.*)$ api/public/$1 [L]
+
+  # Backend sitemap (odkazovaný z robots.txt)
+  RewriteRule ^sitemap\.xml$ api/public/sitemap.xml [L]
+
+  # Existující soubor / složka — servírovat přímo
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Zkus <url>/index.html (pre-renderované stránky)
+  RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}/index.html -f
+  RewriteRule ^(.+)$ /$1/index.html [L]
+
+  # Fallback na SPA shell (nepre-renderované routes: detail produktu po buildu apod.)
+  RewriteRule ^ /200.html [L]
+</IfModule>
+
+# Komprese
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Cache hlavičky pro statické assety
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Nuxt hashované assety (_nuxt/*) — dlouhá cache, hash v názvu
+  <FilesMatch "\.(js|css|woff2?|ttf|eot|otf)$">
+    ExpiresDefault "access plus 1 year"
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Obrázky
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType image/x-icon "access plus 1 year"
+
+  # HTML — krátká cache, musí se revalidovat
+  <FilesMatch "\.html$">
+    ExpiresDefault "access plus 5 minutes"
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Bezpečnostní hlavičky
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Vlastní 404 (SPA fallback výše to obvykle zachytí, tohle je safety net)
+ErrorDocument 404 /200.html

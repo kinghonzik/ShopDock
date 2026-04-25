@@ -8,12 +8,20 @@ use App\Models\PaymentMethod;
 use App\Models\ShippingMethod;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class StorefrontSettingsController extends Controller
 {
     public function show(): JsonResponse
+    {
+        $payload = Cache::remember('storefront.settings.v1', 300, fn () => $this->buildPayload());
+
+        return response()->json(['data' => $payload]);
+    }
+
+    protected function buildPayload(): array
     {
         $settings = DB::table('legacy_settings')
             ->select(['key', 'value_type', 'value_text', 'value_json'])
@@ -24,8 +32,7 @@ class StorefrontSettingsController extends Controller
         $shippingOptions = $this->shippingOptions();
         $paymentOptions = $this->paymentOptions();
 
-        return response()->json([
-            'data' => [
+        return [
                 'social' => [
                     'facebook' => $this->setting($settings, 'linkFacebook'),
                     'instagram' => $this->setting($settings, 'linkInstagram'),
@@ -67,8 +74,7 @@ class StorefrontSettingsController extends Controller
                 'payment_methods' => $paymentOptions,
                 'shipping_options' => $shippingOptions,
                 'payment_options' => $paymentOptions,
-            ],
-        ]);
+        ];
     }
 
     protected function shippingOptions(): array

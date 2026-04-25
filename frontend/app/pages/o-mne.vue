@@ -1,7 +1,8 @@
 <script setup lang="ts">
-useSeoMeta({
+useStorefrontSeo({
   title: 'O mně',
   description: 'Lucie Kováříková a její profesní cesta, vzdělávání a zaměření salonu.',
+  type: 'article',
 })
 
 const specializations = [

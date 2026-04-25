@@ -20,7 +20,15 @@
       "mcp__playwright__browser_snapshot",
       "mcp__playwright__browser_click",
       "Bash(curl -s http://localhost:3000/obchodni-podminky)",
-      "Bash(grep -oE 'legal-content content-html[^<]{0,50}.*')"
+      "Bash(grep -oE 'legal-content content-html[^<]{0,50}.*')",
+      "Bash(curl *)",
+      "Bash(ssh *)",
+      "Bash(docker exec *)",
+      "Bash(docker cp *)",
+      "Bash(tar tzf *)",
+      "Bash(scp *)",
+      "Bash(rm -rf .output)",
+      "Bash(NUXT_PUBLIC_SITE_URL=https://new.lkkosmetika.cz NUXT_PUBLIC_API_BASE_URL=https://new.lkkosmetika.cz/api npx nuxi generate)"
     ],
     "additionalDirectories": [
       "C:\\Web\\ShopDock"

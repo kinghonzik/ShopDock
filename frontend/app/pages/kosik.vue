@@ -88,7 +88,7 @@ onMounted(() => {
   void ensureLoaded()
 })
 
-useSeoMeta({
+useStorefrontSeo({
   title: 'Košík',
   description: 'Přehled vybraných produktů před dokončením objednávky.',
 })

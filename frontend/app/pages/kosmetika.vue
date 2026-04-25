@@ -3,9 +3,10 @@ import { servicePages } from '~/data/presentation'
 
 const content = servicePages.kosmetika
 
-useSeoMeta({
+useStorefrontSeo({
   title: content.seoTitle,
   description: content.seoDescription,
+  image: '/img/zakladni-kosmeticke-osetreni.jpg',
 })
 </script>
 

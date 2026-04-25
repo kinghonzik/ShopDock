@@ -71,7 +71,7 @@ watch(() => wishlist.slugs.value.join('|'), async () => {
   await loadWishlistProducts()
 })
 
-useSeoMeta({
+useStorefrontSeo({
   title: 'Oblíbené',
   description: 'Produkty uložené pro pozdější návrat.',
 })

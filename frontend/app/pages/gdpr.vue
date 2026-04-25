@@ -2,7 +2,7 @@
 const api = useStorefrontApi()
 const { data: document } = await useAsyncData('document-gdpr', () => api.getDocument('gdpr'))
 
-useSeoMeta({
+useStorefrontSeo({
   title: 'GDPR',
   description: 'Zásady zpracování osobních údajů a ochrany soukromí.',
 })

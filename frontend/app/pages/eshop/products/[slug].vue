@@ -316,9 +316,11 @@ watch(selectedVariantId, () => {
   addToCartError.value = null
 })
 
-useSeoMeta({
+useStorefrontSeo({
   title: () => product.value?.seo.title || product.value?.name || settings.value.seo.default_title || 'Produkt',
   description: () => product.value?.seo.description || stripHtml(product.value?.short_description) || settings.value.seo.default_description || 'Detail produktu',
+  image: () => product.value?.thumbnail_url || undefined,
+  type: 'product',
 })
 </script>
 

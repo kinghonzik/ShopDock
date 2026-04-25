@@ -27,7 +27,7 @@ const mapLink = computed(() => `https://www.openstreetmap.org/?mlat=${mapLat}&ml
 // const mapEmbedSrc = computed(() => `https://maps.google.com/maps?hl=cs&q=${mapLat},${mapLng}&z=15&output=embed`)
 // const mapLink = computed(() => `https://www.google.com/maps/search/?api=1&query=${mapLat},${mapLng}`)
 
-useSeoMeta({
+useStorefrontSeo({
   title: 'Kontakt',
   description: 'Kontaktní údaje a adresa salonu LK Kosmetika v České Bělé.',
 })

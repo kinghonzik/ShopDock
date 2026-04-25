@@ -3,7 +3,7 @@ import { servicePages } from '~/data/presentation'
 
 const content = servicePages.pedikura
 
-useSeoMeta({
+useStorefrontSeo({
   title: content.seoTitle,
   description: content.seoDescription,
 })

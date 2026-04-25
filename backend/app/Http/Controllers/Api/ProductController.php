@@ -9,8 +9,10 @@ use App\Models\Badge;
 use App\Models\FilterGroup;
 use App\Models\FilterValue;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Lunar\Models\Brand;
 use Lunar\Models\Channel;
@@ -23,33 +25,39 @@ use Lunar\Models\ProductVariant;
 
 class ProductController extends Controller
 {
-    public function index(Request $request): AnonymousResourceCollection
+    public function index(Request $request): JsonResponse
     {
-        $catalogueProductIds = $this->catalogueProductIds();
-        $query = $this->applyFilters($this->catalogueQuery(), $request);
-        $matchedProductIds = $this->matchedProductIds(clone $query);
+        $cacheKey = 'products.index.v1.' . md5((string) $request->getQueryString());
 
-        $products = $this->applySorting($query, $request)
-            ->paginate($this->perPage($request))
-            ->withQueryString();
+        $payload = Cache::remember($cacheKey, 300, function () use ($request) {
+            $catalogueProductIds = $this->catalogueProductIds();
+            $query = $this->applyFilters($this->catalogueQuery(), $request);
+            $matchedProductIds = $this->matchedProductIds(clone $query);
 
-        return ProductListResource::collection($products)->additional([
-            'store' => [
-                'currency' => Currency::getDefault()?->code,
-                'language' => Language::getDefault()?->code,
-            ],
-            'selected' => [
-                'availability' => $this->selectedAvailability($request),
-                'badges' => $this->selectedBadgeHandles($request),
-                'brands' => $this->selectedBrandSlugs($request),
-                'collections' => $this->selectedCollectionSlugs($request),
-                'filters' => $this->selectedFilterHandles($request),
-                'price_max' => $this->selectedMaxPrice($request),
-                'price_min' => $this->selectedMinPrice($request),
-                'sort' => $this->selectedSort($request),
-            ],
-            'facets' => $this->buildFacets($matchedProductIds, $catalogueProductIds),
-        ]);
+            $products = $this->applySorting($query, $request)
+                ->paginate($this->perPage($request))
+                ->withQueryString();
+
+            return ProductListResource::collection($products)->additional([
+                'store' => [
+                    'currency' => Currency::getDefault()?->code,
+                    'language' => Language::getDefault()?->code,
+                ],
+                'selected' => [
+                    'availability' => $this->selectedAvailability($request),
+                    'badges' => $this->selectedBadgeHandles($request),
+                    'brands' => $this->selectedBrandSlugs($request),
+                    'collections' => $this->selectedCollectionSlugs($request),
+                    'filters' => $this->selectedFilterHandles($request),
+                    'price_max' => $this->selectedMaxPrice($request),
+                    'price_min' => $this->selectedMinPrice($request),
+                    'sort' => $this->selectedSort($request),
+                ],
+                'facets' => $this->buildFacets($matchedProductIds, $catalogueProductIds),
+            ])->response($request)->getData(true);
+        });
+
+        return response()->json($payload);
     }
 
     public function show(string $slug): ProductDetailResource

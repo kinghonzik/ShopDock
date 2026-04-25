@@ -70,9 +70,9 @@ watch(activeGalleryIndex, (value) => {
   document.body.style.overflow = value === null ? '' : 'hidden'
 })
 
-useSeoMeta({
-  title: settings.value.seo.default_title || 'LK Kosmetika',
-  description: settings.value.seo.default_description || 'Kosmetický salon Lucie Kováříkové v České Bělé — kosmetika, mezoterapie, lash & brow bar, depilace a pedikúra.',
+useStorefrontSeo({
+  title: () => settings.value.seo.default_title || 'LK Kosmetika',
+  description: () => settings.value.seo.default_description || 'Kosmetický salon Lucie Kováříkové v České Bělé — kosmetika, mezoterapie, lash & brow bar, depilace a pedikúra.',
 })
 
 const tileImages: Record<string, string> = {
