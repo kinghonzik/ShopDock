@@ -12,7 +12,45 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       failOnError: false,
-      ignore: ['/eshop/products'],
+    },
+  },
+  hooks: {
+    async 'nitro:config'(nitroConfig) {
+      if (process.env.NUXT_DISABLE_PRERENDER_CATALOG === '1') {
+        return
+      }
+
+      const apiBase = (process.env.NUXT_PUBLIC_API_BASE_URL ?? 'http://localhost:8080/api').replace(/\/+$/, '')
+
+      try {
+        const response = await fetch(`${apiBase}/storefront/catalog`)
+        if (!response.ok) {
+          throw new Error(`Catalog fetch failed: ${response.status}`)
+        }
+        const payload = await response.json() as { data?: Array<{ slug?: string | null }> }
+
+        const fs = await import('node:fs/promises')
+        const path = await import('node:path')
+        const { fileURLToPath } = await import('node:url')
+        const here = path.dirname(fileURLToPath(import.meta.url))
+        const targetPath = path.join(here, 'public', 'storefront-catalog.json')
+        await fs.writeFile(targetPath, JSON.stringify(payload), 'utf8')
+
+        const slugRoutes = (payload.data ?? [])
+          .map(item => item?.slug ? `/eshop/products/${item.slug}` : null)
+          .filter((route): route is string => Boolean(route))
+
+        nitroConfig.prerender = nitroConfig.prerender ?? {}
+        nitroConfig.prerender.routes = [
+          ...(nitroConfig.prerender.routes ?? []),
+          '/eshop/products',
+          ...slugRoutes,
+        ]
+
+        console.info(`[prerender] wrote catalog snapshot and queued ${slugRoutes.length} product detail routes`)
+      } catch (error) {
+        console.warn('[prerender] catalog fetch failed, skipping product slug prerender:', error)
+      }
     },
   },
   ssr: true,

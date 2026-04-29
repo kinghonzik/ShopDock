@@ -154,6 +154,25 @@ class StoreConfigurationPage extends Page implements HasForms
                             ->label(__('shopdock.admin.store_configuration.fields.info_message'))
                             ->rows(4)
                             ->columnSpanFull(),
+                        Forms\Components\ToggleButtons::make('catalog_source')
+                            ->label(__('shopdock.admin.store_configuration.fields.catalog_source'))
+                            ->inline()
+                            ->options([
+                                LegacySetting::SOURCE_LIVE => __('shopdock.admin.catalog_source.live'),
+                                LegacySetting::SOURCE_STATIC => __('shopdock.admin.catalog_source.static'),
+                            ])
+                            ->colors([
+                                LegacySetting::SOURCE_LIVE => 'warning',
+                                LegacySetting::SOURCE_STATIC => 'success',
+                            ])
+                            ->icons([
+                                LegacySetting::SOURCE_LIVE => 'heroicon-o-bolt',
+                                LegacySetting::SOURCE_STATIC => 'heroicon-o-archive-box',
+                            ])
+                            ->default(LegacySetting::SOURCE_LIVE)
+                            ->required()
+                            ->helperText(__('shopdock.admin.store_configuration.fields.catalog_source_help'))
+                            ->columnSpanFull(),
                     ]),
                 Forms\Components\Section::make(__('shopdock.admin.store_configuration.sections.seo'))
                     ->schema([
@@ -175,6 +194,7 @@ class StoreConfigurationPage extends Page implements HasForms
         $state = $this->form->getState();
 
         LegacySetting::setStoreMode((string) ($state['store_mode'] ?? LegacySetting::MODE_CATALOG));
+        LegacySetting::setCatalogSource((string) ($state['catalog_source'] ?? LegacySetting::SOURCE_LIVE));
 
         $settings = [
             'companyName' => $state['company_name'] ?? null,
@@ -214,6 +234,7 @@ class StoreConfigurationPage extends Page implements HasForms
     {
         return [
             'store_mode' => LegacySetting::currentStoreMode(),
+            'catalog_source' => LegacySetting::currentCatalogSource(),
             'company_name' => LegacySetting::getValue('companyName'),
             'company_legal_name' => LegacySetting::getValue('companyLegalName'),
             'company_ico' => LegacySetting::getValue('companyIco'),

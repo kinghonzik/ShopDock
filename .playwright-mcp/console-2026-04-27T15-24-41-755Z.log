@@ -1,0 +1,13 @@
+[     641ms] [ERROR] Access to fetch at 'http://localhost:8080/api/cart' from origin 'http://localhost:3504' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:3504/eshop/products:0
+[     641ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8080/api/cart:0
+[     867ms] [ERROR] Access to fetch at 'http://localhost:8080/api/cart' from origin 'http://localhost:3504' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:3504/eshop/products:0
+[     867ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8080/api/cart:0
+[     858ms] FetchError: [GET] "http://localhost:8080/api/cart": <no response> Failed to fetch
+    at async s (http://localhost:3504/_nuxt/BrGLOIbG.js:4:65111)
+    at async i (http://localhost:3504/_nuxt/BrGLOIbG.js:4:65854)
+    at async r (http://localhost:3504/_nuxt/BrGLOIbG.js:7:31410)
+    at async f (http://localhost:3504/_nuxt/BrGLOIbG.js:7:31705)
+    at async o (http://localhost:3504/_nuxt/BrGLOIbG.js:7:31799)
+    at async Object.getCart (http://localhost:3504/_nuxt/BrGLOIbG.js:7:32862)
+    at async o (http://localhost:3504/_nuxt/BrGLOIbG.js:7:33789)
+    at async s (http://localhost:3504/_nuxt/BrGLOIbG.js:7:33936)

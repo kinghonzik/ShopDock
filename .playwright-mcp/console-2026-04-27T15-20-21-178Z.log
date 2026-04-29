@@ -1,0 +1,17 @@
+[     685ms] [ERROR] Access to fetch at 'http://localhost:8080/api/cart' from origin 'http://localhost:3502' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:3502/eshop/products:0
+[     685ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8080/api/cart:0
+[    1013ms] [ERROR] Access to fetch at 'http://localhost:8080/api/cart' from origin 'http://localhost:3502' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:3502/eshop/products:0
+[    1013ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8080/api/cart:0
+[    1006ms] FetchError: [GET] "http://localhost:8080/api/cart": <no response> Failed to fetch
+    at async s (http://localhost:3502/_nuxt/CEXXTyWh.js:4:65111)
+    at async i (http://localhost:3502/_nuxt/CEXXTyWh.js:4:65854)
+    at async r (http://localhost:3502/_nuxt/CEXXTyWh.js:7:31410)
+    at async f (http://localhost:3502/_nuxt/CEXXTyWh.js:7:31705)
+    at async o (http://localhost:3502/_nuxt/CEXXTyWh.js:7:31799)
+    at async Object.getCart (http://localhost:3502/_nuxt/CEXXTyWh.js:7:32862)
+    at async o (http://localhost:3502/_nuxt/CEXXTyWh.js:7:33789)
+    at async s (http://localhost:3502/_nuxt/CEXXTyWh.js:7:33936)
+[   11603ms] [ERROR] Access to fetch at 'http://localhost:8080/api/products?page=1&per_page=30&sort=recommended&brands%5B%5D=naobay' from origin 'http://localhost:3502' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:3502/eshop/products?brands=naobay:0
+[   11603ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8080/api/products?page=1&per_page=30&sort=recommended&brands%5B%5D=naobay:0
+[   11826ms] [ERROR] Access to fetch at 'http://localhost:8080/api/products?page=1&per_page=30&sort=recommended&brands%5B%5D=naobay' from origin 'http://localhost:3502' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:3502/eshop/products?brands=naobay:0
+[   11826ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8080/api/products?page=1&per_page=30&sort=recommended&brands%5B%5D=naobay:0

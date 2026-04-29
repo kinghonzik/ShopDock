@@ -19,7 +19,7 @@ const mapEmbedSrc = computed(() => {
   const right = mapLng + mapBboxDelta
   const top = mapLat + mapBboxDelta
   const bottom = mapLat - mapBboxDelta
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${left}%2C${bottom}%2C${right}%2C${top}&layer=mapnik`
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${left}%2C${bottom}%2C${right}%2C${top}&layer=mapnik&marker=${mapLat}%2C${mapLng}`
 })
 const mapLink = computed(() => `https://www.openstreetmap.org/?mlat=${mapLat}&mlon=${mapLng}#map=17/${mapLat}/${mapLng}`)
 
@@ -98,21 +98,6 @@ useStorefrontSeo({
               referrerpolicy="no-referrer-when-downgrade"
               title="Mapa LK Kosmetika"
             />
-            <svg
-              aria-hidden="true"
-              class="contact-map__pin"
-              fill="none"
-              height="44"
-              viewBox="0 0 24 32"
-              width="32"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12 0C5.37 0 0 5.2 0 11.6 0 20.3 12 32 12 32s12-11.7 12-20.4C24 5.2 18.63 0 12 0z"
-                fill="#d6342a"
-              />
-              <circle cx="12" cy="11.6" fill="#fff" r="4.4" />
-            </svg>
           </div>
         </div>
       </div>
@@ -246,16 +231,6 @@ useStorefrontSeo({
   width: 100%;
   height: 28rem;
   border: 0;
-}
-
-.contact-map__pin {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, calc(-100% + 4px));
-  pointer-events: none;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
-  z-index: 2;
 }
 
 @media (max-width: 960px) {

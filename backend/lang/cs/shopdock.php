@@ -34,6 +34,10 @@ return [
             'catalog' => 'Katalog',
             'shop' => 'E-shop',
         ],
+        'catalog_source' => [
+            'live' => 'Zive z API',
+            'static' => 'Staticky build',
+        ],
         'store_configuration' => [
             'title' => 'Konfigurace obchodu',
             'navigation_label' => 'Konfigurace obchodu',
@@ -69,6 +73,8 @@ return [
                 'store_mode' => 'Rezim webu',
                 'store_mode_help' => 'Katalog skryje objednavkove flow. E-shop povoli nakupni a objednavkove kroky na frontendu.',
                 'info_message' => 'Informacni zprava pro storefront',
+                'catalog_source' => 'Zdroj dat katalogu',
+                'catalog_source_help' => 'Zive volá API na kazdy request (vzdy aktualni, pomalejsi). Staticky pouzije bundled data z buildu (rychle, do dalsiho rebuildu zmrazene).',
                 'default_meta_title' => 'Vychozi meta titulek',
                 'default_meta_description' => 'Vychozi meta popis',
             ],

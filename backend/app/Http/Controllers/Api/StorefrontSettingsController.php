@@ -65,6 +65,7 @@ class StorefrontSettingsController extends Controller
                     'mode' => LegacySetting::currentStoreMode(),
                     'new_orders_allowed' => LegacySetting::currentStoreMode() === LegacySetting::MODE_SHOP,
                     'info_message' => $this->setting($settings, 'infoMsg'),
+                    'source' => LegacySetting::currentCatalogSource(),
                 ],
                 'seo' => [
                     'default_title' => $this->setting($settings, 'defaultMetaTitle') ?: $this->setting($settings, 'companyName'),

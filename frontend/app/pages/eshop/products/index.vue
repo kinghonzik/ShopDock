@@ -1,11 +1,17 @@
 <script setup lang="ts">
 import type { ProductListResponse } from '~/types/storefront'
 import { displayBrandName, displayGroupName, displayValueName } from '~/utils/storefrontDisplay'
+import { applyClientCatalog } from '~/utils/clientCatalog'
 
 const route = useRoute()
 const router = useRouter()
 const api = useStorefrontApi()
 const { data: settings } = await useStorefrontSettings()
+const stock = useStock()
+
+const isStaticMode = computed(() => settings.value.catalogue.source === 'static')
+
+const { data: catalogPayload } = await useStaticCatalog()
 
 const sortOptions = [
   { value: 'recommended', label: 'Doporučené' },
@@ -96,12 +102,53 @@ const requestOptions = computed(() => ({
   minPrice: selected.value.minPrice,
 }))
 
-const { data, pending, error } = await useAsyncData<ProductListResponse>(
-  'products-list',
-  () => api.getProducts(requestOptions.value),
-  {
-    watch: [requestOptions],
+const {
+  data: liveData,
+  pending: livePending,
+  error: liveError,
+} = await useAsyncData<ProductListResponse | null>(
+  'products-list-live',
+  async () => {
+    if (isStaticMode.value) return null
+    return await api.getProducts(requestOptions.value)
   },
+  { watch: [requestOptions, isStaticMode] },
+)
+
+const staticData = computed<ProductListResponse | null>(() => {
+  if (!isStaticMode.value || !catalogPayload.value) return null
+  return applyClientCatalog(catalogPayload.value, requestOptions.value)
+})
+
+const data = computed<ProductListResponse | null>(() =>
+  isStaticMode.value ? staticData.value : liveData.value,
+)
+
+const pending = computed(() => (isStaticMode.value ? !catalogPayload.value?.data?.length : livePending.value))
+const error = computed(() => (isStaticMode.value ? null : liveError.value))
+
+watch(
+  () => data.value?.data?.map(item => item.id).join(','),
+  async () => {
+    if (!import.meta.client) return
+    if (!isStaticMode.value) return
+    const products = data.value?.data
+    if (!products?.length) return
+
+    const ids = products.map(item => item.id).filter((id): id is number => Number.isFinite(id))
+    if (!ids.length) return
+
+    await stock.refresh({ products: ids })
+
+    for (const product of products) {
+      const fresh = stock.getProduct(product.id)
+      if (fresh && product.primary_variant) {
+        product.primary_variant.stock_status = fresh.status
+        product.primary_variant.available_quantity = fresh.qty
+      }
+    }
+  },
+  { flush: 'post' },
 )
 
 const productsSection = ref<HTMLElement | null>(null)

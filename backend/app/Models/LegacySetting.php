@@ -13,9 +13,15 @@ class LegacySetting extends Model
 
     public const KEY_NEW_ORDERS_ALLOWED = 'newOrdersAllowed';
 
+    public const KEY_CATALOG_SOURCE = 'catalogSource';
+
     public const MODE_CATALOG = 'catalog';
 
     public const MODE_SHOP = 'shop';
+
+    public const SOURCE_STATIC = 'static';
+
+    public const SOURCE_LIVE = 'live';
 
     protected $table = 'legacy_settings';
 
@@ -53,6 +59,24 @@ class LegacySetting extends Model
 
         static::putValue(static::KEY_STORE_MODE, $mode);
         static::putValue(static::KEY_NEW_ORDERS_ALLOWED, $mode === static::MODE_SHOP);
+    }
+
+    public static function currentCatalogSource(): string
+    {
+        $source = static::getValue(static::KEY_CATALOG_SOURCE);
+
+        return in_array($source, [static::SOURCE_STATIC, static::SOURCE_LIVE], true)
+            ? $source
+            : static::SOURCE_LIVE;
+    }
+
+    public static function setCatalogSource(string $source): void
+    {
+        if (! in_array($source, [static::SOURCE_STATIC, static::SOURCE_LIVE], true)) {
+            return;
+        }
+
+        static::putValue(static::KEY_CATALOG_SOURCE, $source);
     }
 
     public static function getValue(string $key, mixed $default = null): mixed

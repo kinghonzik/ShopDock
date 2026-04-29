@@ -34,6 +34,7 @@ const fallbackSettings: StorefrontSettings = {
     mode: 'catalog',
     new_orders_allowed: false,
     info_message: null,
+    source: 'static',
   },
   seo: {
     default_title: 'LK Kosmetika',

@@ -28,7 +28,22 @@
       "Bash(tar tzf *)",
       "Bash(scp *)",
       "Bash(rm -rf .output)",
-      "Bash(NUXT_PUBLIC_SITE_URL=https://new.lkkosmetika.cz NUXT_PUBLIC_API_BASE_URL=https://new.lkkosmetika.cz/api npx nuxi generate)"
+      "Bash(NUXT_PUBLIC_SITE_URL=https://new.lkkosmetika.cz NUXT_PUBLIC_API_BASE_URL=https://new.lkkosmetika.cz/api npx nuxi generate)",
+      "Bash(php -l app/Http/Controllers/Api/ProductController.php)",
+      "Bash(php -l app/Http/Controllers/Api/StorefrontCatalogController.php)",
+      "Bash(php -l app/Http/Controllers/Api/StockController.php)",
+      "Bash(php -l app/Http/Controllers/Api/Concerns/BuildsCatalogFacets.php)",
+      "Bash(php -l routes/api.php)",
+      "Bash(php -l app/Http/Controllers/Api/StorefrontSettingsController.php)",
+      "Bash(php -l app/Filament/Pages/StoreConfigurationPage.php)",
+      "Bash(php -l app/Models/LegacySetting.php)",
+      "Bash(php -l lang/cs/shopdock.php)",
+      "Bash(php -l lang/en/shopdock.php)",
+      "Bash(docker compose *)",
+      "Read(//c/c/Web/ShopDock/frontend/**)",
+      "Bash(NUXT_PUBLIC_API_BASE_URL=http://localhost:8080/api npx nuxt generate)",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('data',{}\\).get\\('catalogue',{}\\), indent=2\\)\\)\")",
+      "Bash(git diff *)"
     ],
     "additionalDirectories": [
       "C:\\Web\\ShopDock"

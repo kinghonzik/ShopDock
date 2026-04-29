@@ -283,6 +283,7 @@ export interface StorefrontSettings {
     mode: 'catalog' | 'shop'
     new_orders_allowed: boolean
     info_message: string | null
+    source: 'static' | 'live'
   }
   seo: {
     default_title: string | null

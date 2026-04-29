@@ -1,0 +1,12 @@
+[    1885ms] [LOG] %cssr:success%c Vite server hmr 14 files 
+      background: #2ecc71;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      in 0.78ms 
+  at vite_node_entry_default (/node_modules/@nuxt/vite-builder/dist/vite-node-entry.mjs)
+  at process.processTicksAndRejections (node:internal/process/task_queues)
+  at async Object.renderToString (/node_modules/vue-bundle-renderer/dist/runtime.mjs)
+ @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/consola/dist/browser.mjs?v=a8725c50:47
+[    1893ms] [INFO] <Suspense> is an experimental feature and its API will likely change. @ http://localhost:3000/_nuxt/@fs/C:/Web/ShopDock/frontend/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=a8725c50:7232

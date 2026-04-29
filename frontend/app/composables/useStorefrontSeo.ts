@@ -7,7 +7,7 @@ type SeoInput = {
   type?: 'website' | 'article' | 'product'
 }
 
-const DEFAULT_IMAGE = '/img/o-me.jpg'
+const DEFAULT_IMAGE = '/logo-dark.png'
 
 export function useStorefrontSeo(input: SeoInput) {
   const config = useRuntimeConfig()

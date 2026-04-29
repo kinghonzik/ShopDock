@@ -1,0 +1,11 @@
+[      64ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:3500/_nuxt/BhK1yjkY.js:0
+[      67ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:3500/eshop/products/_payload.json?c219f917-c1f8-40e5-afd0-40959a374a74:0
+[    2401ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3500/_nuxt/CX9p1iO2.js:0
+[    2402ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3500/_nuxt/CzdwlncS.js:0
+[    2402ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3500/_nuxt/CW9gkgKa.js:0
+[    2402ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3500/_nuxt/DA98MC7i.js:0
+[    2402ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3500/_nuxt/BbmHCbp6.js:0
+[    2432ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3500/logo-dark.png:0
+[    4761ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3500/logo-light.png:0
+[    7111ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3500/favicon.ico:0
+[   10122ms] [WARNING] The resource http://localhost:3500/eshop/products/_payload.json?c219f917-c1f8-40e5-afd0-40959a374a74 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3500/eshop/products:0

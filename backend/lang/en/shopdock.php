@@ -34,6 +34,10 @@ return [
             'catalog' => 'Catalog',
             'shop' => 'Shop',
         ],
+        'catalog_source' => [
+            'live' => 'Live API',
+            'static' => 'Static build',
+        ],
         'store_configuration' => [
             'title' => 'Store configuration',
             'navigation_label' => 'Store configuration',
@@ -69,6 +73,8 @@ return [
                 'store_mode' => 'Site mode',
                 'store_mode_help' => 'Catalog mode hides ordering flow. Shop mode enables shopping and checkout flows on the storefront.',
                 'info_message' => 'Storefront info message',
+                'catalog_source' => 'Catalog data source',
+                'catalog_source_help' => 'Live calls API on every request (always fresh, slower). Static uses bundled data from the build (fast, frozen until next rebuild).',
                 'default_meta_title' => 'Default meta title',
                 'default_meta_description' => 'Default meta description',
             ],

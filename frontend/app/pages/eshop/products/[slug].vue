@@ -23,10 +23,44 @@ const quantity = ref(1)
 const addToCartPending = ref(false)
 const addToCartError = ref<string | null>(null)
 
+const stock = useStock()
+
 onMounted(() => {
   wishlist.ensureLoaded()
   cartStore.ensureLoaded()
+  refreshStockIfStatic()
 })
+
+async function refreshStockIfStatic() {
+  if (!import.meta.client) return
+  if (settings.value.catalogue.source !== 'static') return
+  if (!product.value) return
+
+  const variantIds = (product.value.variants?.length
+    ? product.value.variants
+    : product.value.primary_variant ? [product.value.primary_variant] : []
+  ).map(variant => variant.id).filter((id): id is number => Number.isFinite(id))
+
+  if (!variantIds.length) return
+
+  await stock.refresh({ products: [product.value.id], variants: variantIds })
+
+  if (product.value.primary_variant) {
+    const fresh = stock.getProduct(product.value.id)
+    if (fresh) {
+      product.value.primary_variant.stock_status = fresh.status
+      product.value.primary_variant.available_quantity = fresh.qty
+    }
+  }
+
+  for (const variant of product.value.variants ?? []) {
+    const fresh = stock.getVariant(variant.id)
+    if (fresh) {
+      variant.stock_status = fresh.status
+      variant.available_quantity = fresh.qty
+    }
+  }
+}
 
 const variants = computed(() => {
   if (product.value?.variants?.length) {
